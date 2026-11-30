@@ -6,6 +6,7 @@ import { CalculatorInputs, StateRule, FuelType, RegistrationTerm } from '@/lib/t
 import { getCalculationYear, getModelYearPresets } from '@/lib/constants';
 import { formatVehicleAge, ratePercent } from '@/lib/formatters';
 import { getEffectiveTerm, getHorsepowerTier, getOfferedTerms } from '@/lib/shareParams';
+import { trackUiEvent } from '@/lib/analytics';
 
 const TERM_LABELS: Record<RegistrationTerm, string> = {
   1: '1-Year Term (Annual)',
@@ -331,7 +332,11 @@ export function VehicleInputForm({
             aria-expanded={refineOpen}
             aria-controls="refine-panel"
             aria-describedby="assuming-line"
-            onClick={() => setRefineOpen((open) => !open)}
+            onClick={() => {
+              // refine_open fires on open only, once per open (ruled 2026-11-30)
+              if (!refineOpen) trackUiEvent('refine_open', rule.slug);
+              setRefineOpen(!refineOpen);
+            }}
             className="flex w-full min-h-[44px] items-center justify-between gap-3 rounded-2xl px-4 pt-3 pb-1 text-left text-sm font-bold text-slate-900 transition-colors hover:text-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white dark:hover:text-indigo-400 cursor-pointer"
           >
             <span>Refine your estimate</span>

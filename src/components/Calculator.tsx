@@ -13,6 +13,7 @@ import { getPublishedFaqs } from '@/lib/faqs';
 import { VehicleInputForm } from './VehicleInputForm';
 import { CostSummaryCard } from './CostSummaryCard';
 import { usePulseOnChange } from '@/lib/usePulseOnChange';
+import { trackUiEvent } from '@/lib/analytics';
 import { Disclaimers } from './Disclaimers';
 import { FaqSection } from './FaqSection';
 import { PartnerDisclosure, PartnerSlot, getVisiblePartnerSlots } from './PartnerSlot';
@@ -156,6 +157,7 @@ function CalculatorView({
   const stickyPulse = usePulseOnChange(stickyTotalFormatted);
 
   const handleSeeBreakdown = () => {
+    trackUiEvent('see_breakdown_click', initialRule.slug);
     const results = document.getElementById('calculator-results');
     if (results) {
       results.scrollIntoView({ behavior: 'smooth' });
