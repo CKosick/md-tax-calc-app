@@ -191,7 +191,7 @@ export default function VehicleTaxByStatePage() {
           <header className="border-b border-slate-200/80 pb-8 dark:border-slate-800">
             <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50/80 px-3.5 py-1 text-xs font-semibold text-indigo-700 dark:border-indigo-900/60 dark:bg-indigo-950/40 dark:text-indigo-300">
               <span className="h-1.5 w-1.5 rounded-full bg-indigo-500 animate-pulse"></span>
-              <span>{`Verified ${lastVerifiedDate} • All 50 States + DC`}</span>
+              <span>{`Verified ${lastVerifiedDate} • All 50 states + DC`}</span>
             </div>
 
             <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl dark:text-white">

@@ -94,7 +94,7 @@ export default async function GuidePage({ params }: PageProps) {
             {/* Header */}
             <header className="mb-8">
               <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50/80 px-3 py-1 text-xs font-semibold text-indigo-700 dark:border-indigo-900/60 dark:bg-indigo-950/40 dark:text-indigo-300">
-                <span>{rule.label} Guide</span>
+                <span>{rule.label} guide</span>
               </div>
               <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
                 {guide.title}

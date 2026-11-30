@@ -63,7 +63,7 @@ export function HomeStateSelector({ states }: HomeStateSelectorProps) {
           href="/calculator"
           className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center rounded-2xl bg-indigo-600 px-6 py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:bg-indigo-500 dark:hover:bg-indigo-600"
         >
-          <span>Browse All States</span>
+          <span>Browse all states</span>
           <svg className="ml-2 h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
           </svg>

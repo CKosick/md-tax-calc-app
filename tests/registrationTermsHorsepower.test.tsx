@@ -51,7 +51,7 @@ describe('Motorcycle registration terms (RMV fee table; WisDOT fee chart)', () =
     const { container } = render(<Calculator initialRule={rule('wisconsin')} />);
     expect(container.querySelector('#term-1-year')).not.toBeNull();
     fireEvent.click(container.querySelector('#type-motorcycle')!);
-    expect(container.querySelector('#term-2-year')?.textContent).toContain('2-Year Term');
+    expect(container.querySelector('#term-2-year')?.textContent).toContain('2-year term');
     expect(container.querySelector('#term-1-year')).toBeNull();
     expect(container.querySelector('#calculator-results')?.textContent).toContain('$23.00');
   });
@@ -116,7 +116,7 @@ describe('Print stylesheet for the estimate', () => {
     expect(results.className).toContain('print:static');
     expect(container.querySelector('#vehicle-form, form')?.closest('.print\\:hidden')).not.toBeNull();
     expect(container.querySelector('nav[aria-label="Breadcrumb"]')?.className).toContain('print:hidden');
-    expect([...container.querySelectorAll('button')].find((b) => b.textContent?.includes('Save / Share'))?.className).toContain('print:hidden');
+    expect([...container.querySelectorAll('button')].find((b) => b.textContent?.includes('Save / share'))?.className).toContain('print:hidden');
     // The first section on the page is now the checklist, which prints; the FAQ is hidden
     expect(container.querySelector('section[aria-labelledby="faq-section-title"]')?.closest('.print\\:hidden')).not.toBeNull();
     const printOnly = [...container.querySelectorAll('.print\\:block')].map((el) => el.textContent ?? '').join(' ');

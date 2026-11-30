@@ -45,7 +45,7 @@ export default function CalculatorHubPage() {
         <header className="text-center sm:text-left">
           <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50/80 px-3 py-1 text-xs font-semibold text-indigo-700 dark:border-indigo-900/60 dark:bg-indigo-950/40 dark:text-indigo-300">
             <span className="h-1.5 w-1.5 rounded-full bg-indigo-500 animate-pulse"></span>
-            <span>{RATES_VERIFIED_YEAR} State Fee Directory ({stateList.length} Jurisdictions)</span>
+            <span>{RATES_VERIFIED_YEAR} state fee directory ({stateList.length} jurisdictions)</span>
           </div>
           <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl dark:text-white">
             Private-Party Vehicle Tax, Tags &amp; Title Calculators
@@ -101,10 +101,10 @@ export default function CalculatorHubPage() {
             {stateList.map((st) => {
               const taxPct = formatPercentValue(st.exciseTaxRate);
               const rateBadge = st.flatTaxTable
-                ? 'Flat Table (RUT-50)'
+                ? 'Flat table (RUT-50)'
                 : st.exciseTaxRate === 0
-                ? '0.00% (Tax-Free)'
-                : `${taxPct}% Rate`;
+                ? '0.00% (tax-free)'
+                : `${taxPct}% rate`;
 
               let taxDescriptionText: string;
               if (st.flatTaxTable) {
@@ -220,7 +220,7 @@ export default function CalculatorHubPage() {
                           ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
                           : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
                       }`}>
-                        {st.tradeInDeductible ? 'Yes (Deducted)' : 'No (Taxes Full Price)'}
+                        {st.tradeInDeductible ? 'Yes (deducted)' : 'No (taxes full price)'}
                       </span>
                     </td>
                   </tr>

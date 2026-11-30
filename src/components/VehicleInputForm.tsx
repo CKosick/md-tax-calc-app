@@ -9,9 +9,9 @@ import { getEffectiveTerm, getHorsepowerTier, getOfferedTerms } from '@/lib/shar
 import { trackUiEvent } from '@/lib/analytics';
 
 const TERM_LABELS: Record<RegistrationTerm, string> = {
-  1: '1-Year Term (Annual)',
-  2: '2-Year Term (Standard)',
-  3: '3-Year Term'
+  1: '1-year term (annual)',
+  2: '2-year term (standard)',
+  3: '3-year term'
 };
 // Purchase Price selects its whole value on focus, so typing replaces the prefilled amount.
 // The mouseup that follows a click or tap would otherwise drop the selection, so it is skipped once.
@@ -252,7 +252,7 @@ export function VehicleInputForm({
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.25V3.75m0 3.75a4.5 4.5 0 0 1 4.5 4.5v1.5m-4.5-6H4.875c-.621 0-1.125.504-1.125 1.125v7.875" />
               </svg>
-              <span>Car / SUV / Truck</span>
+              <span>Car / SUV / truck</span>
             </button>
             <button
               type="button"
@@ -516,7 +516,7 @@ export function VehicleInputForm({
                     >
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-slate-900 dark:text-white">
-                          Heavy / Trucks
+                          Heavy / trucks
                         </span>
                         <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                           &gt; 3,700 lbs
@@ -541,7 +541,7 @@ export function VehicleInputForm({
                     >
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-slate-900 dark:text-white">
-                          Standard / Light
+                          Standard / light
                         </span>
                         <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                           ≤ {weightSplitLabel} lbs
@@ -564,7 +564,7 @@ export function VehicleInputForm({
                     >
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-slate-900 dark:text-white">
-                          Heavy / Trucks
+                          Heavy / trucks
                         </span>
                         <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                           &gt; {weightSplitLabel} lbs
@@ -594,7 +594,7 @@ export function VehicleInputForm({
                     id={`term-${offeredTerms[0]}-year`}
                     className="flex min-h-[44px] items-center justify-center rounded-xl bg-white py-2.5 text-xs font-bold text-indigo-600 shadow-sm dark:bg-slate-900 dark:text-indigo-400"
                   >
-                    {offeredTerms[0]}-Year Term ({rule.label} registers for {TERM_WORDS[offeredTerms[0]]})
+                    {offeredTerms[0]}-year term ({rule.label} registers for {TERM_WORDS[offeredTerms[0]]})
                   </div>
                 </div>
               ) : (
@@ -632,7 +632,7 @@ export function VehicleInputForm({
               </div>
               <div className="mt-2 grid grid-cols-3 gap-2">
                 {[
-                  { id: 'gasoline', label: 'Gas / Diesel', sub: '$0 surcharge' },
+                  { id: 'gasoline', label: 'Gas / diesel', sub: '$0 surcharge' },
                   {
                     id: 'ev',
                     label: 'Battery EV',
@@ -640,7 +640,7 @@ export function VehicleInputForm({
                   },
                   {
                     id: 'phev',
-                    label: 'Plug-in Hybrid',
+                    label: 'Plug-in hybrid',
                     sub: fuelFeeLabel(rule, 'phev', inputs.vehicleType)
                   }
                 ].map((f) => (
@@ -870,10 +870,10 @@ export function VehicleInputForm({
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-900 dark:text-white">
-                  Cash Purchase
+                  Cash purchase
                 </span>
                 <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-                  $0 Fee
+                  $0 fee
                 </span>
               </div>
               <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
@@ -893,7 +893,7 @@ export function VehicleInputForm({
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-900 dark:text-white">
-                  Financed (Lender)
+                  Financed (lender)
                 </span>
                 <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
                   +${rule.lienFilingFee}.00
@@ -976,15 +976,15 @@ export function VehicleInputForm({
             </label>
             {rule.tradeInDeductible ? (
               <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-                {rule.label}: Deductible
+                {rule.label}: deductible
               </span>
             ) : isMaryland ? (
               <span className="rounded-md bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800 dark:bg-amber-950 dark:text-amber-300">
-                Maryland: Non-Deductible (Dealer Only)
+                Maryland: non-deductible (dealer only)
               </span>
             ) : (
               <span className="rounded-md bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800 dark:bg-amber-950 dark:text-amber-300">
-                {rule.label}: Non-Deductible
+                {rule.label}: non-deductible
               </span>
             )}
           </div>

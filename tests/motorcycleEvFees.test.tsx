@@ -127,7 +127,7 @@ describe('Motorcycle EV and plug-in hybrid fees (Option D)', () => {
     fireEvent.click(screen.getByText('Motorcycle'));
     const label = (name: string) => [...container.querySelectorAll('button')].find((b) => b.textContent?.startsWith(name))?.textContent?.replace(name, '');
     expect(label('Battery EV')).toBe(ev);
-    expect(label('Plug-in Hybrid')).toBe(phev);
+    expect(label('Plug-in hybrid')).toBe(phev);
   });
 
   it.each(Object.keys(rules).filter((k) => rules[k].registration.motorcycleFuelFees))('%s explains the motorcycle treatment on the page', (key) => {

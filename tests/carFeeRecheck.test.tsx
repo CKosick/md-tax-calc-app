@@ -78,7 +78,7 @@ describe('Car EV and plug-in hybrid fee re-check, November 2026', () => {
     const { container } = render(<Calculator initialRule={rule('nevada')} />);
     const label = (name: string) => [...container.querySelectorAll('button')].find((b) => b.textContent?.startsWith(name))?.textContent?.replace(name, '');
     expect(label('Battery EV')).toBe('Not in estimate');
-    expect(label('Plug-in Hybrid')).toBe('Not in estimate');
+    expect(label('Plug-in hybrid')).toBe('Not in estimate');
   });
 
   it('Mississippi keeps its base amounts and says they adjust for inflation', () => {

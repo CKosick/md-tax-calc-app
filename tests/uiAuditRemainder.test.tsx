@@ -110,7 +110,7 @@ describe('Item 6: one trust signal in the home hero', () => {
   it('keeps the verified-rates pill, the state picker, and the comparison link; drops the Popular chips', () => {
     const { container } = render(<HomePage />);
     const hero = container.querySelector('main > section')!;
-    expect(hero.textContent).toMatch(/Verified \d{4} Statutory Rates/);
+    expect(hero.textContent).toMatch(/Verified \d{4} statutory rates/);
     expect(hero.querySelector('#home-state-select')).not.toBeNull();
     const compare = [...hero.querySelectorAll('a')].find((a) => a.getAttribute('href') === '/vehicle-tax-by-state')!;
     expect(compare.textContent).toContain('Compare States');
@@ -176,7 +176,7 @@ describe('Item 11: helper text on selected cards meets 4.5:1', () => {
     expect(screen.getByText('$0 surcharge').className).toContain('text-slate-600');
     expect(screen.getByText('Paid in full, no bank lien').className).toContain('text-slate-600');
     const partner = fs.readFileSync(path.join(__dirname, '../src/components/PartnerSlot.tsx'), 'utf8');
-    expect(partner).toContain('text-slate-600 dark:text-slate-400">Sponsored Link');
+    expect(partner).toContain('text-slate-600 dark:text-slate-400">Sponsored link');
   });
 });
 

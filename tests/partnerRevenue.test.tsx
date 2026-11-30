@@ -228,8 +228,8 @@ describe('Affiliate disclosure line on results', () => {
   it('shows exactly once when partner offers are visible', () => {
     render(<Calculator initialRule={mdRule} partnerHrefs={bothHrefs} />);
     expect(screen.getAllByText(DISCLOSURE)).toHaveLength(1);
-    // Cards keep their per-card Sponsored Link label
-    expect(screen.getAllByText('Sponsored Link').length).toBeGreaterThan(0);
+    // Cards keep their per-card Sponsored link label
+    expect(screen.getAllByText('Sponsored link').length).toBeGreaterThan(0);
   });
 
   it('is hidden when no partner offer is showing', () => {

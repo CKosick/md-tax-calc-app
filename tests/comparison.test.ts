@@ -108,7 +108,7 @@ describe('Vehicle Tax by State Comparison Engine & Verification', () => {
       expect(heroRow?.registrationFee).toBe(151.0);
       expect(heroRow?.totalCost).toBe(1666.0);
       expect(heroRow?.isFlatTable).toBe(true);
-      expect(heroRow?.rateDisplay).toBe('Flat Table');
+      expect(heroRow?.rateDisplay).toBe('Flat table');
     });
 
     it('4. Wisconsin: 5.00% sales tax, $214.50 title, $85.00 reg = $1,549.50 total', () => {

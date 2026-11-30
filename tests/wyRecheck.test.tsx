@@ -87,7 +87,7 @@ describe('Wyoming form after the motorcycle county fee ruling', () => {
 
   it('shows the Deductible trade-in badge with the (a)(ix)(A) notice', () => {
     const { container } = render(<Calculator initialRule={wy} />);
-    expect(container.textContent).toContain('Wyoming: Deductible');
+    expect(container.textContent).toContain('Wyoming: deductible');
     expect(container.textContent).toContain('W.S. 39-15-105(a)(ix)(A)');
   });
 });

@@ -32,7 +32,7 @@ describe('Results hero row (UI fixes, item 1)', () => {
     expect(row.className).toContain('sm:flex-wrap');
     // The total block can shrink instead of forcing the row wider than the card
     expect((row.firstElementChild as HTMLElement).className).toContain('min-w-0');
-    const share = [...row.querySelectorAll('button')].find((b) => b.textContent?.includes('Save / Share'));
+    const share = [...row.querySelectorAll('button')].find((b) => b.textContent?.includes('Save / share'));
     expect(share).toBeDefined();
     expect(share!.className).toContain('print:hidden');
   });
