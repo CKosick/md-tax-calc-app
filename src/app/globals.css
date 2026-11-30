@@ -25,6 +25,20 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+/* A brief highlight on the estimate total when an input changes it (ruled 2026-11-29); no animation for reduced motion */
+@keyframes total-pulse {
+  0% { background-color: rgb(129 140 248 / 0.45); }
+  100% { background-color: rgb(129 140 248 / 0); }
+}
+.total-pulse {
+  animation: total-pulse 700ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .total-pulse {
+    animation: none;
+  }
+}
+
 /* Printing an estimate: plain light page, no backgrounds or shadows to waste ink */
 @media print {
   @page {

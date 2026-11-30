@@ -59,19 +59,19 @@ describe('New Hampshire EV fee by weight (RSA 261:141-c)', () => {
 describe('Kansas sold vehicle wording (K.S.A. 79-3697)', () => {
   it('names a sold vehicle on the form, FAQ, and breakdown', () => {
     const text = page('kansas');
-    for (const fact of ['Trade-in or Sold Vehicle Value', 'a used vehicle you sell instead of trading in', 'Can a trade-in or a vehicle I sold lower the tax']) expect(text).toContain(fact);
+    for (const fact of ['Trade-in or sold vehicle value', 'a used vehicle you sell instead of trading in', 'Can a trade-in or a vehicle I sold lower the tax']) expect(text).toContain(fact);
     expect(text).not.toContain('Can I deduct my trade-in');
   });
 
   it('names a sold vehicle when the credit is applied', () => {
     render(<Calculator initialRule={rule('kansas')} />);
-    fireEvent.change(screen.getByLabelText(/Trade-in or Sold Vehicle Value/i), { target: { value: '5000' } });
+    fireEvent.change(screen.getByLabelText(/Trade-in or sold vehicle value/i), { target: { value: '5000' } });
     expect(document.body.textContent).toContain('Trade-in or Sold Vehicle Credit Applied');
   });
 
   it('other states keep the trade-in wording', () => {
-    expect(page('missouri')).toContain('Trade-in Value');
-    expect(page('missouri')).not.toContain('Sold Vehicle Value');
+    expect(page('missouri')).toContain('Trade-in value');
+    expect(page('missouri')).not.toContain('sold vehicle value');
     expect(calc('new-mexico', { tradeInValue: 5000 }).itemizedList[0].description).toContain('$5,000 trade-in credit');
   });
 });

@@ -133,20 +133,16 @@ export default function HomePage() {
               </p>
 
               {/* State Quick-Finder */}
-              <HomeStateSelector
-                states={allStatesList}
-                featuredStates={featuredStates.slice(0, 6)}
-              />
+              <HomeStateSelector states={allStatesList} />
 
-              {/* Compare States Callout */}
+              {/* Compare States link (plain link, not a pill: one trust signal in the hero, ruled 2026-11-29) */}
               <div className="mt-4 sm:mt-5 flex items-center justify-center">
                 <Link
                   href="/vehicle-tax-by-state"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-indigo-200 bg-white/95 px-4 py-2 text-xs font-bold text-indigo-700 shadow-xs transition-colors hover:border-indigo-400 hover:bg-indigo-50/50 dark:border-indigo-800 dark:bg-slate-900 dark:text-indigo-300 dark:hover:bg-slate-800"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-indigo-700 underline-offset-4 hover:underline dark:text-indigo-300"
                 >
-                  <span className="text-amber-500">📊</span>
                   <span>Compare States: 2026 Vehicle Sales Tax &amp; Fee Rankings</span>
-                  <span className="text-indigo-500">→</span>
+                  <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>
@@ -170,14 +166,14 @@ export default function HomePage() {
             <div className="flex items-center gap-4">
               <Link
                 href="/vehicle-tax-by-state"
-                className="inline-flex items-center gap-1 text-xs font-bold text-slate-700 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400"
+                className="-my-3.5 inline-flex min-h-[44px] items-center gap-1 text-xs font-bold text-slate-700 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400"
               >
                 <span>State Rankings</span>
               </Link>
               <span className="text-slate-300 dark:text-slate-600">•</span>
               <Link
                 href="/calculator"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
+                className="-my-3.5 inline-flex min-h-[44px] items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
               >
                 <span>All 51 Jurisdictions</span>
                 <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
@@ -194,7 +190,7 @@ export default function HomePage() {
                 ? 'RUT-50 Flat Table'
                 : st.exciseTaxRate === 0
                 ? '0.00% (Exempt)'
-                : `${taxPct}% Rate`;
+                : `${taxPct}%`;
 
               return (
                 <Link
@@ -207,8 +203,9 @@ export default function HomePage() {
                       <span className="font-bold text-slate-900 dark:text-white">
                         {st.label}
                       </span>
-                      <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+                      <span className="ml-2 shrink-0 whitespace-nowrap rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
                         {rateBadge}
+                        {!st.flatTaxTable && st.exciseTaxRate !== 0 && <span className="sr-only"> tax rate</span>}
                       </span>
                     </div>
                     <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
@@ -244,7 +241,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/guides"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
+              className="-my-3.5 inline-flex min-h-[44px] items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
             >
               <span>All Guides</span>
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">

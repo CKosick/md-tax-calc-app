@@ -17,6 +17,8 @@ type TaxRateSortField = 'rank' | 'state' | 'rate' | 'tax';
 type TitleFeeSortField = 'rank' | 'state' | 'title' | 'lien';
 type SortDirection = 'asc' | 'desc';
 
+const TAX_BASIS_WORDS: Record<string, string> = { price: 'Price', fairMarketValue: 'Fair market value', bookValue: 'Book value' };
+
 export function VehicleTaxComparisonTables({
   initialHeroRows,
   initialTaxRateRows,
@@ -196,7 +198,7 @@ export function VehicleTaxComparisonTables({
         <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm text-slate-600 dark:text-slate-300">
-              <thead className="border-b border-slate-200 bg-slate-50/80 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-400">
+              <thead className="border-b border-slate-200 bg-slate-50/80 text-xs font-semibold text-slate-600 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-400">
                 <tr>
                   <th scope="col" className="px-4 py-3.5">
                     <button
@@ -224,7 +226,7 @@ export function VehicleTaxComparisonTables({
                       onClick={() => handleHeroSort('rate')}
                       className="group ml-auto inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
-                      <span>Tax Rate</span>
+                      <span>Tax rate</span>
                       {renderSortArrow(heroSortField === 'rate', heroSortDir)}
                     </button>
                   </th>
@@ -234,7 +236,7 @@ export function VehicleTaxComparisonTables({
                       onClick={() => handleHeroSort('title')}
                       className="group ml-auto inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
-                      <span>Title Fee</span>
+                      <span>Title fee</span>
                       {renderSortArrow(heroSortField === 'title', heroSortDir)}
                     </button>
                   </th>
@@ -244,7 +246,7 @@ export function VehicleTaxComparisonTables({
                       onClick={() => handleHeroSort('reg')}
                       className="group ml-auto inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
-                      <span>1-Yr Reg</span>
+                      <span>1-yr reg</span>
                       {renderSortArrow(heroSortField === 'reg', heroSortDir)}
                     </button>
                   </th>
@@ -254,7 +256,7 @@ export function VehicleTaxComparisonTables({
                       onClick={() => handleHeroSort('total')}
                       className="group ml-auto inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
-                      <span>Total Cost</span>
+                      <span>Total cost</span>
                       {renderSortArrow(heroSortField === 'total', heroSortDir)}
                     </button>
                   </th>
@@ -319,7 +321,7 @@ export function VehicleTaxComparisonTables({
         <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm text-slate-600 dark:text-slate-300">
-              <thead className="border-b border-slate-200 bg-slate-50/80 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-400">
+              <thead className="border-b border-slate-200 bg-slate-50/80 text-xs font-semibold text-slate-600 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-400">
                 <tr>
                   <th scope="col" className="px-4 py-3.5">
                     <button
@@ -347,7 +349,7 @@ export function VehicleTaxComparisonTables({
                       onClick={() => handleRateSort('rate')}
                       className="group ml-auto inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
-                      <span>Statutory Rate</span>
+                      <span>Statutory rate</span>
                       {renderSortArrow(rateSortField === 'rate', rateSortDir)}
                     </button>
                   </th>
@@ -357,12 +359,12 @@ export function VehicleTaxComparisonTables({
                       onClick={() => handleRateSort('tax')}
                       className="group ml-auto inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
-                      <span>Tax on $25,000 Purchase</span>
+                      <span>Tax on $25,000 purchase</span>
                       {renderSortArrow(rateSortField === 'tax', rateSortDir)}
                     </button>
                   </th>
                   <th scope="col" className="px-4 py-3.5 text-center">
-                    <span>Tax Basis</span>
+                    <span>Tax basis</span>
                   </th>
                 </tr>
               </thead>
@@ -405,8 +407,8 @@ export function VehicleTaxComparisonTables({
                       )}
                     </td>
                     <td className="whitespace-nowrap px-4 py-3 text-center">
-                      <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 uppercase dark:bg-slate-800 dark:text-slate-400">
-                        {row.isFlatTable ? 'Flat Bracket' : row.taxBase}
+                      <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                        {row.isFlatTable ? 'Flat bracket' : TAX_BASIS_WORDS[row.taxBase] ?? row.taxBase}
                       </span>
                     </td>
                   </tr>
@@ -434,7 +436,7 @@ export function VehicleTaxComparisonTables({
         <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm text-slate-600 dark:text-slate-300">
-              <thead className="border-b border-slate-200 bg-slate-50/80 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-400">
+              <thead className="border-b border-slate-200 bg-slate-50/80 text-xs font-semibold text-slate-600 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-400">
                 <tr>
                   <th scope="col" className="px-4 py-3.5">
                     <button
@@ -462,7 +464,7 @@ export function VehicleTaxComparisonTables({
                       onClick={() => handleTitleSort('title')}
                       className="group ml-auto inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
-                      <span>Certificate of Title Fee</span>
+                      <span>Certificate of title fee</span>
                       {renderSortArrow(titleSortField === 'title', titleSortDir)}
                     </button>
                   </th>
@@ -472,12 +474,12 @@ export function VehicleTaxComparisonTables({
                       onClick={() => handleTitleSort('lien')}
                       className="group ml-auto inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
-                      <span>Lien Filing Fee (If Financed)</span>
+                      <span>Lien filing fee (if financed)</span>
                       {renderSortArrow(titleSortField === 'lien', titleSortDir)}
                     </button>
                   </th>
                   <th scope="col" className="px-4 py-3.5 text-right">
-                    <span>1-Year Tag Registration</span>
+                    <span>1-year tag registration</span>
                   </th>
                 </tr>
               </thead>

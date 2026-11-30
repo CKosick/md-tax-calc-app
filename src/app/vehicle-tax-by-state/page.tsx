@@ -211,8 +211,8 @@ export default function VehicleTaxByStatePage() {
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {/* Card 1: 0% Tax States */}
               <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-                <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                  Tax-Exempt Private Sales
+                <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                  Tax-exempt private sales
                 </span>
                 <p className="mt-2 text-3xl font-extrabold text-slate-900 dark:text-white">
                   {stats.zeroTaxCount} States
@@ -224,8 +224,8 @@ export default function VehicleTaxByStatePage() {
 
               {/* Card 2: Highest Tax Rate */}
               <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-                <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-                  Highest Statutory Rate
+                <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400">
+                  Highest statutory rate
                 </span>
                 <p className="mt-2 text-3xl font-extrabold text-slate-900 dark:text-white">
                   {stats.highestRateState.rateDisplay}
@@ -243,8 +243,8 @@ export default function VehicleTaxByStatePage() {
 
               {/* Card 3: Highest Title Fee */}
               <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-                <span className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
-                  Highest Title Fee
+                <span className="text-xs font-bold text-amber-600 dark:text-amber-400">
+                  Highest title fee
                 </span>
                 <p className="mt-2 text-3xl font-extrabold text-slate-900 dark:text-white">
                   {stats.highestTitleFeeState.feeDisplay}
@@ -262,8 +262,8 @@ export default function VehicleTaxByStatePage() {
 
               {/* Card 4: First-Year Cost Range */}
               <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-                  First-Year Cost Range
+                <span className="text-xs font-bold text-slate-600 dark:text-slate-300">
+                  First-year cost range
                 </span>
                 <p className="mt-2 text-3xl font-extrabold text-slate-900 dark:text-white">
                   {stats.cheapestState.totalDisplay} – {stats.mostExpensiveState.totalDisplay}

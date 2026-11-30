@@ -174,6 +174,7 @@ describe('VehicleInputForm Interactive Testing', () => {
       })
     );
 
+    fireEvent.click(screen.getByRole('button', { name: /refine your estimate/i })); // the secondary fields sit in the Refine section (2026-11-29)
     const newestPreset = getModelYearPresets(getCalculationYear())[0];
     const yearChip = screen.getByRole('button', { name: String(newestPreset) });
     fireEvent.click(yearChip);
@@ -196,6 +197,7 @@ describe('VehicleInputForm Interactive Testing', () => {
       />
     );
 
+    fireEvent.click(screen.getByRole('button', { name: /refine your estimate/i })); // the secondary fields sit in the Refine section (2026-11-29)
     const term1Btn = screen.getByRole('button', { name: /1-Year Term/i });
     fireEvent.click(term1Btn);
 

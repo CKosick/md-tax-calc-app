@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { CalculatorInputs, StateRule, FuelType, RegistrationTerm } from '@/lib/types';
 import { getCalculationYear, getModelYearPresets } from '@/lib/constants';
@@ -42,6 +42,31 @@ function fuelFeeLabel(rule: StateRule, fuel: 'ev' | 'phev', vehicleType: Calcula
   if (motorcycle?.outcome === 'silent' || rule.registration.fuelFeesUnverified) return 'Not in estimate';
   const fee = motorcycle?.outcome === 'charged' ? motorcycle.amount ?? carFee : carFee;
   return fee ? annualFeeLabel(fee) : '$0 state fee';
+}
+
+const WEIGHT_WORDS: Record<NonNullable<CalculatorInputs['weightClass']>, string> = {
+  under3500lbs: 'light weight',
+  '3501to3700lbs': 'standard weight',
+  under3700lbs: 'standard weight',
+  over3700lbs: 'heavy weight'
+};
+const FUEL_WORDS: Record<FuelType, string> = { gasoline: 'gas', ev: 'electric', phev: 'plug-in hybrid' };
+
+/** The always-visible summary of the values the Refine section feeds in: "Assuming: 2019, standard weight, 2-year plates, gas". */
+export function getAssumingLine(
+  rule: StateRule,
+  inputs: CalculatorInputs,
+  { showWeightClass, twoTierWeight }: { showWeightClass: boolean; twoTierWeight: boolean }
+): string {
+  const parts: string[] = [String(inputs.vehicleYear)];
+  if (showWeightClass && inputs.weightClass) {
+    // Two-tier states fold the light and standard tiers into one class
+    parts.push(twoTierWeight && inputs.weightClass !== 'over3700lbs' ? 'standard weight' : WEIGHT_WORDS[inputs.weightClass]);
+  }
+  parts.push(`${getEffectiveTerm(rule, inputs)}-year plates`);
+  parts.push(FUEL_WORDS[inputs.fuelType] ?? inputs.fuelType);
+  if (rule.bookValueAssessment && inputs.bookValue) parts.push(`book value $${inputs.bookValue.toLocaleString('en-US')}`);
+  return `Assuming: ${parts.join(', ')}`;
 }
 
 interface StateOption {
@@ -96,6 +121,10 @@ export function VehicleInputForm({
   const inBookValueWindow = bookValueAgeLimit !== undefined && vehicleAge < bookValueAgeLimit;
   const isMaryland = rule.slug === 'maryland-private-sale-tax-calculator' || rule.label.toLowerCase() === 'maryland';
 
+  const [refineOpen, setRefineOpen] = useState(false);
+  const showWeightClass = inputs.vehicleType === 'passenger' && !weightChart && !feeNotByWeight && passengerFeeVariesByWeight;
+  const assumingLine = getAssumingLine(rule, inputs, { showWeightClass, twoTierWeight: !(isMaryland || rule.registration.passenger.under3500lbs) });
+
   const updateField = <K extends keyof CalculatorInputs>(
     field: K,
     value: CalculatorInputs[K]
@@ -136,9 +165,9 @@ export function VehicleInputForm({
           <div className="flex items-center justify-between">
             <label
               htmlFor="state-select"
-              className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
+              className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
             >
-              State of Registration
+              State of registration
             </label>
             <span className="rounded-md bg-indigo-100 px-2 py-0.5 text-xs font-semibold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
               50 states + DC
@@ -171,7 +200,7 @@ export function VehicleInputForm({
             <div className="flex items-center justify-between">
               <label
                 htmlFor="locality-select"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
+                className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
               >
                 Where will the vehicle be registered?
               </label>
@@ -205,8 +234,8 @@ export function VehicleInputForm({
 
         {/* Vehicle Type Toggle */}
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-            Vehicle Type
+          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+            Vehicle type
           </label>
           <div className="mt-2 grid grid-cols-2 gap-2 rounded-2xl bg-slate-100 p-1.5 dark:bg-slate-800/80">
             <button
@@ -248,9 +277,9 @@ export function VehicleInputForm({
           <div className="flex items-center justify-between">
             <label
               htmlFor="purchase-price-input"
-              className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
+              className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
             >
-              Purchase Price (Agreed Sale Price)
+              Purchase price (agreed sale price)
             </label>
             <span className="text-xs text-slate-500 dark:text-slate-400">
               {rule.flatTaxTable
@@ -294,101 +323,345 @@ export function VehicleInputForm({
           </div>
         </div>
 
-        {/* Model Year Input */}
-        <div>
-          <div className="flex items-center justify-between">
-            <label
-              htmlFor="model-year-input"
-              className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
-            >
-              Vehicle Model Year
-            </label>
-            <span
-              className={`text-xs font-medium ${
-                isMaryland && inBookValueWindow
-                  ? 'font-bold text-amber-600 dark:text-amber-400'
-                  : 'text-slate-500 dark:text-slate-400'
-              }`}
-            >
-              {formatVehicleAge(inputs.vehicleYear, currentYear)}{' '}
-              {isMaryland && bookValueAgeLimit !== undefined
-                ? inBookValueWindow
-                  ? `(under ${bookValueAgeLimit} yrs rule)`
-                  : `(${bookValueAgeLimit}+ yrs)`
-                : ''}
-            </span>
-          </div>
-          <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-12 sm:items-center sm:gap-2.5">
-            <div className="sm:col-span-4">
-              <input
-                type="number"
-                id="model-year-input"
-                inputMode="numeric"
-                min="1970"
-                max={currentYear + 1}
-                value={inputs.vehicleYear || ''}
-                onChange={(e) => updateField('vehicleYear', parseInt(e.target.value) || currentYear)}
-                placeholder="2019"
-                className="w-full min-h-[44px] rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-base sm:text-sm font-bold text-slate-900 shadow-xs focus:border-indigo-500 focus:outline-none focus:ring-3 focus:ring-indigo-500/10 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-              />
-            </div>
-            <div className="grid grid-cols-5 gap-1.5 sm:col-span-8 sm:gap-2">
-              {getModelYearPresets(currentYear).map((yr) => (
-                <button
-                  key={yr}
-                  type="button"
-                  onClick={() => updateField('vehicleYear', yr)}
-                  className={`flex min-h-[44px] min-w-0 items-center justify-center rounded-xl px-1 py-2 text-xs font-bold transition-all cursor-pointer ${
-                    inputs.vehicleYear === yr
-                      ? 'bg-slate-900 text-white shadow-xs dark:bg-white dark:text-slate-900'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200 active:bg-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
+        {/* Refine your estimate: secondary fields, closed by default; the Assuming line always shows the values in use (ruled 2026-11-29) */}
+        <div id="refine-estimate" className="rounded-2xl border border-slate-200 dark:border-slate-800">
+          <button
+            type="button"
+            id="refine-toggle"
+            aria-expanded={refineOpen}
+            aria-controls="refine-panel"
+            aria-describedby="assuming-line"
+            onClick={() => setRefineOpen((open) => !open)}
+            className="flex w-full min-h-[44px] items-center justify-between gap-3 rounded-2xl px-4 pt-3 pb-1 text-left text-sm font-bold text-slate-900 transition-colors hover:text-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white dark:hover:text-indigo-400 cursor-pointer"
+          >
+            <span>Refine your estimate</span>
+            <svg className={`h-4 w-4 shrink-0 text-slate-500 transition-transform dark:text-slate-400 ${refineOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <p id="assuming-line" className="px-4 pb-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+            {assumingLine}
+          </p>
+          <div id="refine-panel" hidden={!refineOpen} className="space-y-6 border-t border-slate-100 px-4 pb-5 pt-5 dark:border-slate-800">
+            {/* Model Year Input */}
+            <div>
+              <div className="flex items-center justify-between">
+                <label
+                  htmlFor="model-year-input"
+                  className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+                >
+                  Vehicle model year
+                </label>
+                <span
+                  className={`text-xs font-medium ${
+                    isMaryland && inBookValueWindow
+                      ? 'font-bold text-amber-600 dark:text-amber-400'
+                      : 'text-slate-500 dark:text-slate-400'
                   }`}
                 >
-                  {yr}
-                </button>
-              ))}
+                  {formatVehicleAge(inputs.vehicleYear, currentYear)}{' '}
+                  {isMaryland && bookValueAgeLimit !== undefined
+                    ? inBookValueWindow
+                      ? `(under ${bookValueAgeLimit} yrs rule)`
+                      : `(${bookValueAgeLimit}+ yrs)`
+                    : ''}
+                </span>
+              </div>
+              <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-12 sm:items-center sm:gap-2.5">
+                <div className="sm:col-span-4">
+                  <input
+                    type="number"
+                    id="model-year-input"
+                    inputMode="numeric"
+                    min="1970"
+                    max={currentYear + 1}
+                    value={inputs.vehicleYear || ''}
+                    onChange={(e) => updateField('vehicleYear', parseInt(e.target.value) || currentYear)}
+                    placeholder="2019"
+                    className="w-full min-h-[44px] rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-base sm:text-sm font-bold text-slate-900 shadow-xs focus:border-indigo-500 focus:outline-none focus:ring-3 focus:ring-indigo-500/10 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                  />
+                </div>
+                <div className="grid grid-cols-5 gap-1.5 sm:col-span-8 sm:gap-2">
+                  {getModelYearPresets(currentYear).map((yr) => (
+                    <button
+                      key={yr}
+                      type="button"
+                      onClick={() => updateField('vehicleYear', yr)}
+                      className={`flex min-h-[44px] min-w-0 items-center justify-center rounded-xl px-1 py-2 text-xs font-bold transition-all cursor-pointer ${
+                        inputs.vehicleYear === yr
+                          ? 'bg-indigo-600 text-white shadow-xs dark:bg-indigo-500'
+                          : 'bg-slate-100 text-slate-600 hover:bg-slate-200 active:bg-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
+                      }`}
+                    >
+                      {yr}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
+
+            {/* Book Value (states with a book value assessment rule, e.g. Maryland) */}
+            {rule.bookValueAssessment && (
+              <div>
+                <div className="flex items-center justify-between">
+                  <label
+                    htmlFor="book-value-input"
+                    className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+                  >
+                    Book value (NADA retail)
+                  </label>
+                  <span className="text-xs text-slate-500 dark:text-slate-400">Optional</span>
+                </div>
+                <div className="relative mt-2">
+                  <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
+                    <span className="text-base font-bold text-slate-500 dark:text-slate-400">$</span>
+                  </div>
+                  <input
+                    type="number"
+                    id="book-value-input"
+                    inputMode="decimal"
+                    min="0"
+                    step="100"
+                    value={inputs.bookValue || ''}
+                    onChange={(e) => {
+                      const n = parseFloat(e.target.value);
+                      updateField('bookValue', Number.isFinite(n) && n > 0 ? n : undefined);
+                    }}
+                    placeholder="Leave blank if unknown"
+                    className="block w-full min-h-[44px] rounded-2xl border border-slate-200 bg-white py-3 pl-8 pr-4 text-base font-bold text-slate-900 shadow-xs transition-all focus:border-indigo-500 focus:outline-none focus:ring-3 focus:ring-indigo-500/10 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                  />
+                </div>
+                <p id="book-value-help" className="mt-1.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                  {vehicleAge >= rule.bookValueAssessment.maxVehicleAge
+                    ? `Not used for vehicles ${rule.bookValueAssessment.maxVehicleAge} or more years old. They are taxed on the price.`
+                    : `Used only if your price is more than ${rule.bookValueAssessment.priceBelowBookThreshold.toLocaleString()} below book value. ${rule.label} may then assess the tax on the book value.`}
+                </p>
+              </div>
+            )}
+
+            {/* Weight Class (Passenger Cars only; hidden when the state's fee does not depend on weight) */}
+            {showWeightClass && (
+              <div>
+                <div className="flex items-center justify-between">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    Vehicle weight classification
+                  </label>
+                  <span className="text-xs text-slate-500 dark:text-slate-400">
+                    {isMaryland ? 'Class A & M Tiers (SB 362)' : 'Standard Passenger'}
+                  </span>
+                </div>
+
+                {isMaryland || rule.registration.passenger.under3500lbs ? (
+                  <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                    <button
+                      type="button"
+                      id="weight-under-3500"
+                      onClick={() => updateField('weightClass', 'under3500lbs')}
+                      className={`min-h-[44px] rounded-2xl border p-3.5 text-left transition-all cursor-pointer ${
+                        inputs.weightClass === 'under3500lbs'
+                          ? 'border-indigo-500 bg-indigo-50/50 dark:border-indigo-500 dark:bg-indigo-950/40'
+                          : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-bold text-slate-900 dark:text-white">
+                          Light
+                        </span>
+                        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                          0–3,500 lbs
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                        $120.50/yr (Compacts, subcompacts)
+                      </p>
+                    </button>
+
+                    <button
+                      type="button"
+                      id="weight-3501-3700"
+                      onClick={() => updateField('weightClass', '3501to3700lbs')}
+                      className={`min-h-[44px] rounded-2xl border p-3.5 text-left transition-all cursor-pointer ${
+                        inputs.weightClass === '3501to3700lbs'
+                          ? 'border-indigo-500 bg-indigo-50/50 dark:border-indigo-500 dark:bg-indigo-950/40'
+                          : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-bold text-slate-900 dark:text-white">
+                          Standard
+                        </span>
+                        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                          3,501–3,700 lbs
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                        $125.50/yr (Mid-size sedans, compact SUVs)
+                      </p>
+                    </button>
+
+                    <button
+                      type="button"
+                      id="weight-over-3700"
+                      onClick={() => updateField('weightClass', 'over3700lbs')}
+                      className={`min-h-[44px] rounded-2xl border p-3.5 text-left transition-all cursor-pointer ${
+                        inputs.weightClass === 'over3700lbs'
+                          ? 'border-indigo-500 bg-indigo-50/50 dark:border-indigo-500 dark:bg-indigo-950/40'
+                          : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-bold text-slate-900 dark:text-white">
+                          Heavy / Trucks
+                        </span>
+                        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                          &gt; 3,700 lbs
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                        $191.50/yr (Mid/full SUVs, pickups, vans)
+                      </p>
+                    </button>
+                  </div>
+                ) : (
+                  <div className="mt-2 grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      id="weight-under-3700"
+                      onClick={() => updateField('weightClass', 'under3700lbs')}
+                      className={`min-h-[44px] rounded-2xl border p-3.5 text-left transition-all cursor-pointer ${
+                        inputs.weightClass === 'under3700lbs' || inputs.weightClass === 'under3500lbs' || inputs.weightClass === '3501to3700lbs'
+                          ? 'border-indigo-500 bg-indigo-50/50 dark:border-indigo-500 dark:bg-indigo-950/40'
+                          : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-bold text-slate-900 dark:text-white">
+                          Standard / Light
+                        </span>
+                        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                          ≤ {weightSplitLabel} lbs
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                        Sedans, compact crossovers, hatchbacks
+                      </p>
+                    </button>
+
+                    <button
+                      type="button"
+                      id="weight-over-3700"
+                      onClick={() => updateField('weightClass', 'over3700lbs')}
+                      className={`min-h-[44px] rounded-2xl border p-3.5 text-left transition-all cursor-pointer ${
+                        inputs.weightClass === 'over3700lbs'
+                          ? 'border-indigo-500 bg-indigo-50/50 dark:border-indigo-500 dark:bg-indigo-950/40'
+                          : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-bold text-slate-900 dark:text-white">
+                          Heavy / Trucks
+                        </span>
+                        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                          &gt; {weightSplitLabel} lbs
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                        Mid/full SUVs, pickups, vans
+                      </p>
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Registration Term Toggle */}
+            <div>
+              <div className="flex items-center justify-between">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  Registration term
+                </label>
+                <span className="text-xs text-slate-500 dark:text-slate-400">{rule.label} tag options</span>
+              </div>
+              {offeredTerms.length === 1 ? (
+                // A state with one registration term shows it as the only option, not a toggle
+                <div className="mt-2 rounded-2xl bg-slate-100 p-1.5 dark:bg-slate-800/80">
+                  <div
+                    id={`term-${offeredTerms[0]}-year`}
+                    className="flex min-h-[44px] items-center justify-center rounded-xl bg-white py-2.5 text-xs font-bold text-indigo-600 shadow-sm dark:bg-slate-900 dark:text-indigo-400"
+                  >
+                    {offeredTerms[0]}-Year Term ({rule.label} registers for {TERM_WORDS[offeredTerms[0]]})
+                  </div>
+                </div>
+              ) : (
+                <div
+                  className={`mt-2 grid gap-2 rounded-2xl bg-slate-100 p-1.5 dark:bg-slate-800/80 ${
+                    offeredTerms.length === 3 ? 'grid-cols-3' : 'grid-cols-2'
+                  }`}
+                >
+                  {offeredTerms.map((term) => (
+                    <button
+                      key={term}
+                      type="button"
+                      id={`term-${term}-year`}
+                      onClick={() => updateField('registrationTerm', term)}
+                      className={`flex min-h-[44px] items-center justify-center rounded-xl py-2.5 text-xs font-bold transition-all cursor-pointer ${
+                        effectiveTerm === term
+                          ? 'bg-white text-indigo-600 shadow-sm dark:bg-slate-900 dark:text-indigo-400'
+                          : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                      }`}
+                    >
+                      {TERM_LABELS[term]}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Fuel Type / EV Surcharge Option */}
+            <div>
+              <div className="flex items-center justify-between">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  Powertrain / fuel type
+                </label>
+                <span className="text-xs text-slate-500 dark:text-slate-400">EV surcharge rules</span>
+              </div>
+              <div className="mt-2 grid grid-cols-3 gap-2">
+                {[
+                  { id: 'gasoline', label: 'Gas / Diesel', sub: '$0 surcharge' },
+                  {
+                    id: 'ev',
+                    label: 'Battery EV',
+                    sub: fuelFeeLabel(rule, 'ev', inputs.vehicleType)
+                  },
+                  {
+                    id: 'phev',
+                    label: 'Plug-in Hybrid',
+                    sub: fuelFeeLabel(rule, 'phev', inputs.vehicleType)
+                  }
+                ].map((f) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => updateField('fuelType', f.id as FuelType)}
+                    className={`flex min-h-[44px] flex-col items-center justify-center rounded-2xl border p-2.5 text-center transition-all cursor-pointer ${
+                      inputs.fuelType === f.id
+                        ? 'border-indigo-500 bg-indigo-50/50 dark:border-indigo-500 dark:bg-indigo-950/40'
+                        : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900'
+                    }`}
+                  >
+                    <span className="block text-xs font-bold text-slate-900 dark:text-white">
+                      {f.label}
+                    </span>
+                    <span className="block text-xs font-medium text-slate-600 dark:text-slate-400">
+                      {f.sub}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
           </div>
         </div>
-
-        {/* Book Value (states with a book value assessment rule, e.g. Maryland) */}
-        {rule.bookValueAssessment && (
-          <div>
-            <div className="flex items-center justify-between">
-              <label
-                htmlFor="book-value-input"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
-              >
-                Book Value (NADA Retail)
-              </label>
-              <span className="text-xs text-slate-500 dark:text-slate-400">Optional</span>
-            </div>
-            <div className="relative mt-2">
-              <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
-                <span className="text-base font-bold text-slate-500 dark:text-slate-400">$</span>
-              </div>
-              <input
-                type="number"
-                id="book-value-input"
-                inputMode="decimal"
-                min="0"
-                step="100"
-                value={inputs.bookValue || ''}
-                onChange={(e) => {
-                  const n = parseFloat(e.target.value);
-                  updateField('bookValue', Number.isFinite(n) && n > 0 ? n : undefined);
-                }}
-                placeholder="Leave blank if unknown"
-                className="block w-full min-h-[44px] rounded-2xl border border-slate-200 bg-white py-3 pl-8 pr-4 text-base font-bold text-slate-900 shadow-xs transition-all focus:border-indigo-500 focus:outline-none focus:ring-3 focus:ring-indigo-500/10 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-              />
-            </div>
-            <p id="book-value-help" className="mt-1.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-              {vehicleAge >= rule.bookValueAssessment.maxVehicleAge
-                ? `Not used for vehicles ${rule.bookValueAssessment.maxVehicleAge} or more years old. They are taxed on the price.`
-                : `Used only if your price is more than $${rule.bookValueAssessment.priceBelowBookThreshold.toLocaleString()} below book value. ${rule.label} may then assess the tax on the book value.`}
-            </p>
-          </div>
-        )}
 
         {/* Standard Presumptive Value (states with a presumptive value rule, e.g. Texas) */}
         {rule.presumptiveValueRule && (
@@ -396,9 +669,9 @@ export function VehicleInputForm({
             <div className="flex items-center justify-between">
               <label
                 htmlFor="spv-input"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
+                className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
               >
-                Standard Presumptive Value (SPV)
+                Standard presumptive value (SPV)
               </label>
               <span className="text-xs text-slate-500 dark:text-slate-400">Optional</span>
             </div>
@@ -429,9 +702,9 @@ export function VehicleInputForm({
               <div className="mt-3">
                 <label
                   htmlFor="appraisal-input"
-                  className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
+                  className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
                 >
-                  Certified Appraisal (Form 14-128)
+                  Certified appraisal (Form 14-128)
                 </label>
                 <div className="relative mt-2">
                   <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
@@ -466,9 +739,9 @@ export function VehicleInputForm({
             <div className="flex items-center justify-between">
               <label
                 htmlFor="horsepower-select"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
+                className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
               >
-                Taxable Horsepower
+                Taxable horsepower
               </label>
               <span className="text-xs text-slate-500 dark:text-slate-400">Sets the registration fee</span>
             </div>
@@ -500,9 +773,9 @@ export function VehicleInputForm({
             <div className="flex items-center justify-between">
               <label
                 htmlFor="vehicle-weight-input"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
+                className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
               >
-                Vehicle Weight (lbs)
+                Vehicle weight (lbs)
               </label>
               <span className="text-xs text-slate-500 dark:text-slate-400">Sets the registration fee</span>
             </div>
@@ -535,9 +808,9 @@ export function VehicleInputForm({
             <div className="flex items-center justify-between">
               <label
                 htmlFor="list-price-input"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
+                className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
               >
-                Original MSRP (List Price)
+                Original MSRP (list price)
               </label>
               <span className="text-xs text-slate-500 dark:text-slate-400">{annualTax ? 'Sets the yearly tax' : 'Sets the registration fee'}</span>
             </div>
@@ -569,232 +842,11 @@ export function VehicleInputForm({
           </div>
         )}
 
-        {/* Weight Class (Passenger Cars only; hidden when the state's fee does not depend on weight) */}
-        {inputs.vehicleType === 'passenger' && !weightChart && !feeNotByWeight && passengerFeeVariesByWeight && (
-          <div>
-            <div className="flex items-center justify-between">
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                Vehicle Weight Classification
-              </label>
-              <span className="text-xs text-slate-500 dark:text-slate-400">
-                {isMaryland ? 'Class A & M Tiers (SB 362)' : 'Standard Passenger'}
-              </span>
-            </div>
-
-            {isMaryland || rule.registration.passenger.under3500lbs ? (
-              <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
-                <button
-                  type="button"
-                  id="weight-under-3500"
-                  onClick={() => updateField('weightClass', 'under3500lbs')}
-                  className={`min-h-[44px] rounded-2xl border p-3.5 text-left transition-all cursor-pointer ${
-                    inputs.weightClass === 'under3500lbs'
-                      ? 'border-indigo-500 bg-indigo-50/50 dark:border-indigo-500 dark:bg-indigo-950/40'
-                      : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900'
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-900 dark:text-white">
-                      Light
-                    </span>
-                    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                      0–3,500 lbs
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                    $120.50/yr (Compacts, subcompacts)
-                  </p>
-                </button>
-
-                <button
-                  type="button"
-                  id="weight-3501-3700"
-                  onClick={() => updateField('weightClass', '3501to3700lbs')}
-                  className={`min-h-[44px] rounded-2xl border p-3.5 text-left transition-all cursor-pointer ${
-                    inputs.weightClass === '3501to3700lbs'
-                      ? 'border-indigo-500 bg-indigo-50/50 dark:border-indigo-500 dark:bg-indigo-950/40'
-                      : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900'
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-900 dark:text-white">
-                      Standard
-                    </span>
-                    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                      3,501–3,700 lbs
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                    $125.50/yr (Mid-size sedans, compact SUVs)
-                  </p>
-                </button>
-
-                <button
-                  type="button"
-                  id="weight-over-3700"
-                  onClick={() => updateField('weightClass', 'over3700lbs')}
-                  className={`min-h-[44px] rounded-2xl border p-3.5 text-left transition-all cursor-pointer ${
-                    inputs.weightClass === 'over3700lbs'
-                      ? 'border-indigo-500 bg-indigo-50/50 dark:border-indigo-500 dark:bg-indigo-950/40'
-                      : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900'
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-900 dark:text-white">
-                      Heavy / Trucks
-                    </span>
-                    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                      &gt; 3,700 lbs
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                    $191.50/yr (Mid/full SUVs, pickups, vans)
-                  </p>
-                </button>
-              </div>
-            ) : (
-              <div className="mt-2 grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  id="weight-under-3700"
-                  onClick={() => updateField('weightClass', 'under3700lbs')}
-                  className={`min-h-[44px] rounded-2xl border p-3.5 text-left transition-all cursor-pointer ${
-                    inputs.weightClass === 'under3700lbs' || inputs.weightClass === 'under3500lbs' || inputs.weightClass === '3501to3700lbs'
-                      ? 'border-indigo-500 bg-indigo-50/50 dark:border-indigo-500 dark:bg-indigo-950/40'
-                      : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900'
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-900 dark:text-white">
-                      Standard / Light
-                    </span>
-                    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                      ≤ {weightSplitLabel} lbs
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                    Sedans, compact crossovers, hatchbacks
-                  </p>
-                </button>
-
-                <button
-                  type="button"
-                  id="weight-over-3700"
-                  onClick={() => updateField('weightClass', 'over3700lbs')}
-                  className={`min-h-[44px] rounded-2xl border p-3.5 text-left transition-all cursor-pointer ${
-                    inputs.weightClass === 'over3700lbs'
-                      ? 'border-indigo-500 bg-indigo-50/50 dark:border-indigo-500 dark:bg-indigo-950/40'
-                      : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900'
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-900 dark:text-white">
-                      Heavy / Trucks
-                    </span>
-                    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                      &gt; {weightSplitLabel} lbs
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                    Mid/full SUVs, pickups, vans
-                  </p>
-                </button>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Registration Term Toggle */}
-        <div>
-          <div className="flex items-center justify-between">
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-              Registration Term
-            </label>
-            <span className="text-xs text-slate-500 dark:text-slate-400">{rule.label} tag options</span>
-          </div>
-          {offeredTerms.length === 1 ? (
-            // A state with one registration term shows it as the only option, not a toggle
-            <div className="mt-2 rounded-2xl bg-slate-100 p-1.5 dark:bg-slate-800/80">
-              <div
-                id={`term-${offeredTerms[0]}-year`}
-                className="flex min-h-[44px] items-center justify-center rounded-xl bg-white py-2.5 text-xs font-bold text-indigo-600 shadow-sm dark:bg-slate-900 dark:text-indigo-400"
-              >
-                {offeredTerms[0]}-Year Term ({rule.label} registers for {TERM_WORDS[offeredTerms[0]]})
-              </div>
-            </div>
-          ) : (
-            <div
-              className={`mt-2 grid gap-2 rounded-2xl bg-slate-100 p-1.5 dark:bg-slate-800/80 ${
-                offeredTerms.length === 3 ? 'grid-cols-3' : 'grid-cols-2'
-              }`}
-            >
-              {offeredTerms.map((term) => (
-                <button
-                  key={term}
-                  type="button"
-                  id={`term-${term}-year`}
-                  onClick={() => updateField('registrationTerm', term)}
-                  className={`flex min-h-[44px] items-center justify-center rounded-xl py-2.5 text-xs font-bold transition-all cursor-pointer ${
-                    effectiveTerm === term
-                      ? 'bg-white text-indigo-600 shadow-sm dark:bg-slate-900 dark:text-indigo-400'
-                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
-                  }`}
-                >
-                  {TERM_LABELS[term]}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* Fuel Type / EV Surcharge Option */}
-        <div>
-          <div className="flex items-center justify-between">
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-              Powertrain / Fuel Type
-            </label>
-            <span className="text-xs text-slate-500 dark:text-slate-400">EV surcharge rules</span>
-          </div>
-          <div className="mt-2 grid grid-cols-3 gap-2">
-            {[
-              { id: 'gasoline', label: 'Gas / Diesel', sub: '$0 surcharge' },
-              {
-                id: 'ev',
-                label: 'Battery EV',
-                sub: fuelFeeLabel(rule, 'ev', inputs.vehicleType)
-              },
-              {
-                id: 'phev',
-                label: 'Plug-in Hybrid',
-                sub: fuelFeeLabel(rule, 'phev', inputs.vehicleType)
-              }
-            ].map((f) => (
-              <button
-                key={f.id}
-                type="button"
-                onClick={() => updateField('fuelType', f.id as FuelType)}
-                className={`flex min-h-[44px] flex-col items-center justify-center rounded-2xl border p-2.5 text-center transition-all cursor-pointer ${
-                  inputs.fuelType === f.id
-                    ? 'border-indigo-500 bg-indigo-50/50 dark:border-indigo-500 dark:bg-indigo-950/40'
-                    : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900'
-                }`}
-              >
-                <span className="block text-xs font-bold text-slate-900 dark:text-white">
-                  {f.label}
-                </span>
-                <span className="block text-xs font-medium text-slate-500 dark:text-slate-400">
-                  {f.sub}
-                </span>
-              </button>
-            ))}
-          </div>
-        </div>
-
         {/* Financed Purchase Toggle (Lien Fee) */}
         <div>
           <div className="flex items-center justify-between">
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-              Financing &amp; Lien Filing
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              Financing &amp; lien filing
             </label>
             <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
               Lien fee: ${rule.lienFilingFee}.00
@@ -819,7 +871,7 @@ export function VehicleInputForm({
                   $0 Fee
                 </span>
               </div>
-              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
                 Paid in full, no bank lien
               </p>
             </button>
@@ -842,7 +894,7 @@ export function VehicleInputForm({
                   +${rule.lienFilingFee}.00
                 </span>
               </div>
-              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
                 Security interest filing
               </p>
             </button>
@@ -853,7 +905,7 @@ export function VehicleInputForm({
         {plateFees && (
           <div>
             <div className="flex items-center justify-between">
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Do you have a {rule.label} license plate to transfer?
               </label>
             </div>
@@ -875,7 +927,7 @@ export function VehicleInputForm({
                     +${plateFees.initialRegistrationFee + newPlateCost}
                   </span>
                 </div>
-                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
                   {plateFees.initialRegistrationFee > 0
                     ? `$${plateFees.initialRegistrationFee} initial registration + $${newPlateCost} plate`
                     : `New plates, $${newPlateCost}`}
@@ -896,7 +948,7 @@ export function VehicleInputForm({
                   <span className="text-xs font-bold text-slate-900 dark:text-white">Yes</span>
                   <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">${plateFees.plateTransferFee ?? 0}</span>
                 </div>
-                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
                   A plate registered in your name
                 </p>
               </button>
@@ -913,9 +965,9 @@ export function VehicleInputForm({
           <div className="flex items-center justify-between">
             <label
               htmlFor="trade-in-input"
-              className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
+              className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
             >
-              {rule.soldVehicleCredit ? 'Trade-in or Sold Vehicle Value (Optional)' : 'Trade-in Value (Optional)'}
+              {rule.soldVehicleCredit ? 'Trade-in or sold vehicle value (optional)' : 'Trade-in value (optional)'}
             </label>
             {rule.tradeInDeductible ? (
               <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">

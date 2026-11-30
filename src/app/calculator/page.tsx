@@ -184,14 +184,14 @@ export default function CalculatorHubPage() {
 
           <div className="mt-6 overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-200 bg-slate-50 font-bold uppercase tracking-wider text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+              <thead className="border-b border-slate-200 bg-slate-50 font-bold text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
                 <tr>
                   <th scope="col" className="px-4 py-3.5">State</th>
-                  <th scope="col" className="px-4 py-3.5">Tax / Fee Rate</th>
-                  <th scope="col" className="px-4 py-3.5">Tax Base</th>
-                  <th scope="col" className="px-4 py-3.5">Title Fee</th>
-                  <th scope="col" className="px-4 py-3.5">Lien Fee</th>
-                  <th scope="col" className="px-4 py-3.5">Trade-in Credit</th>
+                  <th scope="col" className="px-4 py-3.5">Tax / fee rate</th>
+                  <th scope="col" className="px-4 py-3.5">Tax base</th>
+                  <th scope="col" className="px-4 py-3.5">Title fee</th>
+                  <th scope="col" className="px-4 py-3.5">Lien fee</th>
+                  <th scope="col" className="px-4 py-3.5">Trade-in credit</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">

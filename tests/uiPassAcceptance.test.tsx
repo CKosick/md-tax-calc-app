@@ -110,7 +110,8 @@ describe('CarTaxHub UI Pass Acceptance Tests', () => {
       const preset25k = screen.getByRole('button', { name: /\$25,000/i });
       expect(preset25k.className).toContain('min-h-[44px]');
 
-      // All 5 year presets visible and styled with min-h-[44px]
+      // All 5 year presets visible (once Refine is open) and styled with min-h-[44px]
+      fireEvent.click(screen.getByRole('button', { name: /refine your estimate/i })); // the secondary fields sit in the Refine section (2026-11-29)
       const yearPresets = getModelYearPresets(getCalculationYear());
       yearPresets.forEach((yr) => {
         const yrBtn = screen.getByRole('button', { name: String(yr) });

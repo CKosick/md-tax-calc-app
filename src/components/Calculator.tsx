@@ -12,6 +12,7 @@ import { getDefaultInputs, getOfferedTerms, inputsFromSearchParams } from '@/lib
 import { getPublishedFaqs } from '@/lib/faqs';
 import { VehicleInputForm } from './VehicleInputForm';
 import { CostSummaryCard } from './CostSummaryCard';
+import { usePulseOnChange } from '@/lib/usePulseOnChange';
 import { Disclaimers } from './Disclaimers';
 import { FaqSection } from './FaqSection';
 import { PartnerDisclosure, PartnerSlot, getVisiblePartnerSlots } from './PartnerSlot';
@@ -152,6 +153,7 @@ function CalculatorView({
     (breakdown.localTaxMax ?? 0) > 0
       ? `${formatCurrency(breakdown.totalFirstYearCostMin)} – ${formatCurrency(breakdown.totalFirstYearCostMax)}`
       : formatCurrency(breakdown.totalFirstYearCost);
+  const stickyPulse = usePulseOnChange(stickyTotalFormatted);
 
   const handleSeeBreakdown = () => {
     const results = document.getElementById('calculator-results');
@@ -178,7 +180,7 @@ function CalculatorView({
       <>
       {/* Breadcrumb Navigation */}
       <nav aria-label="Breadcrumb" className="print:hidden mb-2 sm:mb-4 flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
-        <Link href="/" className="inline-flex min-h-[44px] items-center hover:text-indigo-600 dark:hover:text-indigo-400">
+        <Link href="/" className="-mx-1.5 inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-1.5 hover:text-indigo-600 dark:hover:text-indigo-400">
           Home
         </Link>
         <span className="text-slate-300 dark:text-slate-600">/</span>
@@ -198,10 +200,11 @@ function CalculatorView({
           <span>{initialRule.label} rates last verified: {initialRule.lastVerified ?? LAST_VERIFIED_DATE}</span>
         </div>
         <h1 className="mt-2 sm:mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl dark:text-white">
-          {initialRule.label} Private Party Car Tax Calculator
+          <span className="sm:hidden">{initialRule.label} car tax calculator</span>
+          <span className="hidden sm:inline">{initialRule.label} Private Party Car Tax Calculator</span>
         </h1>
         <p className="mt-2 sm:mt-3 max-w-3xl text-sm lg:text-base leading-relaxed text-slate-600 dark:text-slate-300">
-          Estimate your first-year out-of-pocket costs for a private vehicle sale in {initialRule.label}. Includes {taxPhrase}, {formatDollars(initialRule.titleFee)} certificate of title fee, {formatTermPhrase(getOfferedTerms(initialRule))} tag registration, and state-specific regulations.
+          Estimate your first-year out-of-pocket costs for a private sale in {initialRule.label}. Includes {taxPhrase}, {formatDollars(initialRule.titleFee)} certificate of title fee, {formatTermPhrase(getOfferedTerms(initialRule))} tag registration, and state-specific regulations.
         </p>
         {/* Print only: where the printed estimate came from */}
         <p className="hidden print:block mt-2 text-xs text-slate-600">
@@ -375,11 +378,13 @@ function CalculatorView({
             className="min-h-[44px] min-w-0 flex-1 rounded-xl text-left focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
             aria-label={`Estimated taxes and fees ${stickyTotalFormatted}. See the breakdown`}
           >
-            <span className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <span className="block text-xs font-semibold text-slate-500 dark:text-slate-400">
               Estimated taxes &amp; fees
             </span>
             <span className="block truncate text-base font-extrabold text-slate-900 dark:text-white sm:text-lg">
-              {stickyTotalFormatted}
+              <span key={stickyPulse} id="sticky-total" className={`-mx-1 rounded-md px-1 ${stickyPulse > 0 ? 'total-pulse' : ''}`}>
+                {stickyTotalFormatted}
+              </span>
             </span>
             {/* Visible label for the jump the whole button already makes (ruled 2026-11-25) */}
             <span id="sticky-see-breakdown" aria-hidden="true" className="mt-0.5 inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-300">

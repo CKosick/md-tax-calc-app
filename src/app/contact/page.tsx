@@ -52,8 +52,8 @@ export default function ContactPage() {
             </p>
 
             <div className="mt-8 rounded-2xl bg-indigo-50/80 p-6 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/50">
-              <span className="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
-                Official Contact Email
+              <span className="text-xs font-bold text-indigo-700 dark:text-indigo-300">
+                Official contact email
               </span>
               <div className="mt-2 flex items-center gap-3">
                 <svg className="h-6 w-6 text-indigo-600 dark:text-indigo-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">

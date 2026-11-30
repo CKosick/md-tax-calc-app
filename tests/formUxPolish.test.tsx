@@ -32,7 +32,7 @@ afterEach(() => {
 describe('Form UX polish, November 2026', () => {
   it('Maryland labels the book value field NADA Retail, matching the rest of the page', () => {
     render(<Calculator initialRule={rule('maryland')} />);
-    expect(screen.getByLabelText('Book Value (NADA Retail)')).toBeTruthy();
+    expect(screen.getByLabelText('Book value (NADA retail)')).toBeTruthy(); // sentence case since 2026-11-29
     expect(document.body.textContent).not.toContain('J.D. Power');
   });
 
@@ -100,7 +100,7 @@ describe('Form UX polish, November 2026', () => {
   it.each(['maryland', 'florida', 'nevada', 'texas'])('%s: the intro estimates rather than overclaims, with cents only when needed', (key) => {
     const r = rule(key);
     const text = pageText(key);
-    expect(text).toContain(`Estimate your first-year out-of-pocket costs for a private vehicle sale in ${r.label}. Includes `);
+    expect(text).toContain(`Estimate your first-year out-of-pocket costs for a private sale in ${r.label}. Includes `);
     expect(text).toContain(`${formatDollars(r.titleFee)} certificate of title fee`);
     expect(text).not.toContain('Calculate your true');
     expect(text).not.toContain('Accurately');

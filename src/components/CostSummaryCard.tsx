@@ -9,6 +9,7 @@ import { getVisibleSources } from '@/lib/sources';
 import { buildShareSearchParams } from '@/lib/shareParams';
 import { ratePercent } from '@/lib/formatters';
 import { EmailEstimate } from './EmailEstimate';
+import { usePulseOnChange } from '@/lib/usePulseOnChange';
 
 interface CostSummaryCardProps {
   breakdown: CostBreakdown;
@@ -53,6 +54,7 @@ export function CostSummaryCard({
     (breakdown.localTaxMax ?? 0) > 0
       ? `${formatCurrency(breakdown.totalFirstYearCostMin)} – ${formatCurrency(breakdown.totalFirstYearCostMax)}`
       : formatCurrency(breakdown.totalFirstYearCost);
+  const totalPulse = usePulseOnChange(totalFormatted);
 
   const handleShare = async () => {
     if (typeof window === 'undefined') return;
@@ -111,7 +113,7 @@ export function CostSummaryCard({
             </h2>
           </div>
           <div className="text-right">
-            <span className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
               Jurisdiction
             </span>
             <p className="text-sm font-bold text-slate-800 dark:text-slate-200">
@@ -125,11 +127,16 @@ export function CostSummaryCard({
           {/* The row wraps: when the total and the Save / Share button don't fit side by side (the lg two-column layout), the button drops under the total instead of overflowing the card */}
           <div id="results-hero-row" className="flex flex-col sm:flex-row sm:flex-wrap sm:items-start sm:justify-between gap-3">
             <div className="min-w-0">
-              <span className="text-xs font-medium uppercase tracking-wider text-indigo-300">
+              <span className="text-xs font-medium text-indigo-300">
                 Estimated taxes &amp; fees
               </span>
               <div className="mt-1 flex items-baseline gap-2">
-                <span className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+                {/* Brief highlight when an input changes the total; none under prefers-reduced-motion (globals.css) */}
+                <span
+                  key={totalPulse}
+                  id="results-total"
+                  className={`-mx-1 rounded-lg px-1 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl ${totalPulse > 0 ? 'total-pulse' : ''}`}
+                >
                   {totalFormatted}
                 </span>
               </div>
@@ -168,9 +175,9 @@ export function CostSummaryCard({
 
         {/* Itemized Breakdown List - Exact §3 Order */}
         <div className="space-y-4">
-          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            <span>Itemized Line Item</span>
-            <span>Estimated Fee</span>
+          <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <span>Itemized line item</span>
+            <span>Estimated fee</span>
           </div>
 
           <div className="divide-y divide-slate-100 text-sm dark:divide-slate-800/80">
@@ -436,7 +443,7 @@ export function CostSummaryCard({
                     href={source.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[32px] items-center gap-1.5 text-xs font-semibold text-indigo-600 underline underline-offset-2 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-indigo-600 underline underline-offset-2 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
                   >
                     <span className="break-all">{source.label}</span>
                     <svg className="h-3.5 w-3.5 shrink-0" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" aria-hidden="true">

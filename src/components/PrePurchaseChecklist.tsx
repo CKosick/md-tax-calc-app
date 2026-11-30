@@ -93,10 +93,10 @@ export function PrePurchaseChecklist({ rule, breakdown, guides, children }: PreP
 
         {documents.length > 0 && guides?.privateSale && (
           <Step number={++step} title="Bring these documents">
-            <ul className="mt-1 space-y-2" data-checklist-source="private-sale-guide">
+            <ul className="mt-1" data-checklist-source="private-sale-guide">
               {documents.map((doc) => (
                 <li key={doc}>
-                  <label className="flex min-h-[28px] cursor-pointer items-start gap-2.5">
+                  <label className="flex min-h-[44px] cursor-pointer items-start gap-2.5 py-1.5">
                     <input type="checkbox" className="mt-1 h-4 w-4 shrink-0 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
                     <span>{doc}</span>
                   </label>
@@ -105,7 +105,7 @@ export function PrePurchaseChecklist({ rule, breakdown, guides, children }: PreP
             </ul>
             <p className="mt-2 text-xs">
               From our guide:{' '}
-              <Link href={guides.privateSale.href} className="font-semibold text-indigo-600 hover:underline dark:text-indigo-400">
+              <Link href={guides.privateSale.href} className="-my-3.5 inline-flex min-h-[44px] items-center font-semibold text-indigo-600 hover:underline dark:text-indigo-400">
                 {guides.privateSale.title}
               </Link>
             </p>
@@ -135,7 +135,7 @@ export function PrePurchaseChecklist({ rule, breakdown, guides, children }: PreP
             {guides?.gift && (
               <p className="mt-2 text-xs">
                 Steps:{' '}
-                <Link href={guides.gift.href} className="font-semibold text-indigo-600 hover:underline dark:text-indigo-400">
+                <Link href={guides.gift.href} className="-my-3.5 inline-flex min-h-[44px] items-center font-semibold text-indigo-600 hover:underline dark:text-indigo-400">
                   {guides.gift.title}
                 </Link>
               </p>

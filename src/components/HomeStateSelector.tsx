@@ -12,10 +12,9 @@ interface StateOption {
 
 interface HomeStateSelectorProps {
   states: StateOption[];
-  featuredStates: { slug: string; label: string }[];
 }
 
-export function HomeStateSelector({ states, featuredStates }: HomeStateSelectorProps) {
+export function HomeStateSelector({ states }: HomeStateSelectorProps) {
   const router = useRouter();
 
   const handleSelect = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -69,20 +68,6 @@ export function HomeStateSelector({ states, featuredStates }: HomeStateSelectorP
             <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
           </svg>
         </Link>
-      </div>
-
-      {/* Popular Quick-Jump Tags - Min 44px tap targets */}
-      <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-        <span className="font-semibold text-slate-700 dark:text-slate-300">Popular:</span>
-        {featuredStates.map((st) => (
-          <Link
-            key={st.slug}
-            href={`/calculator/${st.slug}`}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-indigo-50 hover:text-indigo-600 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
-          >
-            {st.label}
-          </Link>
-        ))}
       </div>
     </div>
   );

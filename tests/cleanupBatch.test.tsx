@@ -77,6 +77,7 @@ describe('Vehicle age never displays as negative', () => {
   it('calculator in 2027: presets, age label, and rates badge', () => {
     useSystemDate('2027-03-01T12:00:00');
     const { container } = render(<Calculator initialRule={mdRule} />);
+    fireEvent.click(screen.getByRole('button', { name: /refine your estimate/i })); // the secondary fields sit in the Refine section (2026-11-29)
 
     for (const yr of [2025, 2022, 2020, 2018, 2016]) {
       expect(screen.getByRole('button', { name: String(yr) })).toBeDefined();
