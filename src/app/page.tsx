@@ -157,7 +157,7 @@ export default function HomePage() {
                 Statutory Estimators
               </span>
               <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-                Popular State Vehicle Tax Calculators
+                Popular state vehicle tax calculators
               </h2>
               <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
                 Instant calculations tailored to state department of revenue and DMV guidelines:
@@ -233,7 +233,7 @@ export default function HomePage() {
                 Step-by-Step Guides
               </span>
               <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-                Buying, Gifting, or Moving With a Car
+                Buying, gifting, or moving with a car
               </h2>
               <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
                 What to do, what to bring, and what it costs, checked against each state’s motor vehicle agency:
@@ -282,7 +282,7 @@ export default function HomePage() {
                 Transparent &amp; Sourced
               </span>
               <h2 className="mt-1 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-                How CarTaxHub Calculates Your First-Year Costs
+                How CarTaxHub calculates your first-year costs
               </h2>
               <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">
                 Private sales avoid dealership doc fees, but DMV taxes and titling still add up. We model each jurisdiction&apos;s exact formulas:
@@ -295,7 +295,7 @@ export default function HomePage() {
                   1
                 </div>
                 <h3 className="mt-4 text-base font-bold text-slate-900 dark:text-white">
-                  State Sales, Use &amp; Excise Tax
+                  State sales, use &amp; excise tax
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                   Calculates statutory rates from 0% (in occasional-sale states like NV, NH, MT, OR, DE) up to tiered brackets (CT luxury tiers, DC weight/MPG formulas, IL Form RUT-50 tables).
@@ -307,7 +307,7 @@ export default function HomePage() {
                   2
                 </div>
                 <h3 className="mt-4 text-base font-bold text-slate-900 dark:text-white">
-                  Title &amp; Security Lien Fees
+                  Title &amp; security lien fees
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                   Itemizes mandatory state certificate of title transfer fees and optional security interest / lien recordation costs when financing through a private-party auto lender.
@@ -319,7 +319,7 @@ export default function HomePage() {
                   3
                 </div>
                 <h3 className="mt-4 text-base font-bold text-slate-900 dark:text-white">
-                  Tags, Registration &amp; Fuel Surcharges
+                  Tags, registration &amp; fuel surcharges
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                   Accounts for vehicle weight tiers, 1- or 2-year renewal terms, passenger vs. motorcycle classification, and annual EV / plug-in hybrid statutory road improvement surcharges.
@@ -333,7 +333,7 @@ export default function HomePage() {
         <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="rounded-3xl bg-gradient-to-r from-indigo-900 to-slate-900 p-8 text-center text-white shadow-xl sm:p-12">
             <h2 className="text-2xl font-extrabold sm:text-3xl">
-              Ready to Estimate Your State&apos;s Car Costs?
+              Ready to estimate your state&apos;s car costs?
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-sm text-indigo-200">
               Access all 50 US states and Washington DC in our comprehensive fee directory with comparison tables and statutory citations.

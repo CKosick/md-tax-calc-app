@@ -175,7 +175,7 @@ export function VehicleTaxComparisonTables({
               <span>Section 3: Comprehensive Rankings</span>
             </div>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-              Total First-Year Vehicle Cost by State
+              Total first-year vehicle cost by state
             </h2>
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               Ranked from cheapest to most expensive for a standard $25,000 passenger purchase (sales tax + title fee + 1-year registration). Click column headers to sort.
@@ -311,7 +311,7 @@ export function VehicleTaxComparisonTables({
             <span>Section 4: Tax Rates</span>
           </div>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-            State Vehicle Sales &amp; Use Tax Rates (Ranked)
+            State vehicle sales &amp; use tax rates (ranked)
           </h2>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Ranked by statutory state-level sales, excise, or use tax rate descending. Illinois utilizes statutory Form RUT-50 flat brackets and is categorized with its official flat schedule.
@@ -426,7 +426,7 @@ export function VehicleTaxComparisonTables({
             <span>Section 5: Title &amp; Admin Fees</span>
           </div>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-            Certificate of Title Fees by State (Ranked)
+            Certificate of title fees by state (ranked)
           </h2>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Mandatory title issuance fees charged by state DMVs and county tax collectors upon ownership transfer, ranked from highest to lowest.

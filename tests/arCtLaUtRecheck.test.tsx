@@ -66,7 +66,7 @@ describe('Connecticut re-check', () => {
     const b = calc(ct);
     expect(b.registrationTotal).toBe(169);
     expect(calc(ct, { vehicleType: 'motorcycle' }).registrationTotal).toBe(112);
-    expect(b.itemizedList.find((i) => i.id === 'registration-fee')?.label).toContain('3-Year Term');
+    expect(b.itemizedList.find((i) => i.id === 'registration-fee')?.label).toContain('3-year term');
   });
 
   it('a share link cannot switch Connecticut to a 1- or 2-year term', () => {

@@ -206,7 +206,7 @@ export default function VehicleTaxByStatePage() {
           {/* Section 2: Key Findings Callouts (3-4 stat cards computed at build time) */}
           <section className="mt-10" aria-labelledby="key-findings-heading">
             <h2 id="key-findings-heading" className="sr-only">
-              Key Findings &amp; Summary Statistics
+              Key findings &amp; summary statistics
             </h2>
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {/* Card 1: 0% Tax States */}
@@ -295,7 +295,7 @@ export default function VehicleTaxByStatePage() {
               </span>
               <div>
                 <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-2xl">
-                  States With No Statewide Vehicle Tax on Private Sales
+                  States with no statewide vehicle tax on private sales
                 </h2>
                 <p className="text-xs text-emerald-800 dark:text-emerald-300">
                   7 jurisdictions exempt casual or private-party vehicle transactions from state sales tax
@@ -336,7 +336,7 @@ export default function VehicleTaxByStatePage() {
                 Complete Directory
               </span>
               <h2 id="all-calculators-grid" className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-                Individual State Car Tax Calculators
+                Individual state car tax calculators
               </h2>
               <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
                 Explore dedicated statutory calculators for all 50 states + DC, featuring vehicle age adjustments, weight classes, and local tax rules:
@@ -379,7 +379,7 @@ export default function VehicleTaxByStatePage() {
                 Statutory Guidance
               </span>
               <h2 id="faq-heading" className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-                Frequently Asked Questions: Vehicle Tax by State
+                Frequently asked questions: vehicle tax by state
               </h2>
             </div>
 
@@ -409,7 +409,7 @@ export default function VehicleTaxByStatePage() {
               </span>
             </div>
             <h2 id="methodology-heading" className="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-              Comparative Ranking Methodology
+              Comparative ranking methodology
             </h2>
 
             <div className="mt-4 space-y-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
@@ -419,7 +419,7 @@ export default function VehicleTaxByStatePage() {
 
               <div className="rounded-2xl border border-slate-200/90 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40">
                 <h3 className="font-bold text-slate-900 dark:text-white">
-                  The Standard Vehicle Scenario
+                  The standard vehicle scenario
                 </h3>
                 <ul className="mt-2 grid grid-cols-1 gap-2 text-xs sm:grid-cols-2 sm:text-sm text-slate-700 dark:text-slate-300">
                   <li>• <strong>Purchase Price:</strong> $25,000.00 cash transaction</li>

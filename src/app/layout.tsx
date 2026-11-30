@@ -152,7 +152,7 @@ export default function RootLayout({
                 href="/calculator"
                 className="inline-flex min-h-[44px] items-center px-2 text-xs font-semibold text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400"
               >
-                State Directory
+                State directory
               </Link>
             </nav>
           </div>
@@ -175,14 +175,14 @@ export default function RootLayout({
               <span>•</span>
               <Link href="/calculator/district-of-columbia-private-sale-tax-calculator" className="inline-flex min-h-[44px] items-center px-2 hover:text-indigo-600">District of Columbia</Link>
               <span>•</span>
-              <Link href="/calculator" className="inline-flex min-h-[44px] items-center px-2 hover:text-indigo-600 font-bold">All Calculators</Link>
+              <Link href="/calculator" className="inline-flex min-h-[44px] items-center px-2 hover:text-indigo-600 font-bold">All calculators</Link>
             </div>
             <div className="mt-1 flex flex-wrap items-center justify-center gap-x-1 text-xs font-medium text-slate-500 dark:text-slate-400">
               <Link href="/guides" className="inline-flex min-h-[44px] items-center px-2 hover:text-indigo-600 dark:hover:text-indigo-400">Guides</Link>
               <span>•</span>
               <Link href="/about" className="inline-flex min-h-[44px] items-center px-2 hover:text-indigo-600 dark:hover:text-indigo-400">About</Link>
               <span>•</span>
-              <Link href="/privacy" className="inline-flex min-h-[44px] items-center px-2 hover:text-indigo-600 dark:hover:text-indigo-400">Privacy Policy</Link>
+              <Link href="/privacy" className="inline-flex min-h-[44px] items-center px-2 hover:text-indigo-600 dark:hover:text-indigo-400">Privacy policy</Link>
               <span>•</span>
               <Link href="/contact" className="inline-flex min-h-[44px] items-center px-2 hover:text-indigo-600 dark:hover:text-indigo-400">Contact</Link>
             </div>

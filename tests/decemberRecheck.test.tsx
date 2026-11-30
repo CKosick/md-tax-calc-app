@@ -66,7 +66,7 @@ describe('Kansas sold vehicle wording (K.S.A. 79-3697)', () => {
   it('names a sold vehicle when the credit is applied', () => {
     render(<Calculator initialRule={rule('kansas')} />);
     fireEvent.change(screen.getByLabelText(/Trade-in or sold vehicle value/i), { target: { value: '5000' } });
-    expect(document.body.textContent).toContain('Trade-in or Sold Vehicle Credit Applied');
+    expect(document.body.textContent).toContain('Trade-in or sold vehicle credit applied');
   });
 
   it('other states keep the trade-in wording', () => {

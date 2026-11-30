@@ -117,10 +117,10 @@ describe('UI Component Unit Tests', () => {
       taxBase: 'price',
       itemizedList: [
         { id: 'excise-tax', label: 'Vehicle Excise Tax (6.5%)', amount: 975.0 },
-        { id: 'title-fee', label: 'Certificate of Title Fee', amount: 200.0 },
-        { id: 'lien-filing-fee', label: 'Lien / Security Filing Fee', amount: 0.0 },
-        { id: 'registration-fee', label: 'Registration & Tags (2-Year Term)', amount: 251.0 },
-        { id: 'total-cost', label: 'Total First-Year Out-of-Pocket Cost', amount: 1426.0, isHero: true }
+        { id: 'title-fee', label: 'Certificate of title fee', amount: 200.0 },
+        { id: 'lien-filing-fee', label: 'Lien / security filing fee', amount: 0.0 },
+        { id: 'registration-fee', label: 'Registration & tags (2-year term)', amount: 251.0 },
+        { id: 'total-cost', label: 'Total first-year out-of-pocket cost', amount: 1426.0, isHero: true }
       ]
     };
 
@@ -210,7 +210,7 @@ describe('UI Component Unit Tests', () => {
     const { container } = render(<HomePage />);
 
     expect(screen.getByRole('heading', { level: 1, name: /Private Party Car Tax Calculator for All 50 States \+ DC/i })).toBeDefined();
-    expect(screen.getByText(/How CarTaxHub Calculates Your First-Year Costs/i)).toBeDefined();
+    expect(screen.getByText(/How CarTaxHub calculates your first-year costs/)).toBeDefined();
     expect(screen.getByText(/Choose your registration state\.\.\./i)).toBeDefined();
 
     const jsonLdScripts = container.querySelectorAll('script[type="application/ld+json"]');

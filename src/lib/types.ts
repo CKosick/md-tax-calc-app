@@ -191,7 +191,7 @@ export interface StateRule {
   label: string;
   slug: string;
   /**
-   * Name of the tax on the sale in the results, when the default "Sales / Excise Tax" would mislead
+   * Name of the tax on the sale in the results, when the default "Sales / excise tax" would mislead
    * (Indiana: the vehicle excise tax is a separate yearly charge, so this line is "Sales Tax").
    */
   taxLineName?: string;

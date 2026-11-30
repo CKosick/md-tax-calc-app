@@ -64,7 +64,7 @@ export function Disclaimers({
         {localTaxNote && (
           <p className="flex items-start gap-2 font-medium text-slate-800 dark:text-slate-100">
             <span className="mt-1 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-blue-500"></span>
-            <span><strong>County &amp; Local Tax Note:</strong> {localTaxNote}</span>
+            <span><strong>County &amp; local tax note:</strong> {localTaxNote}</span>
           </p>
         )}
       </div>

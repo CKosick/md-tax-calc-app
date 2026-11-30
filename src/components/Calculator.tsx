@@ -298,7 +298,7 @@ function CalculatorView({
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
               <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-                {initialRule.label} Guides
+                {initialRule.label} guides
               </h2>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                 Step-by-step help for titling and tagging a vehicle in {initialRule.label}:
@@ -335,7 +335,7 @@ function CalculatorView({
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Other State Car Tax Calculators
+              Other state car tax calculators
             </h2>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               Calculate private-party vehicle taxes, titling, and registration across other US states:

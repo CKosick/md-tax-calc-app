@@ -157,7 +157,7 @@ describe('Form UX polish, November 2026', () => {
     clean('form', form);
     cleanup();
     const home = render(<HomePage />).container.textContent ?? '';
-    expect(home).toContain("Ready to Estimate Your State's Car Costs?");
+    expect(home).toContain("Ready to estimate your state's car costs?");
     clean('home', home);
     cleanup();
     const hubDescription = String(hubMetadata.description ?? '');

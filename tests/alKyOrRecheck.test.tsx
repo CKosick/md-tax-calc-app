@@ -99,8 +99,8 @@ describe('Oregon re-check', () => {
 
   it('shows only the two-year registration term', () => {
     const { container } = render(<Calculator initialRule={or} />);
-    expect(container.textContent).toContain('2-Year');
-    expect(container.textContent).not.toContain('1-Year Term');
+    expect(container.textContent).toContain('2-year');
+    expect(container.textContent).not.toContain('1-year term');
   });
 });
 

@@ -111,7 +111,7 @@
     "bookValueRule": "Vehicles under 5 model years old need an Affidavit for Procurement of Title (SUT-1A) if the sale price is not within $1,500 of the NADA trade-in value.",
     "bookValueNotice": {
       "maxVehicleAge": 5,
-      "heading": "Price Check Rule (Under 5 Years Old)",
+      "heading": "Price check rule (under 5 years old)",
       "text": "Because this vehicle is under 5 model years old, Virginia requires an Affidavit for Procurement of Title (Form SUT-1A) if the sale price is not within $1,500 of the NADA trade-in value."
     },
     "registration": {
@@ -2201,7 +2201,7 @@
   "indiana": {
     "label": "Indiana",
     "slug": "indiana-private-sale-tax-calculator",
-    "taxLineName": "Sales Tax",
+    "taxLineName": "Sales tax",
     "exciseTaxRate": 0.07,
     "taxBase": "price",
     "titleFee": 15,
@@ -6026,7 +6026,7 @@
       "https://legislature.maine.gov/statutes/29-A/title29-Asec501.html",
       "https://legislature.maine.gov/statutes/29-A/title29-Asec515.html"
     ],
-    "taxLineName": "Sales Tax",
+    "taxLineName": "Sales tax",
     "titleExempt": {
       "fromRegistrationYear": 26
     }

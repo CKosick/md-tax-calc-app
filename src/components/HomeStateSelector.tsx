@@ -29,7 +29,7 @@ export function HomeStateSelector({ states }: HomeStateSelectorProps) {
       <div className="flex flex-col sm:flex-row items-center gap-3">
         <div className="relative w-full flex-1">
           <label htmlFor="home-state-select" className="sr-only">
-            Select Your State
+            Select your state
           </label>
           <select
             id="home-state-select"

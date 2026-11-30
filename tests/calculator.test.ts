@@ -277,7 +277,7 @@ describe('Batch 1 (Mega-States) Worked Acceptance Tests ($15,000 baseline)', () 
     expect(res.lienFilingFee).toBe(0.00);
     expect(res.registrationTotal).toBe(151.00);
     expect(res.totalFirstYearCost).toBe(1166.00);
-    expect(res.itemizedList[0].label).toContain('Form RUT-50 Table');
+    expect(res.itemizedList[0].label).toContain('Vehicle Use Tax (Form RUT-50 table)');
     expect(res.itemizedList[0].description).toContain('Table B');
   });
 

@@ -27,17 +27,17 @@ const regLine = (key: string, extra: Partial<CalculatorInputs> = {}) => calc(key
 describe('Motorcycle registration terms (RMV fee table; WisDOT fee chart)', () => {
   it('Massachusetts: car $60 for two years; motorcycle $20 for one year', () => {
     expect(regLine('massachusetts')?.amount).toBe(60);
-    expect(regLine('massachusetts')?.label).toContain('2-Year Term');
+    expect(regLine('massachusetts')?.label).toContain('2-year term');
     expect(regLine('massachusetts', { vehicleType: 'motorcycle' })?.amount).toBe(20);
-    expect(regLine('massachusetts', { vehicleType: 'motorcycle' })?.label).toContain('1-Year Term');
+    expect(regLine('massachusetts', { vehicleType: 'motorcycle' })?.label).toContain('1-year term');
     expect(getOfferedTerms(rule('massachusetts'), 'motorcycle')).toEqual([1]);
   });
 
   it('Wisconsin: car $85 for one year; motorcycle $23 for two years (biennial)', () => {
     expect(regLine('wisconsin')?.amount).toBe(85);
-    expect(regLine('wisconsin')?.label).toContain('1-Year Term');
+    expect(regLine('wisconsin')?.label).toContain('1-year term');
     expect(regLine('wisconsin', { vehicleType: 'motorcycle' })?.amount).toBe(23);
-    expect(regLine('wisconsin', { vehicleType: 'motorcycle' })?.label).toContain('2-Year Term');
+    expect(regLine('wisconsin', { vehicleType: 'motorcycle' })?.label).toContain('2-year term');
     expect(getOfferedTerms(rule('wisconsin'), 'motorcycle')).toEqual([2]);
   });
 

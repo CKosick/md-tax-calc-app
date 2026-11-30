@@ -166,10 +166,10 @@ export function CostSummaryCard({
             </button>
           </div>
           <p className="mt-2 text-xs text-slate-300">
-            {rule.label === 'Delaware' ? 'Document Fee' : rule.taxLineName ?? 'Sales/Excise Tax'}
-            {breakdown.hasLocalTax ? ' (State + Local Range)' : ''} + Title Certificate + Tags &amp; Registration {breakdown.lienFilingFee > 0 ? '+ Lien Fee' : ''}
-            {(breakdown.initialRegistrationFee ?? 0) > 0 ? ' + Initial Registration' : ''}
-            {(breakdown.newPlateFee ?? 0) > 0 ? ' + Plate Fee' : ''}
+            {rule.label === 'Delaware' ? 'Document fee' : rule.taxLineName ?? 'Sales/excise tax'}
+            {breakdown.hasLocalTax ? ' (state + local range)' : ''} + title certificate + tags &amp; registration {breakdown.lienFilingFee > 0 ? '+ lien fee' : ''}
+            {(breakdown.initialRegistrationFee ?? 0) > 0 ? ' + initial registration' : ''}
+            {(breakdown.newPlateFee ?? 0) > 0 ? ' + plate fee' : ''}
           </p>
         </div>
 
@@ -189,7 +189,7 @@ export function CostSummaryCard({
                     1
                   </span>
                   <span className="font-semibold text-slate-800 dark:text-slate-200">
-                    {breakdown.itemizedList[0]?.label || (rule.label === 'Delaware' ? `Document Fee (${rateLabel})` : `Vehicle ${rule.taxLineName ?? 'Sales / Excise Tax'} (${rateLabel})`)}
+                    {breakdown.itemizedList[0]?.label || (rule.label === 'Delaware' ? `Document fee (${rateLabel})` : `Vehicle ${(rule.taxLineName ?? 'sales / excise tax').replace(/^./, (c) => c.toLowerCase())} (${rateLabel})`)}
                   </span>
                 </div>
                 <p className="mt-0.5 pl-6.5 text-xs text-slate-500 dark:text-slate-400">
@@ -214,7 +214,7 @@ export function CostSummaryCard({
                     2
                   </span>
                   <span className="font-semibold text-slate-800 dark:text-slate-200">
-                    Certificate of Title Fee
+                    Certificate of title fee
                   </span>
                 </div>
                 <p className="mt-0.5 pl-6.5 text-xs text-slate-500 dark:text-slate-400">
@@ -234,7 +234,7 @@ export function CostSummaryCard({
                     3
                   </span>
                   <span className="font-semibold text-slate-800 dark:text-slate-200">
-                    Lien / Security Filing Fee
+                    Lien / security filing fee
                   </span>
                 </div>
                 <p className="mt-0.5 pl-6.5 text-xs text-slate-500 dark:text-slate-400">
@@ -256,7 +256,7 @@ export function CostSummaryCard({
                     4
                   </span>
                   <span className="font-semibold text-slate-800 dark:text-slate-200">
-                    Registration &amp; Tag Fee
+                    Registration &amp; tag fee
                   </span>
                 </div>
                 <p className="mt-0.5 pl-6.5 text-xs text-slate-500 dark:text-slate-400">
@@ -286,7 +286,7 @@ export function CostSummaryCard({
                     <span className="flex h-5 w-5 items-center justify-center rounded-full bg-slate-100 text-xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                       5
                     </span>
-                    <span className="font-semibold text-slate-800 dark:text-slate-200">Initial Registration Fee</span>
+                    <span className="font-semibold text-slate-800 dark:text-slate-200">Initial registration fee</span>
                   </div>
                   <p className="mt-0.5 pl-6.5 text-xs text-slate-500 dark:text-slate-400">
                     One-time fee when you have no plate of your own to transfer
@@ -305,7 +305,7 @@ export function CostSummaryCard({
                       {(breakdown.initialRegistrationFee ?? 0) > 0 ? 6 : 5}
                     </span>
                     <span className="font-semibold text-slate-800 dark:text-slate-200">
-                      {breakdown.plateTransferred ? 'Plate Transfer Fee' : 'New License Plate'}
+                      {breakdown.plateTransferred ? 'Plate transfer fee' : 'New license plate'}
                     </span>
                   </div>
                   <p className="mt-0.5 pl-6.5 text-xs text-slate-500 dark:text-slate-400">
@@ -397,10 +397,10 @@ export function CostSummaryCard({
                 </svg>
                 <span>
                   {rule.bookValueAssessment
-                    ? `Book Value Assessment Rule (Under ${rule.bookValueAssessment.maxVehicleAge} Years Old)`
+                    ? `Book value assessment rule (under ${rule.bookValueAssessment.maxVehicleAge} years old)`
                     : rule.bookValueNotice
                       ? rule.bookValueNotice.heading
-                      : 'Book Value Assessment Rule (≤ 7 Years Old)'}
+                      : 'Book value assessment rule (≤ 7 years old)'}
                 </span>
               </div>
               {rule.bookValueAssessment ? (
@@ -419,13 +419,13 @@ export function CostSummaryCard({
 
           {breakdown.tradeInIgnored && (
             <div className="rounded-xl border border-indigo-200/90 bg-indigo-50/90 p-3.5 text-xs text-indigo-900 dark:border-indigo-900/50 dark:bg-indigo-950/40 dark:text-indigo-200">
-              <span className="font-bold">Trade-in Note:</span> {rule.label} does not permit trade-in deductions on private-party sales. Your tax is calculated on the full agreed vehicle price.
+              <span className="font-bold">Trade-in note:</span> {rule.label} does not permit trade-in deductions on private-party sales. Your tax is calculated on the full agreed vehicle price.
             </div>
           )}
 
           {rule.tradeInDeductible && breakdown.tradeInDeducted > 0 && (
             <div className="rounded-xl border border-emerald-200/90 bg-emerald-50/90 p-3.5 text-xs text-emerald-900 dark:border-emerald-900/50 dark:bg-emerald-950/40 dark:text-emerald-200">
-              <span className="font-bold">{rule.soldVehicleCredit ? 'Trade-in or Sold Vehicle Credit Applied:' : 'Trade-in Credit Applied:'}</span> {rule.label} permits {rule.soldVehicleCredit ? 'trade-in and sold vehicle' : 'trade-in'} credits on private sales. {formatCurrency(breakdown.tradeInDeducted)} was deducted from your taxable base.
+              <span className="font-bold">{rule.soldVehicleCredit ? 'Trade-in or sold vehicle credit applied:' : 'Trade-in credit applied:'}</span> {rule.label} permits {rule.soldVehicleCredit ? 'trade-in and sold vehicle' : 'trade-in'} credits on private sales. {formatCurrency(breakdown.tradeInDeducted)} was deducted from your taxable base.
             </div>
           )}
         </div>

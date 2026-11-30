@@ -48,7 +48,7 @@ describe('Washington re-check', () => {
     const transfer = calc(wa, { hasPlateToTransfer: true });
     expect(transfer.newPlateFee).toBe(10);
     expect(transfer.plateTransferred).toBe(true);
-    expect(transfer.itemizedList.find((i) => i.id === 'new-plate-fee')?.label).toBe('Plate Transfer Fee');
+    expect(transfer.itemizedList.find((i) => i.id === 'new-plate-fee')?.label).toBe('Plate transfer fee');
     expect(calc(wa, { fuelType: 'ev' }).registrationTotal).toBe(307.75);
     expect(calc(wa, { fuelType: 'phev' }).registrationTotal).toBe(157.75);
   });

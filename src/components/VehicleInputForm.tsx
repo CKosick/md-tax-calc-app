@@ -153,7 +153,7 @@ export function VehicleInputForm({
       {/* Form Header */}
       <div className="border-b border-slate-100 pb-5 dark:border-slate-800">
         <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-          Vehicle &amp; Transaction Details
+          Vehicle &amp; transaction details
         </h2>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
           Enter purchase information to estimate your out-of-pocket costs in {rule.label}.
@@ -284,7 +284,7 @@ export function VehicleInputForm({
             </label>
             <span className="text-xs text-slate-500 dark:text-slate-400">
               {rule.flatTaxTable
-                ? `${rule.label} Form RUT-50 Tax Table`
+                ? `${rule.label} Form RUT-50 tax table`
                 : `${rule.label} ${ratePercent(rule.exciseTaxRate)}% ${rule.label === 'Delaware' ? 'fee base' : 'tax base'}`}
             </span>
           </div>
@@ -452,7 +452,7 @@ export function VehicleInputForm({
                     Vehicle weight classification
                   </label>
                   <span className="text-xs text-slate-500 dark:text-slate-400">
-                    {isMaryland ? 'Class A & M Tiers (SB 362)' : 'Standard Passenger'}
+                    {isMaryland ? 'Class A & M tiers (SB 362)' : 'Standard passenger'}
                   </span>
                 </div>
 
@@ -1013,7 +1013,7 @@ export function VehicleInputForm({
           <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
             {isMaryland ? (
               <>
-                <strong>Maryland Statute:</strong> Maryland taxes the full agreed vehicle price. Trade-ins do not reduce the tax base on private-party sales. Trade-in deductions are legally permitted only on transactions through licensed Maryland motor vehicle dealers.
+                <strong>Maryland statute:</strong> Maryland taxes the full agreed vehicle price. Trade-ins do not reduce the tax base on private-party sales. Trade-in deductions are legally permitted only on transactions through licensed Maryland motor vehicle dealers.
               </>
             ) : rule.tradeInNote ? (
               <>

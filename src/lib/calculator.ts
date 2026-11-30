@@ -531,17 +531,19 @@ export function calculateVehicleCosts(
   // 3. Lien filing fee
   // 4. Registration/tag fee
   // 5. Total first-year cost
-  const taxLineName = rule.taxLineName ?? 'Sales / Excise Tax';
+  // The tax name is sentence case on its own ("Sales tax"); inside "Vehicle ..." its first letter is lower case
+  const taxLineName = rule.taxLineName ?? 'Sales / excise tax';
+  const taxLineInLabel = taxLineName.charAt(0).toLowerCase() + taxLineName.slice(1);
   const itemizedList = [
     {
       id: 'excise-tax',
       label: locality
-        ? `Vehicle ${taxLineName} (${Number(((effectiveRate + locality.localRate) * 100).toFixed(3))}% in ${locality.label})`
+        ? `Vehicle ${taxLineInLabel} (${Number(((effectiveRate + locality.localRate) * 100).toFixed(3))}% in ${locality.label})`
         : hasLocalTax
-        ? `Vehicle ${taxLineName} (${rateLabel} State + Local Range)`
+        ? `Vehicle ${taxLineInLabel} (${rateLabel} state + local range)`
         : rule.flatTaxTable
-        ? `${rule.label} Vehicle Use Tax (Form RUT-50 Table)`
-        : `Vehicle ${taxLineName} (${rateLabel})`,
+        ? `${rule.label} Vehicle Use Tax (Form RUT-50 table)`
+        : `Vehicle ${taxLineInLabel} (${rateLabel})`,
       amount: exciseTax,
       amountMax: combinedTaxMax,
       amountRangeFormatted: hasLocalTax && combinedTaxMin !== undefined && combinedTaxMax !== undefined
@@ -551,7 +553,7 @@ export function calculateVehicleCosts(
     },
     {
       id: 'title-fee',
-      label: 'Certificate of Title Fee',
+      label: 'Certificate of title fee',
       amount: titleFee,
       description: titleExemptApplied
         ? `No title for this model year in ${rule.label}`
@@ -559,7 +561,7 @@ export function calculateVehicleCosts(
     },
     {
       id: 'lien-filing-fee',
-      label: 'Lien / Security Filing Fee',
+      label: 'Lien / security filing fee',
       amount: lienFilingFee,
       description: inputs.isFinanced
         ? 'Required when financing purchase through a lender'
@@ -567,7 +569,7 @@ export function calculateVehicleCosts(
     },
     {
       id: 'registration-fee',
-      label: `Registration & Tags (${term}-Year Term)`,
+      label: `Registration & tags (${term}-year term)`,
       amount: registrationTotal,
       description:
         [
@@ -591,7 +593,7 @@ export function calculateVehicleCosts(
       ? [
           {
             id: 'initial-registration-fee',
-            label: 'Initial Registration Fee',
+            label: 'Initial registration fee',
             amount: initialRegistrationFee,
             description: 'One-time fee when you have no plate of your own to transfer'
           }
@@ -601,7 +603,7 @@ export function calculateVehicleCosts(
       ? [
           {
             id: 'new-plate-fee',
-            label: needsNewPlate ? 'New License Plate' : 'Plate Transfer Fee',
+            label: needsNewPlate ? 'New license plate' : 'Plate transfer fee',
             amount: newPlateFee,
             description: needsNewPlate
               ? 'New metal plate when you have no plate to transfer'
@@ -611,7 +613,7 @@ export function calculateVehicleCosts(
       : []),
     {
       id: 'total-cost',
-      label: 'Total First-Year Out-of-Pocket Cost',
+      label: 'Total first-year out-of-pocket cost',
       amount: totalFirstYearCost,
       amountMax: totalFirstYearCostMax,
       amountRangeFormatted: hasLocalTax && totalFirstYearCostMin !== undefined && totalFirstYearCostMax !== undefined

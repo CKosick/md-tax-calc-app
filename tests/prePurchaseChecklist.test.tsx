@@ -33,7 +33,7 @@ describe('Pre-purchase checklist', () => {
       const { container } = await renderState(key);
       const block = checklistOf(container);
       expect(block, key).not.toBeNull();
-      expect(block?.textContent).toContain(`${rule.label} Pre-Purchase Checklist`);
+      expect(block?.textContent).toContain(`${rule.label} pre-purchase checklist`);
 
       // Deadline and family items are the state's published FAQ answers, verbatim, or absent
       const { deadline, family } = getChecklistAnswers(rule);
@@ -109,7 +109,7 @@ describe('Pre-purchase checklist copy', () => {
     const vt = await renderState('vermont');
     const block = checklistOf(vt.container);
     const labels = [...(block?.querySelectorAll('[data-checklist-source="estimate"] li') ?? [])].map((li) => li.firstChild?.textContent);
-    expect(labels).not.toContain('Total First-Year Out-of-Pocket Cost');
+    expect(labels).not.toContain('Total first-year out-of-pocket cost');
     expect(labels.filter((l) => l === 'Total in your estimate')).toHaveLength(1);
     expect(block?.textContent).toContain('Built from your estimate above.');
     expect(block?.textContent).not.toContain('verified Vermont answers');

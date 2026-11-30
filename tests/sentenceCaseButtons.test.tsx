@@ -27,7 +27,7 @@ describe('Buttons and badges in sentence case (2026-11-30); state names and term
     for (const s of ['Car / SUV / truck', 'Heavy / trucks', '1-year term (annual)', '2-year term (standard)', 'Gas / diesel', 'Battery EV', 'Plug-in hybrid', 'Cash purchase', '$0 fee', 'Financed (lender)', 'Maryland: non-deductible (dealer only)', 'Save / share result', 'Sponsored link', 'Vehicle history', 'Insurance partner', 'Check the VIN', 'Compare quotes']) {
       expect(text).toContain(s);
     }
-    // The itemized registration line ("Registration & Tags (2-Year Term)") is a line-item label, not a button, so it is not checked here
+    // The itemized registration line ("Registration & tags (2-year term)") is a line-item label, covered by tests/sentenceCaseLabels.test.tsx
     for (const old of ['Car / SUV / Truck', 'Heavy / Trucks', 'Year Term (Annual)', 'Gas / Diesel', 'Plug-in Hybrid', 'Cash Purchase', '$0 Fee', 'Financed (Lender)', 'Non-Deductible', 'Save / Share', 'Sponsored Link', 'Vehicle History', 'Compare Quotes']) {
       expect(text).not.toContain(old);
     }

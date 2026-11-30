@@ -137,7 +137,7 @@ describe('Maine municipal excise tax (36 M.R.S. 1482)', () => {
   });
 
   it('calls the tax on the sale a sales tax, so it cannot be read as the excise tax', () => {
-    expect(calc('maine').itemizedList[0].label).toBe('Vehicle Sales Tax (5.5%)');
+    expect(calc('maine').itemizedList[0].label).toBe('Vehicle sales tax (5.5%)');
   });
 });
 

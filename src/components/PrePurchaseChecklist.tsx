@@ -77,7 +77,7 @@ export function PrePurchaseChecklist({ rule, breakdown, guides, children }: PreP
   let step = 0;
   return (
     <section id="pre-purchase-checklist" className="mt-16 border-t border-slate-200 pt-10 dark:border-slate-800">
-      <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">{rule.label} Pre-Purchase Checklist</h2>
+      <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">{rule.label} pre-purchase checklist</h2>
       <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
         {deadline || family || documents.length > 0
           ? `Built from the verified ${rule.label} answers and guide on this site and from your estimate above.`

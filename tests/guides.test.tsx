@@ -169,7 +169,7 @@ describe('Guide pages', () => {
     expect(h1s).toHaveLength(1);
     expect(h1s[0].textContent).toBe(guide.title);
     const state = GUIDE_STATES[guide.stateKey as keyof typeof GUIDE_STATES];
-    expect(container.textContent).not.toContain(`Frequently Asked Questions: ${state.label} Vehicle Taxes`);
+    expect(container.textContent).not.toContain(`Frequently asked questions: ${state.label} vehicle taxes`);
 
     expect(container.querySelector('#guide-last-verified')?.textContent).toBe(
       `Last verified: ${guideDate(guide.stateKey)} against ${state.agency} sources`
@@ -650,7 +650,7 @@ describe('Guide links and discovery', () => {
     for (const [state, { label }] of Object.entries(GUIDE_STATES)) {
       const page = render(await CalculatorSlugPage({ params: Promise.resolve({ slug: `${state}-private-sale-tax-calculator` }) }));
       const block = page.container.querySelector('#state-guides');
-      expect(block?.textContent).toContain(`${label} Guides`);
+      expect(block?.textContent).toContain(`${label} guides`);
       const hrefs = [...(block?.querySelectorAll('a') ?? [])].map((a) => a.getAttribute('href'));
       expect(hrefs.filter((h) => h?.startsWith('/guides/'))).toEqual(topics(state).map((s) => `/guides/${s}`));
       cleanup();

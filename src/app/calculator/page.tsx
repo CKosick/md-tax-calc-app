@@ -86,7 +86,7 @@ export default function CalculatorHubPage() {
           <div className="flex items-center justify-between border-b border-slate-200/80 pb-4 dark:border-slate-800">
             <div>
               <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                Browse Calculators by State
+                Browse calculators by state
               </h2>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                 Select your vehicle registration state to open the dedicated out-of-pocket estimator.
@@ -135,7 +135,7 @@ export default function CalculatorHubPage() {
                     <h3 className="mt-4 text-xl font-bold tracking-tight text-slate-900 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-400">
                       <Link href={`/calculator/${st.slug}`} className="focus:outline-none">
                         <span className="absolute inset-0" aria-hidden="true" />
-                        {st.label} Car Tax Calculator
+                        {st.label} car tax calculator
                       </Link>
                     </h3>
 
@@ -145,17 +145,17 @@ export default function CalculatorHubPage() {
 
                     <div className="mt-5 space-y-2 border-t border-slate-100 pt-4 text-xs dark:border-slate-800">
                       <div className="flex justify-between">
-                        <span className="text-slate-500 dark:text-slate-400">Title Certificate:</span>
+                        <span className="text-slate-500 dark:text-slate-400">Title certificate:</span>
                         <span className="font-bold text-slate-900 dark:text-white">{formatCurrency(st.titleFee)}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-slate-500 dark:text-slate-400">Lien Recordation:</span>
+                        <span className="text-slate-500 dark:text-slate-400">Lien recordation:</span>
                         <span className="font-bold text-slate-900 dark:text-white">{formatCurrency(st.lienFilingFee)}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-slate-500 dark:text-slate-400">Trade-in Credit:</span>
+                        <span className="text-slate-500 dark:text-slate-400">Trade-in credit:</span>
                         <span className={`font-bold ${st.tradeInDeductible ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-600 dark:text-slate-400'}`}>
-                          {st.tradeInDeductible ? 'Deductible (Allowed)' : 'Not Deductible'}
+                          {st.tradeInDeductible ? 'Deductible (allowed)' : 'Not deductible'}
                         </span>
                       </div>
                     </div>
@@ -176,7 +176,7 @@ export default function CalculatorHubPage() {
         {/* State Comparison Table */}
         <section className="mt-16 rounded-3xl border border-slate-200/80 bg-white/90 p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900/80">
           <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-            State-by-State Fee Comparison (2026)
+            State-by-state fee comparison (2026)
           </h2>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
             Compare statutory vehicle taxes, title certificate fees, and trade-in deductibility across jurisdictions.

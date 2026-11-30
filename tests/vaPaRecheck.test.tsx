@@ -69,7 +69,7 @@ describe('Virginia re-check (October 2026)', () => {
     const { container } = render(<Calculator initialRule={va} />);
     fireEvent.change(container.querySelector('#model-year-input')!, { target: { value: '2022' } });
     const results = container.querySelector('#calculator-results')?.textContent ?? '';
-    expect(results).toContain('Price Check Rule (Under 5 Years Old)');
+    expect(results).toContain('Price check rule (under 5 years old)');
     expect(results).toContain('not within $1,500 of the NADA trade-in value');
     expect(results).not.toMatch(/notari|7 years old or newer/i);
   });
