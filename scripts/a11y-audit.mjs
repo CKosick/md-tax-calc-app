@@ -127,7 +127,8 @@ function measure() {
 const browser = findBrowser();
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'cartaxhub-a11y-'));
 const port = 9300 + Math.floor(Math.random() * 600);
-const proc = spawn(browser, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', '--disable-gpu', 'about:blank'], { stdio: 'ignore' });
+// --no-sandbox: Chrome refuses to start as root (containers, CI) without it; it only loads our own pages
+const proc = spawn(browser, ['--headless=new', '--no-sandbox', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', '--disable-gpu', 'about:blank'], { stdio: 'ignore' });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const done = (code) => { try { proc.kill(); } catch {} try { fs.rmSync(profile, { recursive: true, force: true }); } catch {} process.exit(code); };
 
