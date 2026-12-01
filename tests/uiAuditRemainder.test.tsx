@@ -97,7 +97,7 @@ describe('Item 5: sentence-case labels; uppercase only for section eyebrows', ()
   it('form labels, the results table header, and the card labels are not uppercased', () => {
     const { container } = render(<Calculator initialRule={rule('maryland')} />);
     const caps = [...container.querySelectorAll('[class*="uppercase"]')].filter((el) => !el.closest('aside, [data-eyebrow]'));
-    const allowed = ['Official Notice & Statutory Disclaimers'];
+    const allowed = ['Official notice & statutory disclaimers'];
     expect(caps.map((el) => el.textContent?.trim()).filter((t) => !allowed.includes(t ?? ''))).toEqual([]);
     expect(screen.getByText('State of registration')).toBeTruthy();
     expect(screen.getByText('Purchase price (agreed sale price)')).toBeTruthy();

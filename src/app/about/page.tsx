@@ -45,7 +45,7 @@ export default function AboutPage() {
         <div className="space-y-8 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-10 text-slate-700 dark:text-slate-300 leading-relaxed">
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-              What Is CarTaxHub?
+              What is CarTaxHub?
             </h2>
             <p className="text-sm sm:text-base">
               CarTaxHub is an independent, 51-jurisdiction vehicle cost calculator dedicated specifically to private-party automotive sales. Unlike franchised car dealerships that calculate, bundle, and finance taxes and DMV fees automatically at the closing desk, private-party car buyers must handle all title transfers, state sales or excise taxes, lien recording fees, and license plate registrations directly at their state DMV or motor vehicle agency.
@@ -57,7 +57,7 @@ export default function AboutPage() {
 
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-              Who Runs CarTaxHub?
+              Who runs CarTaxHub?
             </h2>
             <p className="text-sm sm:text-base">
               CarTaxHub is owned, operated, and maintained by <strong>Cliff Kosick</strong>, sole proprietor and software engineer based in Maryland. Frustrated by outdated DMV government websites, convoluted fee formulas, and conflicting forum advice when purchasing used vehicles, Cliff built CarTaxHub to provide car enthusiasts and everyday drivers with an accurate, lightning-fast calculation engine.
@@ -66,7 +66,7 @@ export default function AboutPage() {
 
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-              Our Methodology &amp; Data Verification
+              Our methodology &amp; data verification
             </h2>
             <p className="text-sm sm:text-base">
               Every jurisdictional rule in CarTaxHub is manually researched and codified directly from official state statutes, Department of Revenue bulletins, and Department of Motor Vehicles (DMV/MVA/BMV/PennDOT/CDTFA) fee schedules.
@@ -74,7 +74,7 @@ export default function AboutPage() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 pt-2">
               <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40">
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                  Statutory Tax Engines
+                  Statutory tax engines
                 </h3>
                 <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
                   Tracks statutory rates, statutory floor minimums, statutory caps, tiered luxury brackets, and state-specific flat-tax tables (such as Illinois Form RUT-50).
@@ -82,7 +82,7 @@ export default function AboutPage() {
               </div>
               <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40">
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                  Local County Surtaxes &amp; Weight Tiers
+                  Local county surtaxes &amp; weight tiers
                 </h3>
                 <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
                   Calculates local county/city sales tax ranges and vehicle weight schedules, including the 2025–2026 Maryland SB 362 Class A &amp; M passenger tiers.
@@ -93,7 +93,7 @@ export default function AboutPage() {
 
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-              Important Disclaimer: Estimates, Not Tax Advice
+              Important disclaimer: estimates, not tax advice
             </h2>
             <div className="rounded-2xl border border-amber-200 bg-amber-50/80 p-4 dark:border-amber-900/60 dark:bg-amber-950/30 text-xs sm:text-sm text-amber-900 dark:text-amber-200">
               <p>
@@ -107,7 +107,7 @@ export default function AboutPage() {
 
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-              Get In Touch
+              Get in touch
             </h2>
             <p className="text-sm sm:text-base">
               Have feedback, noticed a statutory fee revision in your home state, or want to partner with us? We welcome input from drivers and title agents nationwide:{' '}

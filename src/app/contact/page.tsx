@@ -45,7 +45,7 @@ export default function ContactPage() {
         <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <div className="p-6 sm:p-10">
             <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-              Email Support
+              Email support
             </h2>
             <p className="mt-2 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
               To keep our operating overhead low and ensure direct responses from our development team, CarTaxHub handles all correspondence exclusively via email. We do not provide phone support or require cumbersome contact forms.
@@ -73,17 +73,17 @@ export default function ContactPage() {
 
             <div className="mt-8 space-y-4 text-sm text-slate-600 dark:text-slate-300">
               <h3 className="text-base font-semibold text-slate-900 dark:text-white">
-                How We Can Assist You:
+                How we can assist you:
               </h3>
               <ul className="list-disc pl-5 space-y-2">
                 <li>
-                  <strong>Statutory Fee Corrections:</strong> If your state or county recently updated its vehicle sales tax rate, title fee, or registration weight tiers, let us know with an official state bulletin link.
+                  <strong>Statutory fee corrections:</strong> If your state or county recently updated its vehicle sales tax rate, title fee, or registration weight tiers, let us know with an official state bulletin link.
                 </li>
                 <li>
-                  <strong>Feature Requests:</strong> Suggestions for additional vehicle types, commercial tax schedules, or local county lookup tools.
+                  <strong>Feature requests:</strong> Suggestions for additional vehicle types, commercial tax schedules, or local county lookup tools.
                 </li>
                 <li>
-                  <strong>Media &amp; Advertising:</strong> Inquiries regarding affiliate partnerships, advertising placements, or editorial syndication.
+                  <strong>Media &amp; advertising:</strong> Inquiries regarding affiliate partnerships, advertising placements, or editorial syndication.
                 </li>
               </ul>
             </div>

@@ -304,12 +304,12 @@ describe('Work Order Acceptance Tests', () => {
       expect(String(privacyMetadata.description)).not.toMatch(/AdSense/);
       const headings = [...container.querySelectorAll('h2')].map((h) => h.textContent?.trim());
       expect(headings).toEqual([
-        '1. Calculator Inputs and Data Storage',
-        '2. Emailing Yourself an Estimate (Resend)',
-        '3. Cookies and Tracking Technologies',
-        '4. Affiliate Relationships & Commercial Disclosures',
+        '1. Calculator inputs and data storage',
+        '2. Emailing yourself an estimate (Resend)',
+        '3. Cookies and tracking technologies',
+        '4. Affiliate relationships & commercial disclosures',
         "5. Children's Online Privacy Protection",
-        '6. Privacy Contact Information'
+        '6. Privacy contact information'
       ]);
       expect(text).toContain('Google Analytics, Cloudflare Web Analytics, and Vercel Analytics');
       expect(text).toContain('Last Updated: October 2026');
@@ -332,7 +332,7 @@ describe('Work Order Acceptance Tests', () => {
       expect(text).toContain('Cliff Kosick');
       expect(text).toContain('sole proprietor');
       expect(text).toContain('Statutory');
-      expect(text).toContain('Estimates');
+      expect(text).toContain('Important disclaimer: estimates, not tax advice');
     });
 
     it('Contact page specifies contact@cartaxhub.com email-only contact', () => {

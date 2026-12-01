@@ -30,7 +30,7 @@ export function Disclaimers({
           />
         </svg>
         <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-          Official Notice &amp; Statutory Disclaimers
+          Official notice &amp; statutory disclaimers
         </span>
       </div>
 
