@@ -1,8 +1,12 @@
 import type { NextConfig } from "next";
+import { shortStateRedirects } from "./src/lib/shortStateRedirects";
 
 const nextConfig: NextConfig = {
   compress: true,
   poweredByHeader: false,
+  async redirects() {
+    return shortStateRedirects();
+  },
   async headers() {
     return [
       {
