@@ -113,7 +113,7 @@ describe('Item 6: one trust signal in the home hero', () => {
     expect(hero.textContent).toMatch(/Verified \d{4} statutory rates/);
     expect(hero.querySelector('#home-state-select')).not.toBeNull();
     const compare = [...hero.querySelectorAll('a')].find((a) => a.getAttribute('href') === '/vehicle-tax-by-state')!;
-    expect(compare.textContent).toContain('Compare States');
+    expect(compare.textContent).toContain('Compare states');
     expect(compare.className).not.toContain('rounded-full');
     expect(hero.textContent).not.toContain('Popular:');
     expect(hero.textContent).not.toContain('📊');

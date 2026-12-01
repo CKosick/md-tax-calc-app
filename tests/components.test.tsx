@@ -203,7 +203,7 @@ describe('UI Component Unit Tests', () => {
 
     // Check Illinois has Flat Table (RUT-50) badge
     expect(screen.getByText(/Flat Table \(RUT-50\)/i)).toBeDefined();
-    expect(screen.getByText(/Form RUT-50 Table/i)).toBeDefined();
+    expect(screen.getByText(/Form RUT-50 table/)).toBeDefined();
   });
 
   it('renders HomePage with brand H1, state quick-finder, and WebSite/Organization schemas', () => {

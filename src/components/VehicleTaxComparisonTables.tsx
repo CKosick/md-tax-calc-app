@@ -172,7 +172,7 @@ export function VehicleTaxComparisonTables({
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b border-slate-200 pb-5 dark:border-slate-800">
           <div>
             <div className="inline-flex items-center gap-2 rounded-md bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
-              <span>Section 3: Comprehensive Rankings</span>
+              <span>Section 3: comprehensive rankings</span>
             </div>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
               Total first-year vehicle cost by state
@@ -308,7 +308,7 @@ export function VehicleTaxComparisonTables({
       <section id="tax-rate-ranking" className="scroll-mt-12">
         <div className="border-b border-slate-200 pb-5 dark:border-slate-800">
           <div className="inline-flex items-center gap-2 rounded-md bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
-            <span>Section 4: Tax Rates</span>
+            <span>Section 4: tax rates</span>
           </div>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
             State vehicle sales &amp; use tax rates (ranked)
@@ -423,7 +423,7 @@ export function VehicleTaxComparisonTables({
       <section id="title-fee-ranking" className="scroll-mt-12">
         <div className="border-b border-slate-200 pb-5 dark:border-slate-800">
           <div className="inline-flex items-center gap-2 rounded-md bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
-            <span>Section 5: Title &amp; Admin Fees</span>
+            <span>Section 5: title &amp; admin fees</span>
           </div>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
             Certificate of title fees by state (ranked)

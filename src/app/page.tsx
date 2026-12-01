@@ -141,7 +141,7 @@ export default function HomePage() {
                   href="/vehicle-tax-by-state"
                   className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-indigo-700 underline-offset-4 hover:underline dark:text-indigo-300"
                 >
-                  <span>Compare States: 2026 Vehicle Sales Tax &amp; Fee Rankings</span>
+                  <span>Compare states: 2026 vehicle sales tax &amp; fee rankings</span>
                   <span aria-hidden="true">→</span>
                 </Link>
               </div>
@@ -168,14 +168,14 @@ export default function HomePage() {
                 href="/vehicle-tax-by-state"
                 className="-my-3.5 inline-flex min-h-[44px] items-center gap-1 text-xs font-bold text-slate-700 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400"
               >
-                <span>State Rankings</span>
+                <span>State rankings</span>
               </Link>
               <span className="text-slate-300 dark:text-slate-600">•</span>
               <Link
                 href="/calculator"
                 className="-my-3.5 inline-flex min-h-[44px] items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
               >
-                <span>All 51 Jurisdictions</span>
+                <span>All 51 jurisdictions</span>
                 <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
                 </svg>
@@ -243,7 +243,7 @@ export default function HomePage() {
               href="/guides"
               className="-my-3.5 inline-flex min-h-[44px] items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
             >
-              <span>All Guides</span>
+              <span>All guides</span>
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
               </svg>
@@ -343,7 +343,7 @@ export default function HomePage() {
                 href="/calculator"
                 className="inline-flex items-center rounded-2xl bg-white px-6 py-3.5 text-xs font-bold text-slate-900 shadow-md transition-all hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-slate-900"
               >
-                <span>Open 51-State Calculator Directory</span>
+                <span>Open 51-state calculator directory</span>
                 <svg className="ml-2 h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
                 </svg>

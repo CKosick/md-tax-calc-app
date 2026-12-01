@@ -76,7 +76,7 @@ export default function CalculatorHubPage() {
               href="/vehicle-tax-by-state"
               className="inline-flex items-center justify-center whitespace-nowrap rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-indigo-700"
             >
-              <span>Compare All 51 Jurisdictions →</span>
+              <span>Compare all 51 jurisdictions →</span>
             </Link>
           </div>
         </div>
@@ -162,7 +162,7 @@ export default function CalculatorHubPage() {
                   </div>
 
                   <div className="mt-6 flex items-center gap-1.5 text-xs font-bold text-indigo-600 group-hover:text-indigo-700 dark:text-indigo-400">
-                    <span>Open {st.label} Calculator</span>
+                    <span>Open {st.label} calculator</span>
                     <svg className="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
                     </svg>
@@ -203,7 +203,7 @@ export default function CalculatorHubPage() {
                       </Link>
                     </td>
                     <td className="px-4 py-3 font-semibold text-slate-800 dark:text-slate-200">
-                      {st.flatTaxTable ? 'Form RUT-50 Table' : formatPercent(st.exciseTaxRate)}
+                      {st.flatTaxTable ? 'Form RUT-50 table' : formatPercent(st.exciseTaxRate)}
                     </td>
                     <td className="px-4 py-3 text-slate-600 dark:text-slate-400 capitalize">
                       {st.taxBase === 'fairMarketValue' ? 'Fair Market Value' : st.taxBase}
