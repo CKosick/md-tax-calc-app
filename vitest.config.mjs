@@ -4,6 +4,8 @@ import path from 'path';
 export default defineConfig({
   test: {
     environment: 'jsdom',
+    // One jsdom setup per worker instead of per test file; each file still runs in its own VM context.
+    pool: 'vmThreads',
     globals: true,
     setupFiles: [],
     coverage: {
