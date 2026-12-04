@@ -12,7 +12,12 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'json', 'html'],
       include: ['src/**/*.{ts,tsx}'],
-      exclude: ['src/app/layout.tsx', 'src/app/globals.css', 'src/lib/types.ts']
+      exclude: ['src/app/layout.tsx', 'src/app/globals.css', 'src/lib/types.ts'],
+      // The coverage run fails below these floors (measured 92.03% statements, 86.92% branches on 2026-12-03).
+      thresholds: {
+        statements: 90,
+        branches: 85
+      }
     }
   },
   resolve: {
