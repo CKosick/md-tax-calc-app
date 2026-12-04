@@ -3,6 +3,7 @@ import nextConfig from '../next.config';
 import { GUIDES } from '../src/config/guides';
 import stateRulesData from '../src/config/stateRules.json';
 import { StateRulesConfig } from '../src/lib/types';
+import { trailingSlashRedirect } from '../src/lib/shortStateRedirects';
 
 const rules = stateRulesData as StateRulesConfig;
 
@@ -61,7 +62,9 @@ const SHORT_NAMES = [
   'wyoming'
 ];
 
-const getRedirects = async () => (await nextConfig.redirects!()) as { source: string; destination: string; permanent?: boolean; statusCode?: number }[];
+const getAllRedirects = async () => (await nextConfig.redirects!()) as { source: string; destination: string; permanent?: boolean; statusCode?: number }[];
+// The state rules only: everything except the general trailing-slash rule.
+const getRedirects = async () => (await getAllRedirects()).filter((r) => r.source !== trailingSlashRedirect.source);
 const resolve = (redirects: Awaited<ReturnType<typeof getRedirects>>, path: string) => redirects.find((r) => r.source === path);
 
 describe('Short state URLs redirect to the full calculator slug', () => {
@@ -77,7 +80,8 @@ describe('Short state URLs redirect to the full calculator slug', () => {
       expect(hit!.permanent).toBe(true);
       expect(hit!.statusCode).toBeUndefined();
     }
-    expect(redirects.map((r) => r.source.replace('/calculator/', '')).sort()).toEqual(SHORT_NAMES);
+    const bare = redirects.filter((r) => !r.source.endsWith('/')).map((r) => r.source.replace('/calculator/', ''));
+    expect(bare.sort()).toEqual(SHORT_NAMES);
   });
 
   it('does not redirect /calculator, a full slug, or any guide route; every source is one exact segment', async () => {
@@ -86,6 +90,27 @@ describe('Short state URLs redirect to the full calculator slug', () => {
     expect(resolve(redirects, '/calculator/maryland-private-sale-tax-calculator')).toBeUndefined();
     for (const rule of Object.values(rules)) expect(resolve(redirects, `/calculator/${rule.slug}`)).toBeUndefined();
     for (const guide of GUIDES) expect(resolve(redirects, `/guides/${guide.slug}`)).toBeUndefined();
-    for (const r of redirects) expect(r.source).toMatch(/^\/calculator\/[a-z]+(-[a-z]+)*$/);
+    for (const r of redirects) expect(r.source).toMatch(/^\/calculator\/[a-z]+(-[a-z]+)*\/?$/);
+  });
+});
+
+describe('Trailing slash: /calculator/{state}/ reaches the full slug in one 308', () => {
+  it('every one of the 51 jurisdictions has a trailing-slash rule to its full slug', async () => {
+    const redirects = await getRedirects();
+    for (const rule of Object.values(rules)) {
+      const short = rule.slug.replace(/-private-sale-tax-calculator$/, '');
+      const hit = resolve(redirects, `/calculator/${short}/`);
+      expect(hit, short).toBeDefined();
+      expect(hit!.destination).toBe(`/calculator/${rule.slug}`);
+      expect(hit!.permanent).toBe(true);
+    }
+    expect(redirects).toHaveLength(102);
+  });
+
+  it('the built-in slash redirect is off and the general /x/ to /x rule comes last, after the state rules', async () => {
+    expect(nextConfig.skipTrailingSlashRedirect).toBe(true);
+    const all = await getAllRedirects();
+    expect(all.at(-1)).toEqual({ source: '/:path+/', destination: '/:path+', permanent: true });
+    expect(all.filter((r) => r.source === '/:path+/')).toHaveLength(1);
   });
 });

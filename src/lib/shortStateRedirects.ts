@@ -17,9 +17,25 @@ export interface ShortStateRedirect {
 export function shortStateRedirects(): ShortStateRedirect[] {
   return Object.values(stateRulesData as Record<string, { slug: string }>)
     .filter((rule) => rule.slug.endsWith(SLUG_SUFFIX))
-    .map((rule) => ({
-      source: `/calculator/${rule.slug.slice(0, -SLUG_SUFFIX.length)}`,
-      destination: `/calculator/${rule.slug}`,
-      permanent: true as const
-    }));
+    .flatMap((rule) => {
+      const short = `/calculator/${rule.slug.slice(0, -SLUG_SUFFIX.length)}`;
+      const destination = `/calculator/${rule.slug}`;
+      // The trailing-slash form goes straight to the full slug: one 308, not two.
+      return [
+        { source: short, destination, permanent: true as const },
+        { source: `${short}/`, destination, permanent: true as const }
+      ];
+    });
 }
+
+/**
+ * Stands in for Next.js's built-in trailing-slash redirect, which next.config
+ * turns off (skipTrailingSlashRedirect) so the state rules above can match a
+ * trailing slash first. Same behaviour as before: /x/ goes to /x with a 308,
+ * query string kept. It must come after the state rules.
+ */
+export const trailingSlashRedirect = {
+  source: '/:path+/',
+  destination: '/:path+',
+  permanent: true as const
+};
