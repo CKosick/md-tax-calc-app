@@ -1,0 +1,18 @@
+# Dependabot for npm: security fixes only.
+#
+# Security-update pull requests come from GitHub's "Dependabot security
+# updates" setting (Settings > Code security), which must be on, along with
+# Dependabot alerts. This file sets how those pull requests are opened.
+#
+# open-pull-requests-limit: 0 turns off routine version-update pull requests,
+# so only security fixes are proposed. Nothing auto-merges: each pull request
+# runs CI and waits for review and the owner's merge word like any branch.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: "Security"
