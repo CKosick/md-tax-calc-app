@@ -31,3 +31,18 @@ jobs:
 
       - name: Run Next.js Build
         run: npm run build
+
+      - name: Start the production server
+        run: |
+          npm start > next-start.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:3000/ > /dev/null && exit 0
+            sleep 1
+          done
+          cat next-start.log
+          exit 1
+
+      # Measurement only: the script exits non-zero only if it cannot run,
+      # never because of what it finds. Results are in this step's log.
+      - name: Accessibility measurement (npm run audit:a11y)
+        run: npm run audit:a11y
