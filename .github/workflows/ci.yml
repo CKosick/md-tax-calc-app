@@ -1,8 +1,8 @@
 name: CI
 
 on:
+  # Every branch push runs CI, so held branches have a result before review.
   push:
-    branches: [main]
   pull_request:
     branches: [main]
 
