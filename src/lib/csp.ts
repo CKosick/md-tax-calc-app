@@ -84,3 +84,21 @@ export function renderCspReportEmail(violations: CspViolation[]): { subject: str
     text: violations.slice(0, MAX_EMAIL_LINES).map(formatCspViolation).join('\n') + '\n'
   };
 }
+
+// Best-effort cap per server instance (serverless instances do not share it), like the estimate
+// route's limiter: at most 10 email copies in any rolling hour. The log lines are never capped.
+const EMAIL_CAP_WINDOW_MS = 60 * 60 * 1000;
+const EMAIL_CAP = 10;
+let emailTimes: number[] = [];
+
+/** Takes one email slot; false when the hourly cap is reached. */
+export function takeCspEmailSlot(now: number = Date.now()): boolean {
+  emailTimes = emailTimes.filter((t) => now - t < EMAIL_CAP_WINDOW_MS);
+  if (emailTimes.length >= EMAIL_CAP) return false;
+  emailTimes.push(now);
+  return true;
+}
+
+export function resetCspEmailCap() {
+  emailTimes = [];
+}

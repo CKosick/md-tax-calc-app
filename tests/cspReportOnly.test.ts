@@ -1,9 +1,11 @@
-import { describe, it, expect, vi, afterEach } from 'vitest';
+import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 import nextConfig from '../next.config';
-import { CSP_REPORT_ONLY, parseCspReports, renderCspReportEmail } from '../src/lib/csp';
+import { CSP_REPORT_ONLY, parseCspReports, renderCspReportEmail, resetCspEmailCap } from '../src/lib/csp';
 import { POST } from '../src/app/api/csp-report/route';
 
+beforeEach(() => resetCspEmailCap());
 afterEach(() => {
+  vi.useRealTimers();
   vi.restoreAllMocks();
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
@@ -137,5 +139,57 @@ describe('CSP report email copy', () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('network')));
     expect((await post(body)).status).toBe(204);
     expect(error).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('CSP report email cap', () => {
+  const body = (i: number) =>
+    JSON.stringify([report('img-src', `https://img.example/${i}.png`, 'https://cartaxhub.com/'), report('script-src-elem', `https://js.example/${i}.js`, 'https://cartaxhub.com/')]);
+
+  it('sends up to 10 copies an hour; the 11th POST sends none but still logs every violation and answers 204', async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-04T12:00:00Z'));
+    stubEmailEnv();
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const fetchMock = resendOk();
+    vi.stubGlobal('fetch', fetchMock);
+
+    for (let i = 0; i < 10; i++) {
+      expect((await post(body(i))).status).toBe(204);
+      vi.advanceTimersByTime(60 * 1000);
+    }
+    expect(fetchMock).toHaveBeenCalledTimes(10);
+    expect(warn).not.toHaveBeenCalledWith('csp-report: email copy skipped, hourly cap reached');
+
+    warn.mockClear();
+    expect((await post(body(10))).status).toBe(204);
+    expect(fetchMock).toHaveBeenCalledTimes(10);
+    expect(warn.mock.calls.map(([line]) => line)).toEqual([
+      '[csp-report-only] img-src blocked=https://img.example/10.png page=https://cartaxhub.com/',
+      '[csp-report-only] script-src-elem blocked=https://js.example/10.js page=https://cartaxhub.com/',
+      'csp-report: email copy skipped, hourly cap reached'
+    ]);
+  });
+
+  it('is a rolling hour: sends resume as the oldest copies age out', async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-04T12:00:00Z'));
+    stubEmailEnv();
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const fetchMock = resendOk();
+    vi.stubGlobal('fetch', fetchMock);
+
+    for (let i = 0; i < 10; i++) {
+      await post(body(i));
+      vi.advanceTimersByTime(60 * 1000); // copies at 12:00, 12:01, ... 12:09
+    }
+    await post(body(10)); // 12:10, capped
+    expect(fetchMock).toHaveBeenCalledTimes(10);
+
+    vi.setSystemTime(new Date('2026-12-04T13:00:30Z')); // the 12:00 copy has aged out
+    await post(body(11));
+    expect(fetchMock).toHaveBeenCalledTimes(11);
+    await post(body(12)); // the 12:01 copy is still inside the hour
+    expect(fetchMock).toHaveBeenCalledTimes(11);
   });
 });

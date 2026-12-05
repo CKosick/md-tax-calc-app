@@ -1,4 +1,4 @@
-import { CspViolation, formatCspViolation, parseCspReports, renderCspReportEmail } from '@/lib/csp';
+import { CspViolation, formatCspViolation, parseCspReports, renderCspReportEmail, takeCspEmailSlot } from '@/lib/csp';
 import { DEFAULT_FROM, sendPlainEmail } from '@/lib/emailEstimate';
 
 const MAX_BODY = 16 * 1024;
@@ -6,12 +6,17 @@ const MAX_BODY = 16 * 1024;
 /**
  * Best-effort email copy of one report POST. Attempted only when RESEND_API_KEY and
  * CSP_REPORT_EMAIL_TO are set (the recipient is kept out of this public repository); local builds
- * skip it silently. Failures are logged, never thrown.
+ * skip it silently. At most 10 copies an hour per server instance; a skipped copy is logged.
+ * Failures are logged, never thrown.
  */
 async function emailCopy(violations: CspViolation[]) {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const to = process.env.CSP_REPORT_EMAIL_TO?.trim();
   if (!apiKey || !apiKey.startsWith('re_') || !to || violations.length === 0) return;
+  if (!takeCspEmailSlot()) {
+    console.warn('csp-report: email copy skipped, hourly cap reached');
+    return;
+  }
   try {
     if (!(await sendPlainEmail(apiKey, { from: DEFAULT_FROM, to, ...renderCspReportEmail(violations) }))) {
       console.error('csp-report: the email copy was not accepted by Resend');
