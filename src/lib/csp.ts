@@ -70,3 +70,17 @@ export function parseCspReports(payload: unknown): CspViolation[] {
   }
   return out;
 }
+
+/** One violation as one line: the log line's text after its prefix, and one line of the email copy. */
+export const formatCspViolation = (v: CspViolation) => `${v.directive} blocked=${v.blocked || '(none)'} page=${v.page || '(unknown)'}`;
+
+const MAX_EMAIL_LINES = 10;
+
+/** The subject and body of the email copy of one report POST (at least one violation). */
+export function renderCspReportEmail(violations: CspViolation[]): { subject: string; text: string } {
+  const first = violations[0];
+  return {
+    subject: `[CarTaxHub CSP] ${first.directive} ${first.page || '(unknown)'}`,
+    text: violations.slice(0, MAX_EMAIL_LINES).map(formatCspViolation).join('\n') + '\n'
+  };
+}

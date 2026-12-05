@@ -1,9 +1,13 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import nextConfig from '../next.config';
-import { CSP_REPORT_ONLY, parseCspReports } from '../src/lib/csp';
+import { CSP_REPORT_ONLY, parseCspReports, renderCspReportEmail } from '../src/lib/csp';
 import { POST } from '../src/app/api/csp-report/route';
 
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+});
 
 const directive = (name: string) => CSP_REPORT_ONLY.split('; ').find((d) => d.startsWith(`${name} `)) ?? '';
 const post = (body: string, type = 'application/csp-report') =>
@@ -56,5 +60,82 @@ describe('CSP report collector', () => {
     expect((await post('not json')).status).toBe(204);
     expect((await post('x'.repeat(20000))).status).toBe(204);
     expect(warn).not.toHaveBeenCalled();
+  });
+});
+
+const report = (directive: string, blocked: string, page: string) => ({ type: 'csp-violation', body: { effectiveDirective: directive, blockedURL: blocked, documentURL: page } });
+const resendOk = () => vi.fn().mockResolvedValue(new Response(JSON.stringify({ id: 'x' }), { status: 200 }));
+const stubEmailEnv = () => {
+  vi.stubEnv('RESEND_API_KEY', 're_test_123');
+  vi.stubEnv('CSP_REPORT_EMAIL_TO', 'reports@example.com');
+};
+
+describe('CSP report email copy', () => {
+  it('sends one email per POST, even when the POST carries several violations', async () => {
+    stubEmailEnv();
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const fetchMock = resendOk();
+    vi.stubGlobal('fetch', fetchMock);
+    const res = await post(
+      JSON.stringify([
+        report('script-src-elem', 'https://evil.example/x.js?id=1', 'https://cartaxhub.com/calculator?msrp=9'),
+        report('img-src', 'https://img.example/a.png', 'https://cartaxhub.com/')
+      ]),
+      'application/reports+json'
+    );
+    expect(res.status).toBe(204);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe('https://api.resend.com/emails');
+    expect(init.headers.Authorization).toBe('Bearer re_test_123');
+    expect(JSON.parse(init.body)).toEqual({
+      from: 'CarTaxHub <estimates@cartaxhub.com>',
+      to: ['reports@example.com'],
+      subject: '[CarTaxHub CSP] script-src-elem https://cartaxhub.com/calculator',
+      text: 'script-src-elem blocked=https://evil.example/x.js page=https://cartaxhub.com/calculator\nimg-src blocked=https://img.example/a.png page=https://cartaxhub.com/\n'
+    });
+  });
+
+  it('keeps the log line unchanged and caps the body at 10 lines', async () => {
+    const many = Array.from({ length: 14 }, (_, i) => ({ directive: 'img-src', blocked: `https://img.example/${i}.png`, page: 'https://cartaxhub.com/' }));
+    const { subject, text } = renderCspReportEmail(many);
+    expect(subject).toBe('[CarTaxHub CSP] img-src https://cartaxhub.com/');
+    expect(text.trimEnd().split('\n')).toHaveLength(10);
+    expect(text).not.toContain('10.png');
+    expect(renderCspReportEmail([{ directive: 'script-src', blocked: '', page: '' }])).toEqual({
+      subject: '[CarTaxHub CSP] script-src (unknown)',
+      text: 'script-src blocked=(none) page=(unknown)\n'
+    });
+  });
+
+  it('sends nothing and still answers 204 when no key or no recipient is configured', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const fetchMock = resendOk();
+    vi.stubGlobal('fetch', fetchMock);
+    const body = JSON.stringify([report('img-src', 'https://img.example/a.png', 'https://cartaxhub.com/')]);
+    vi.stubEnv('RESEND_API_KEY', '');
+    vi.stubEnv('CSP_REPORT_EMAIL_TO', 'reports@example.com');
+    expect((await post(body)).status).toBe(204);
+    vi.stubEnv('RESEND_API_KEY', 're_test_123');
+    vi.stubEnv('CSP_REPORT_EMAIL_TO', '');
+    expect((await post(body)).status).toBe(204);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('still answers 204 on a malformed body or a Resend failure, logging the failure', async () => {
+    stubEmailEnv();
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const fetchMock = resendOk();
+    vi.stubGlobal('fetch', fetchMock);
+    expect((await post('not json')).status).toBe(204);
+    expect((await post(JSON.stringify({ unrelated: true }))).status).toBe(204);
+    expect(fetchMock).not.toHaveBeenCalled();
+    const body = JSON.stringify([report('img-src', 'https://img.example/a.png', 'https://cartaxhub.com/')]);
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('{}', { status: 500 })));
+    expect((await post(body)).status).toBe(204);
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('network')));
+    expect((await post(body)).status).toBe(204);
+    expect(error).toHaveBeenCalledTimes(2);
   });
 });

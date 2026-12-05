@@ -165,7 +165,7 @@ ${footer.map((f) => `<p style="font-size:12px;color:#64748b">${escapeHtml(f)}</p
   return { subject: `Your ${fields.state} car tax estimate from CarTaxHub`, text, html };
 }
 
-async function resendPost(config: ResendConfig, path: string, body?: unknown, idempotencyKey?: string) {
+async function resendPost(config: Pick<ResendConfig, 'apiKey'>, path: string, body?: unknown, idempotencyKey?: string) {
   return fetch(`${RESEND_API}${path}`, {
     method: 'POST',
     headers: {
@@ -175,6 +175,19 @@ async function resendPost(config: ResendConfig, path: string, body?: unknown, id
     },
     body: body === undefined ? undefined : JSON.stringify(body)
   });
+}
+
+/**
+ * Sends a plain-text email through the same Resend path as the estimate email. Needs only the API
+ * key. Resolves true when Resend accepts it; never throws.
+ */
+export async function sendPlainEmail(apiKey: string, message: { from: string; to: string; subject: string; text: string }): Promise<boolean> {
+  try {
+    const res = await resendPost({ apiKey }, '/emails', { from: message.from, to: [message.to], subject: message.subject, text: message.text });
+    return res.ok;
+  } catch {
+    return false;
+  }
 }
 
 /** Sends the estimate email. Resolves true when Resend accepts it. */
