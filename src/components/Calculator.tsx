@@ -185,11 +185,11 @@ function CalculatorView({
         <Link href="/" className="-mx-1.5 inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-1.5 hover:text-indigo-600 dark:hover:text-indigo-400">
           Home
         </Link>
-        <span className="text-slate-300 dark:text-slate-600">/</span>
+        <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">/</span>
         <Link href="/calculator" className="inline-flex min-h-[44px] items-center hover:text-indigo-600 dark:hover:text-indigo-400">
           Calculators
         </Link>
-        <span className="text-slate-300 dark:text-slate-600">/</span>
+        <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">/</span>
         <span className="font-semibold text-slate-900 dark:text-white" aria-current="page">
           {initialRule.label}
         </span>

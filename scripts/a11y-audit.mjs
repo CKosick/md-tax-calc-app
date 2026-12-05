@@ -1,15 +1,17 @@
 #!/usr/bin/env node
 /**
  * Accessibility measurement: tap targets and text contrast at phone width, both color schemes.
- * A measurement tool only. It changes no site code and does not fail the build.
+ * It changes no site code. By default it only measures; with --strict (as CI runs it) it exits 2
+ * when any page has a tap target under 44px or text under WCAG AA contrast.
  *
  * What it reports, per page and color scheme (375x812 phone viewport, touch emulation on):
  *   - Tap targets: every visible link, button, select, input, and summary whose box is under
  *     44x44 CSS px (a checkbox counts its wrapping <label> as the tap area).
  *   - Contrast: every visible text element under WCAG 2 AA (4.5:1, or 3:1 for large text: 24px,
  *     or 18.66px bold). Colors are read as rendered and composited through translucent
- *     backgrounds; on a gradient the worst gradient stop is used. Decorative glyphs ("/", "•",
- *     arrows) and disabled fields show up too, so read the class list in each row.
+ *     backgrounds; on a gradient the worst gradient stop is used. Text inside aria-hidden="true"
+ *     is skipped and counted as decorative: WCAG exempts pure decoration and inactive controls,
+ *     so mark separators like "/" and "•" aria-hidden rather than lowering the bar.
  *   - The lowest ratio for each gray helper-text class (text-slate-400/500/600).
  *
  * How to run (against a local production build, the way the UI audit was measured):
@@ -22,6 +24,7 @@
  *   --page <path>      Page to measure; repeatable (default: the Maryland calculator and /).
  *   --refine-open      Open "Refine your estimate" before measuring, so its controls count.
  *   --out <file>       Also write the full JSON report to this file.
+ *   --strict           Exit 2 if any tap target or contrast finding remains (the CI gate).
  *   --browser <path>   Chrome, Chromium, or Edge executable. Otherwise CHROME_PATH, then the
  *                      usual install locations on Windows, macOS, and Linux are tried.
  *
@@ -41,6 +44,7 @@ const pages = args.flatMap((a, i) => (a === '--page' ? [args[i + 1]] : []));
 if (pages.length === 0) pages.push('/calculator/maryland-private-sale-tax-calculator', '/');
 const refineOpen = args.includes('--refine-open');
 const outFile = opt('--out');
+const strict = args.includes('--strict');
 
 function findBrowser() {
   const explicit = opt('--browser') ?? process.env.CHROME_PATH;
@@ -108,8 +112,9 @@ function measure() {
   }).filter((x) => x.w < 44 || x.h < 44);
 
   const texts = [...document.querySelectorAll('body *')].filter((el) => visible(el) && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()));
-  const contrastFails = []; const helperMin = {};
+  const contrastFails = []; const helperMin = {}; let decorative = 0;
   for (const el of texts) {
+    if (el.closest('[aria-hidden="true"]')) { decorative++; continue; }
     const cs = getComputedStyle(el); const fg = rgbOf(cs.color); if (!fg) continue;
     const bgs = backgroundsFor(el);
     let worst = Infinity;
@@ -121,7 +126,7 @@ function measure() {
     if (gray) { const k = gray[1] + (bgs.length > 1 ? ' on gradient' : ''); helperMin[k] = Math.min(helperMin[k] ?? Infinity, +worst.toFixed(2)); }
     if (worst < need) contrastFails.push({ text: el.textContent.trim().replace(/\s+/g, ' ').slice(0, 45), ratio: +worst.toFixed(2), need, gradient: bgs.length > 1, classes: (cls.match(/(dark:)?text-[a-z]+-\d+(\/\d+)?/g) || []).join(' ') });
   }
-  return { controls: controls.length, under44: small, contrastFails, helperMin };
+  return { controls: controls.length, under44: small, contrastFails, decorative, helperMin };
 }
 
 const browser = findBrowser();
@@ -170,12 +175,14 @@ try {
     console.log(`${r.scheme.padEnd(5)} ${r.page}`);
     console.log(`  tap targets under 44px: ${r.under44.length} of ${r.controls}`);
     for (const t of r.under44) console.log(`    ${t.where} | ${t.control} | ${t.w}x${t.h}${t.viaLabel ? ' (label)' : ''}`);
-    console.log(`  text under WCAG AA contrast: ${r.contrastFails.length}`);
+    console.log(`  text under WCAG AA contrast: ${r.contrastFails.length} (aria-hidden text skipped: ${r.decorative})`);
     for (const f of r.contrastFails) console.log(`    ${f.ratio}:1 (needs ${f.need}) "${f.text}" ${f.classes}${f.gradient ? ' [gradient]' : ''}`);
     console.log(`  lowest helper-text ratios: ${Object.entries(r.helperMin).map(([k, v]) => `${k} ${v}:1`).join(', ') || 'none'}\n`);
   }
   if (outFile) { fs.writeFileSync(outFile, JSON.stringify(report, null, 2)); console.log(`Full report: ${outFile}`); }
-  done(0);
+  const findings = report.reduce((n, r) => n + r.under44.length + r.contrastFails.length, 0);
+  if (strict) console.log(findings ? `FAIL: ${findings} finding(s) above (--strict).` : 'PASS: no tap target or contrast findings (--strict).');
+  done(strict && findings ? 2 : 0);
 } catch (err) {
   console.error(err instanceof Error ? err.message : err);
   done(1);

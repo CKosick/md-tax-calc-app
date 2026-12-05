@@ -991,7 +991,7 @@ export function VehicleInputForm({
 
           <div className="relative mt-2">
             <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
-              <span className={`text-sm font-bold ${isMaryland ? 'text-slate-300 dark:text-slate-500' : 'text-slate-500 dark:text-slate-400'}`}>$</span>
+              <span aria-hidden="true" className={`text-sm font-bold ${isMaryland ? 'text-slate-300 dark:text-slate-500' : 'text-slate-500 dark:text-slate-400'}`}>$</span>
             </div>
             <input
               type="number"

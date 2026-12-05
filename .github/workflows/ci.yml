@@ -44,5 +44,5 @@ jobs:
 
       # Measurement only: the script exits non-zero only if it cannot run,
       # never because of what it finds. Results are in this step's log.
-      - name: Accessibility measurement (npm run audit:a11y)
-        run: npm run audit:a11y
+      - name: Accessibility gate (npm run audit:a11y -- --strict)
+        run: npm run audit:a11y -- --strict

@@ -170,7 +170,7 @@ export default function HomePage() {
               >
                 <span>State rankings</span>
               </Link>
-              <span className="text-slate-300 dark:text-slate-600">•</span>
+              <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">•</span>
               <Link
                 href="/calculator"
                 className="-my-3.5 inline-flex min-h-[44px] items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
