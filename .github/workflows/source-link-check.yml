@@ -1,6 +1,6 @@
 name: Source link check
 
-# Weekly check of every state source URL. Reports into one standing issue titled
+# Weekly check of every state and guide source URL. Reports into one standing issue titled
 # "Source link check"; it is never a merge gate and changes no site data.
 on:
   schedule:
@@ -28,6 +28,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci # the script uses the typescript package to read src/config/guides.ts
 
       - name: Check source links
         env:
@@ -57,8 +61,11 @@ jobs:
           elif [ -n "$open" ]; then
             gh issue edit "$open" --body-file link-report.md
             gh issue close "$open" --comment "Clean run: no moved or broken links. $RUN_URL"
+          elif [ -n "$closed" ]; then
+            # Still clean: refresh the closed issue's description so the unverified list stays current
+            gh issue edit "$closed" --body-file link-report.md
           else
-            echo "Clean run and no open issue: nothing to post."
+            echo "Clean run and no issue yet: nothing to post."
           fi
 
       - name: Keep the raw results
