@@ -49,8 +49,11 @@ jobs:
 
       # Gate: --strict fails the step on any tap target under 44px or text under
       # WCAG AA contrast. The second run opens Refine on a calculator where the
-      # trade-in field is enabled. Results are in this step's log.
+      # trade-in field is enabled; each further page gets its own run. Results are in this step's log.
       - name: Accessibility gate (npm run audit:a11y -- --strict)
         run: |
           npm run audit:a11y -- --strict
           npm run audit:a11y -- --strict --refine-open --page /calculator/pennsylvania-private-sale-tax-calculator
+          npm run audit:a11y -- --strict --page /guides
+          npm run audit:a11y -- --strict --page /guides/how-to-title-a-private-car-sale-in-maryland
+          npm run audit:a11y -- --strict --page /about

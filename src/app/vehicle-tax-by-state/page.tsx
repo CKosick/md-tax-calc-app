@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getComparisonDataset } from '@/lib/stateComparison';
 import { VehicleTaxComparisonTables } from '@/components/VehicleTaxComparisonTables';
 import { formatFee } from '@/lib/formatters';
+import { BREADCRUMB_LINK_CLASS } from '@/lib/breadcrumb';
 
 export const metadata: Metadata = {
   title: 'Vehicle Tax by State (2026)',
@@ -170,13 +171,13 @@ export default function VehicleTaxByStatePage() {
           <nav aria-label="Breadcrumb" className="mb-6">
             <ol className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
               <li>
-                <Link href="/" className="inline-flex min-h-[44px] items-center hover:text-indigo-600 dark:hover:text-indigo-400">
+                <Link href="/" className={BREADCRUMB_LINK_CLASS}>
                   Home
                 </Link>
               </li>
               <li>›</li>
               <li>
-                <Link href="/calculator" className="inline-flex min-h-[44px] items-center hover:text-indigo-600 dark:hover:text-indigo-400">
+                <Link href="/calculator" className={BREADCRUMB_LINK_CLASS}>
                   Calculators
                 </Link>
               </li>
@@ -211,7 +212,7 @@ export default function VehicleTaxByStatePage() {
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {/* Card 1: 0% Tax States */}
               <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-                <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
                   Tax-exempt private sales
                 </span>
                 <p className="mt-2 text-3xl font-extrabold text-slate-900 dark:text-white">
@@ -243,7 +244,7 @@ export default function VehicleTaxByStatePage() {
 
               {/* Card 3: Highest Title Fee */}
               <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-                <span className="text-xs font-bold text-amber-600 dark:text-amber-400">
+                <span className="text-xs font-bold text-amber-700 dark:text-amber-400">
                   Highest title fee
                 </span>
                 <p className="mt-2 text-3xl font-extrabold text-slate-900 dark:text-white">
@@ -317,7 +318,7 @@ export default function VehicleTaxByStatePage() {
                   <span className="font-semibold text-slate-900 dark:text-white">
                     {st.label}
                   </span>
-                  <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                  <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
                     0.00% Tax • View Fees →
                   </span>
                 </Link>

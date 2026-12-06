@@ -9,6 +9,7 @@ import { getStateOptions } from '@/lib/stateOptions';
 import { isEmailEstimateEnabled } from '@/lib/emailEstimate';
 import { FaqSection } from '@/components/FaqSection';
 import { resolvePartnerHrefs } from '@/lib/partnerLinks';
+import { BREADCRUMB_LINK_CLASS } from '@/lib/breadcrumb';
 
 const rules = stateRulesData as StateRulesConfig;
 
@@ -78,11 +79,11 @@ export default async function GuidePage({ params }: PageProps) {
               aria-label="Breadcrumb"
               className="mb-6 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400"
             >
-              <Link href="/" className="inline-flex min-h-[44px] items-center hover:text-indigo-600 dark:hover:text-indigo-400">
+              <Link href="/" className={BREADCRUMB_LINK_CLASS}>
                 Home
               </Link>
               <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">/</span>
-              <Link href="/guides" className="inline-flex min-h-[44px] items-center hover:text-indigo-600 dark:hover:text-indigo-400">
+              <Link href="/guides" className={BREADCRUMB_LINK_CLASS}>
                 Guides
               </Link>
               <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">/</span>

@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { BREADCRUMB_LINK_CLASS } from '@/lib/breadcrumb';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy | CarTaxHub',
@@ -19,7 +20,7 @@ export default function PrivacyPolicyPage() {
           aria-label="Breadcrumb"
           className="mb-6 flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400"
         >
-          <Link href="/" className="inline-flex min-h-[44px] items-center hover:text-indigo-600 dark:hover:text-indigo-400">
+          <Link href="/" className={BREADCRUMB_LINK_CLASS}>
             Home
           </Link>
           <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">/</span>

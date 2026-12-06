@@ -7,6 +7,12 @@
  * What it reports, per page and color scheme (375x812 phone viewport, touch emulation on):
  *   - Tap targets: every visible link, button, select, input, and summary whose box is under
  *     44x44 CSS px (a checkbox counts its wrapping <label> as the tap area).
+ *     Inline-link exception: a link laid out inline (display: inline) inside a paragraph, list
+ *     item, or table cell, and not inside nav, header, or footer, is skipped and counted. WCAG
+ *     2.2 AA (2.5.8 Target Size, Minimum) asks for 24px and exempts targets in a sentence or
+ *     constrained by the line height of surrounding text; padding a text link to 44px would
+ *     break the line it sits in. Everything else (buttons, inputs, standalone and nav links,
+ *     including inline-flex or block links) is held to the stricter 44px (2.5.5, AAA).
  *   - Contrast: every visible text element under WCAG 2 AA (4.5:1, or 3:1 for large text: 24px,
  *     or 18.66px bold). Colors are read as rendered and composited through translucent
  *     backgrounds; on a gradient the worst gradient stop is used. Text inside aria-hidden="true"
@@ -105,7 +111,11 @@ function measure() {
   const where = (e) => e.closest('footer') ? 'footer' : e.closest('header') ? 'header' : e.closest('section') ? (e.closest('section').getAttribute('aria-labelledby') || e.closest('section').id || 'section') : (e.closest('[id]')?.id || 'main');
 
   const controls = [...document.querySelectorAll('a[href], button, select, input:not([type=hidden]), summary, [role=button]')].filter(visible);
-  const small = controls.map((e) => {
+  // Inline-link exception (see the header): text links in the flow of a paragraph, list item, or table cell.
+  const inlineLink = (e) => e.matches('a[href]') && !e.matches('[role=button]') && getComputedStyle(e).display === 'inline'
+    && Boolean(e.closest('p, li, td, th, dd, dt, figcaption, blockquote')) && !e.closest('nav, header, footer, [role=navigation]');
+  const inlineLinks = controls.filter(inlineLink);
+  const small = controls.filter((e) => !inlineLink(e)).map((e) => {
     const label = e.matches('input[type=checkbox],input[type=radio]') ? e.closest('label') : null;
     const r = (label || e).getBoundingClientRect();
     return { where: where(e), control: describe(e), w: Math.round(r.width), h: Math.round(r.height), viaLabel: Boolean(label) };
@@ -126,7 +136,7 @@ function measure() {
     if (gray) { const k = gray[1] + (bgs.length > 1 ? ' on gradient' : ''); helperMin[k] = Math.min(helperMin[k] ?? Infinity, +worst.toFixed(2)); }
     if (worst < need) contrastFails.push({ text: el.textContent.trim().replace(/\s+/g, ' ').slice(0, 45), ratio: +worst.toFixed(2), need, gradient: bgs.length > 1, classes: (cls.match(/(dark:)?text-[a-z]+-\d+(\/\d+)?/g) || []).join(' ') });
   }
-  return { controls: controls.length, under44: small, contrastFails, decorative, helperMin };
+  return { controls: controls.length, under44: small, inlineLinks: inlineLinks.length, contrastFails, decorative, helperMin };
 }
 
 const browser = findBrowser();
@@ -173,7 +183,7 @@ try {
   console.log(`Accessibility measurement: ${base} (${path.basename(browser)})\n`);
   for (const r of report) {
     console.log(`${r.scheme.padEnd(5)} ${r.page}`);
-    console.log(`  tap targets under 44px: ${r.under44.length} of ${r.controls}`);
+    console.log(`  tap targets under 44px: ${r.under44.length} of ${r.controls} (inline links skipped: ${r.inlineLinks})`);
     for (const t of r.under44) console.log(`    ${t.where} | ${t.control} | ${t.w}x${t.h}${t.viaLabel ? ' (label)' : ''}`);
     console.log(`  text under WCAG AA contrast: ${r.contrastFails.length} (aria-hidden text skipped: ${r.decorative})`);
     for (const f of r.contrastFails) console.log(`    ${f.ratio}:1 (needs ${f.need}) "${f.text}" ${f.classes}${f.gradient ? ' [gradient]' : ''}`);

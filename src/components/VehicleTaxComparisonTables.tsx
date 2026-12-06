@@ -186,7 +186,7 @@ export function VehicleTaxComparisonTables({
             type="button"
             onClick={handleDownloadCsv}
             id="download-csv-btn"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900"
           >
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
@@ -204,7 +204,7 @@ export function VehicleTaxComparisonTables({
                     <button
                       type="button"
                       onClick={() => handleHeroSort('rank')}
-                      className="group inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
+                      className="group -my-3.5 inline-flex min-h-[44px] min-w-[44px] items-center hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
                       <span>Rank</span>
                       {renderSortArrow(heroSortField === 'rank', heroSortDir)}
@@ -214,7 +214,7 @@ export function VehicleTaxComparisonTables({
                     <button
                       type="button"
                       onClick={() => handleHeroSort('state')}
-                      className="group inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
+                      className="group -my-3.5 inline-flex min-h-[44px] min-w-[44px] items-center hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
                       <span>State</span>
                       {renderSortArrow(heroSortField === 'state', heroSortDir)}
@@ -224,7 +224,7 @@ export function VehicleTaxComparisonTables({
                     <button
                       type="button"
                       onClick={() => handleHeroSort('rate')}
-                      className="group ml-auto inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
+                      className="group -my-3.5 ml-auto inline-flex min-h-[44px] min-w-[44px] items-center justify-end hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
                       <span>Tax rate</span>
                       {renderSortArrow(heroSortField === 'rate', heroSortDir)}
@@ -234,7 +234,7 @@ export function VehicleTaxComparisonTables({
                     <button
                       type="button"
                       onClick={() => handleHeroSort('title')}
-                      className="group ml-auto inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
+                      className="group -my-3.5 ml-auto inline-flex min-h-[44px] min-w-[44px] items-center justify-end hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
                       <span>Title fee</span>
                       {renderSortArrow(heroSortField === 'title', heroSortDir)}
@@ -244,7 +244,7 @@ export function VehicleTaxComparisonTables({
                     <button
                       type="button"
                       onClick={() => handleHeroSort('reg')}
-                      className="group ml-auto inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
+                      className="group -my-3.5 ml-auto inline-flex min-h-[44px] min-w-[44px] items-center justify-end hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
                       <span>1-yr reg</span>
                       {renderSortArrow(heroSortField === 'reg', heroSortDir)}
@@ -254,7 +254,7 @@ export function VehicleTaxComparisonTables({
                     <button
                       type="button"
                       onClick={() => handleHeroSort('total')}
-                      className="group ml-auto inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
+                      className="group -my-3.5 ml-auto inline-flex min-h-[44px] min-w-[44px] items-center justify-end hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
                       <span>Total cost</span>
                       {renderSortArrow(heroSortField === 'total', heroSortDir)}
@@ -327,7 +327,7 @@ export function VehicleTaxComparisonTables({
                     <button
                       type="button"
                       onClick={() => handleRateSort('rank')}
-                      className="group inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
+                      className="group -my-3.5 inline-flex min-h-[44px] min-w-[44px] items-center hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
                       <span>Rank</span>
                       {renderSortArrow(rateSortField === 'rank', rateSortDir)}
@@ -337,7 +337,7 @@ export function VehicleTaxComparisonTables({
                     <button
                       type="button"
                       onClick={() => handleRateSort('state')}
-                      className="group inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
+                      className="group -my-3.5 inline-flex min-h-[44px] min-w-[44px] items-center hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
                       <span>State</span>
                       {renderSortArrow(rateSortField === 'state', rateSortDir)}
@@ -347,7 +347,7 @@ export function VehicleTaxComparisonTables({
                     <button
                       type="button"
                       onClick={() => handleRateSort('rate')}
-                      className="group ml-auto inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
+                      className="group -my-3.5 ml-auto inline-flex min-h-[44px] min-w-[44px] items-center justify-end hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
                       <span>Statutory rate</span>
                       {renderSortArrow(rateSortField === 'rate', rateSortDir)}
@@ -357,7 +357,7 @@ export function VehicleTaxComparisonTables({
                     <button
                       type="button"
                       onClick={() => handleRateSort('tax')}
-                      className="group ml-auto inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
+                      className="group -my-3.5 ml-auto inline-flex min-h-[44px] min-w-[44px] items-center justify-end hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
                       <span>Tax on $25,000 purchase</span>
                       {renderSortArrow(rateSortField === 'tax', rateSortDir)}
@@ -442,7 +442,7 @@ export function VehicleTaxComparisonTables({
                     <button
                       type="button"
                       onClick={() => handleTitleSort('rank')}
-                      className="group inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
+                      className="group -my-3.5 inline-flex min-h-[44px] min-w-[44px] items-center hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
                       <span>Rank</span>
                       {renderSortArrow(titleSortField === 'rank', titleSortDir)}
@@ -452,7 +452,7 @@ export function VehicleTaxComparisonTables({
                     <button
                       type="button"
                       onClick={() => handleTitleSort('state')}
-                      className="group inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
+                      className="group -my-3.5 inline-flex min-h-[44px] min-w-[44px] items-center hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
                       <span>State</span>
                       {renderSortArrow(titleSortField === 'state', titleSortDir)}
@@ -462,7 +462,7 @@ export function VehicleTaxComparisonTables({
                     <button
                       type="button"
                       onClick={() => handleTitleSort('title')}
-                      className="group ml-auto inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
+                      className="group -my-3.5 ml-auto inline-flex min-h-[44px] min-w-[44px] items-center justify-end hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
                       <span>Certificate of title fee</span>
                       {renderSortArrow(titleSortField === 'title', titleSortDir)}
@@ -472,7 +472,7 @@ export function VehicleTaxComparisonTables({
                     <button
                       type="button"
                       onClick={() => handleTitleSort('lien')}
-                      className="group ml-auto inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
+                      className="group -my-3.5 ml-auto inline-flex min-h-[44px] min-w-[44px] items-center justify-end hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
                       <span>Lien filing fee (if financed)</span>
                       {renderSortArrow(titleSortField === 'lien', titleSortDir)}
