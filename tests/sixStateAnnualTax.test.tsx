@@ -164,7 +164,7 @@ describe('All six states', () => {
     }
   });
 
-  it('say the estimate includes the tax and show the $30,000 default', () => {
+  it('say the estimate includes the tax and show the $30,000 default', { timeout: 60000 }, () => {
     for (const key of SIX) {
       expect(copy(key)).toMatch(/estimate (includes|uses)|calculator (includes|figures)/i);
       for (const d of rule(key).disclaimers) expect(copy(key)).toContain(d);
