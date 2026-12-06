@@ -1,0 +1,72 @@
+name: Source link check
+
+# Weekly check of every state source URL. Reports into one standing issue titled
+# "Source link check"; it is never a merge gate and changes no site data.
+on:
+  schedule:
+    - cron: '0 13 * * 1' # Mondays 13:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: source-link-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check source links
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/check-source-links.mjs --out link-report.md --json link-results.json --status link-findings.txt
+
+      - name: Update the "Source link check" issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          title="Source link check"
+          findings=$(cat link-findings.txt)
+          open=$(gh issue list --state open --search "\"$title\" in:title" --json number,title --jq "map(select(.title == \"$title\")) | .[0].number // empty")
+          closed=$(gh issue list --state closed --search "\"$title\" in:title" --json number,title --jq "map(select(.title == \"$title\")) | .[0].number // empty")
+          if [ "$findings" -gt 0 ]; then
+            if [ -n "$open" ]; then
+              gh issue edit "$open" --body-file link-report.md
+              gh issue comment "$open" --body "New run: $findings finding(s). The issue description now holds this run's list. $RUN_URL"
+            elif [ -n "$closed" ]; then
+              gh issue edit "$closed" --body-file link-report.md
+              gh issue reopen "$closed" --comment "Findings are back: $findings. The issue description now holds this run's list. $RUN_URL"
+            else
+              gh issue create --title "$title" --body-file link-report.md
+            fi
+          elif [ -n "$open" ]; then
+            gh issue edit "$open" --body-file link-report.md
+            gh issue close "$open" --comment "Clean run: no moved or broken links. $RUN_URL"
+          else
+            echo "Clean run and no open issue: nothing to post."
+          fi
+
+      - name: Keep the raw results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-link-results
+          path: |
+            link-report.md
+            link-results.json
+          if-no-files-found: ignore
