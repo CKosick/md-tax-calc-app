@@ -154,15 +154,26 @@ export function VehicleTaxComparisonTables({
     URL.revokeObjectURL(url);
   };
 
+  // The sort state lives in aria-sort on the header cell (only the sorted column carries it, as
+  // ARIA 1.2 recommends) and in a visually hidden phrase on the sorted column's button, so the
+  // arrows are decoration.
+  const ariaSortFor = (active: boolean, dir: SortDirection): 'ascending' | 'descending' | undefined =>
+    active ? (dir === 'asc' ? 'ascending' : 'descending') : undefined;
+
   const renderSortArrow = (active: boolean, dir: SortDirection) => {
     if (!active) {
       return (
-        <span className="ml-1 text-slate-300 opacity-60 group-hover:opacity-100 dark:text-slate-600">
+        <span aria-hidden="true" className="ml-1 text-slate-300 opacity-60 group-hover:opacity-100 dark:text-slate-600">
           ↕
         </span>
       );
     }
-    return <span className="ml-1 text-indigo-600 dark:text-indigo-400">{dir === 'asc' ? '▲' : '▼'}</span>;
+    return (
+      <>
+        <span aria-hidden="true" className="ml-1 text-indigo-600 dark:text-indigo-400">{dir === 'asc' ? '▲' : '▼'}</span>
+        <span className="sr-only">{dir === 'asc' ? ', sorted ascending' : ', sorted descending'}</span>
+      </>
+    );
   };
 
   return (
@@ -200,7 +211,7 @@ export function VehicleTaxComparisonTables({
             <table className="w-full text-left text-sm text-slate-600 dark:text-slate-300">
               <thead className="border-b border-slate-200 bg-slate-50/80 text-xs font-semibold text-slate-600 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-400">
                 <tr>
-                  <th scope="col" className="px-4 py-3.5">
+                  <th scope="col" aria-sort={ariaSortFor(heroSortField === 'rank', heroSortDir)} className="px-4 py-3.5">
                     <button
                       type="button"
                       onClick={() => handleHeroSort('rank')}
@@ -210,7 +221,7 @@ export function VehicleTaxComparisonTables({
                       {renderSortArrow(heroSortField === 'rank', heroSortDir)}
                     </button>
                   </th>
-                  <th scope="col" className="px-4 py-3.5">
+                  <th scope="col" aria-sort={ariaSortFor(heroSortField === 'state', heroSortDir)} className="px-4 py-3.5">
                     <button
                       type="button"
                       onClick={() => handleHeroSort('state')}
@@ -220,7 +231,7 @@ export function VehicleTaxComparisonTables({
                       {renderSortArrow(heroSortField === 'state', heroSortDir)}
                     </button>
                   </th>
-                  <th scope="col" className="px-4 py-3.5 text-right">
+                  <th scope="col" aria-sort={ariaSortFor(heroSortField === 'rate', heroSortDir)} className="px-4 py-3.5 text-right">
                     <button
                       type="button"
                       onClick={() => handleHeroSort('rate')}
@@ -230,7 +241,7 @@ export function VehicleTaxComparisonTables({
                       {renderSortArrow(heroSortField === 'rate', heroSortDir)}
                     </button>
                   </th>
-                  <th scope="col" className="px-4 py-3.5 text-right">
+                  <th scope="col" aria-sort={ariaSortFor(heroSortField === 'title', heroSortDir)} className="px-4 py-3.5 text-right">
                     <button
                       type="button"
                       onClick={() => handleHeroSort('title')}
@@ -240,7 +251,7 @@ export function VehicleTaxComparisonTables({
                       {renderSortArrow(heroSortField === 'title', heroSortDir)}
                     </button>
                   </th>
-                  <th scope="col" className="px-4 py-3.5 text-right">
+                  <th scope="col" aria-sort={ariaSortFor(heroSortField === 'reg', heroSortDir)} className="px-4 py-3.5 text-right">
                     <button
                       type="button"
                       onClick={() => handleHeroSort('reg')}
@@ -250,7 +261,7 @@ export function VehicleTaxComparisonTables({
                       {renderSortArrow(heroSortField === 'reg', heroSortDir)}
                     </button>
                   </th>
-                  <th scope="col" className="px-4 py-3.5 text-right">
+                  <th scope="col" aria-sort={ariaSortFor(heroSortField === 'total', heroSortDir)} className="px-4 py-3.5 text-right">
                     <button
                       type="button"
                       onClick={() => handleHeroSort('total')}
@@ -323,7 +334,7 @@ export function VehicleTaxComparisonTables({
             <table className="w-full text-left text-sm text-slate-600 dark:text-slate-300">
               <thead className="border-b border-slate-200 bg-slate-50/80 text-xs font-semibold text-slate-600 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-400">
                 <tr>
-                  <th scope="col" className="px-4 py-3.5">
+                  <th scope="col" aria-sort={ariaSortFor(rateSortField === 'rank', rateSortDir)} className="px-4 py-3.5">
                     <button
                       type="button"
                       onClick={() => handleRateSort('rank')}
@@ -333,7 +344,7 @@ export function VehicleTaxComparisonTables({
                       {renderSortArrow(rateSortField === 'rank', rateSortDir)}
                     </button>
                   </th>
-                  <th scope="col" className="px-4 py-3.5">
+                  <th scope="col" aria-sort={ariaSortFor(rateSortField === 'state', rateSortDir)} className="px-4 py-3.5">
                     <button
                       type="button"
                       onClick={() => handleRateSort('state')}
@@ -343,7 +354,7 @@ export function VehicleTaxComparisonTables({
                       {renderSortArrow(rateSortField === 'state', rateSortDir)}
                     </button>
                   </th>
-                  <th scope="col" className="px-4 py-3.5 text-right">
+                  <th scope="col" aria-sort={ariaSortFor(rateSortField === 'rate', rateSortDir)} className="px-4 py-3.5 text-right">
                     <button
                       type="button"
                       onClick={() => handleRateSort('rate')}
@@ -353,7 +364,7 @@ export function VehicleTaxComparisonTables({
                       {renderSortArrow(rateSortField === 'rate', rateSortDir)}
                     </button>
                   </th>
-                  <th scope="col" className="px-4 py-3.5 text-right">
+                  <th scope="col" aria-sort={ariaSortFor(rateSortField === 'tax', rateSortDir)} className="px-4 py-3.5 text-right">
                     <button
                       type="button"
                       onClick={() => handleRateSort('tax')}
@@ -438,7 +449,7 @@ export function VehicleTaxComparisonTables({
             <table className="w-full text-left text-sm text-slate-600 dark:text-slate-300">
               <thead className="border-b border-slate-200 bg-slate-50/80 text-xs font-semibold text-slate-600 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-400">
                 <tr>
-                  <th scope="col" className="px-4 py-3.5">
+                  <th scope="col" aria-sort={ariaSortFor(titleSortField === 'rank', titleSortDir)} className="px-4 py-3.5">
                     <button
                       type="button"
                       onClick={() => handleTitleSort('rank')}
@@ -448,7 +459,7 @@ export function VehicleTaxComparisonTables({
                       {renderSortArrow(titleSortField === 'rank', titleSortDir)}
                     </button>
                   </th>
-                  <th scope="col" className="px-4 py-3.5">
+                  <th scope="col" aria-sort={ariaSortFor(titleSortField === 'state', titleSortDir)} className="px-4 py-3.5">
                     <button
                       type="button"
                       onClick={() => handleTitleSort('state')}
@@ -458,7 +469,7 @@ export function VehicleTaxComparisonTables({
                       {renderSortArrow(titleSortField === 'state', titleSortDir)}
                     </button>
                   </th>
-                  <th scope="col" className="px-4 py-3.5 text-right">
+                  <th scope="col" aria-sort={ariaSortFor(titleSortField === 'title', titleSortDir)} className="px-4 py-3.5 text-right">
                     <button
                       type="button"
                       onClick={() => handleTitleSort('title')}
@@ -468,7 +479,7 @@ export function VehicleTaxComparisonTables({
                       {renderSortArrow(titleSortField === 'title', titleSortDir)}
                     </button>
                   </th>
-                  <th scope="col" className="px-4 py-3.5 text-right">
+                  <th scope="col" aria-sort={ariaSortFor(titleSortField === 'lien', titleSortDir)} className="px-4 py-3.5 text-right">
                     <button
                       type="button"
                       onClick={() => handleTitleSort('lien')}

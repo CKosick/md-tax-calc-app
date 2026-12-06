@@ -57,3 +57,4 @@ jobs:
           npm run audit:a11y -- --strict --page /guides
           npm run audit:a11y -- --strict --page /guides/how-to-title-a-private-car-sale-in-maryland
           npm run audit:a11y -- --strict --page /about
+          npm run audit:a11y -- --strict --page /vehicle-tax-by-state
