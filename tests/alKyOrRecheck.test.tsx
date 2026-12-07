@@ -117,7 +117,7 @@ describe('Batch 11 source repair', () => {
   });
 
   it('Alabama and Kentucky statute links get readable citations', () => {
-    expect(labelForSource('https://alison.legislature.state.al.us/code-of-alabama?section=40-23-103')).toBe('alison.legislature.state.al.us: Ala. Code 40-23-103');
+    expect(labelForSource('https://alaleg.gov/code-of-alabama?section=40-23-103')).toBe('alaleg.gov: Ala. Code 40-23-103');
     expect(labelForSource('https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55787')).toBe('apps.legislature.ky.gov: KRS 138.475');
     for (const url of ky.sources.filter((u) => u.includes('apps.legislature.ky.gov'))) expect(labelForSource(url)).toMatch(/: KRS \d/);
   });

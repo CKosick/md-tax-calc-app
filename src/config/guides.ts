@@ -50,9 +50,8 @@ const SOURCES = {
   fees: { label: 'MVA: Fees & Payment Options', url: `${MVA}/title-registration/fees-payment-options` },
   inspection: { label: 'MVA: Maryland Safety Inspections', url: `${MVA}/title-registration/vehicle-emissions-safety-inspections/safety-inspections` },
   billOfSale: { label: 'MVA bulletin: Repeal of Notarized Bill of Sale Requirement (SB125 / HB251)', url: `${MVA}/your-mva-guide/businesses/bulletins-businesses/sb125-hb251-repeal-notarized-bill-sale-requirement` },
-  gift: { label: 'MVA: Giving a Vehicle as a Gift', url: `${MVA}/about-mva/Pages/info/27300/27300-38T.aspx` },
-  giftForm: { label: 'MVA Form VR-103: Gift Certification', url: `${MVA}/Documents/VR-103.pdf` },
-  auntUncleForm: { label: 'MVA Form VR-299: Gift Title Transfer from Aunt/Uncle to Niece and/or Nephew', url: `${MVA}/Documents/VR-299.pdf` },
+  gift: { label: 'MVA: Giving a Vehicle as a Gift', url: `${MVA}/title-registration/buying-selling-or-gifting-vehicle/giving-vehicle-gift` },
+  giftForm: { label: 'MVA Form VR-103: Gift Certification', url: `${MVA}/media/161` },
   newResident: { label: 'MVA: Title & Register Your Vehicle in Maryland (new residents)', url: `${MVA}/your-mva-guide/new-maryland-residents/title-register-your-vehicle` },
   oct2026: { label: 'MVA bulletin: Legislative update, effective October 1, 2026', url: `${MVA}/your-mva-guide/businesses/bulletins-businesses/legislative-update-effective-october-1-2026` }
 };
@@ -153,7 +152,7 @@ const MN_SOURCES = {
   fees: { label: 'Minnesota DVS: Vehicle Fees', url: 'https://dps.mn.gov/divisions/dvs/vehicle/vehicle-fees' },
   registration: { label: 'Minnesota DVS: Vehicle Registration', url: 'https://dps.mn.gov/divisions/dvs/vehicle/vehicle-registration' },
   newResident: { label: 'Minnesota DVS: Title and Registration for Those New to Minnesota', url: 'https://dps.mn.gov/divisions/dvs/vehicle/vehicle-title-and-registration-those-new-mn' },
-  buyingSelling: { label: 'Minnesota DVS: Buying or Selling a Motor Vehicle', url: 'https://dps.mn.gov/divisions/dvs/forms-documents/Documents/BuyingorSellingMotorVehicle_Just_the_Facts.pdf' }
+  buyingSelling: { label: 'Minnesota DVS: Buying or Selling a Motor Vehicle', url: 'https://assets.dps.mn.gov/files/dvs/BuyingorSellingMotorVehicle_Just_the_Facts.pdf' }
 };
 
 const OK_SOURCES = {
@@ -202,9 +201,9 @@ const UT_SOURCES = {
 
 const GA_SOURCES = {
   casualSale: { label: 'Georgia DOR: Title and Register a Vehicle Purchased in a Casual Sale', url: 'https://dor.georgia.gov/motor-vehicles/title-motor-vehicles/title-and-register-vehicle-purchased-casual-sale' },
-  tavt: { label: 'Georgia DOR: Vehicle Taxes (TAVT and Annual Ad Valorem Tax)', url: 'https://dor.georgia.gov/motor-vehicles/vehicle-taxes-title-ad-valorem-tax-tavt-and-annual-ad-valorem-tax' },
+  tavt: { label: 'Georgia DOR: Vehicle Taxes (TAVT and Annual Ad Valorem Tax)', url: 'https://dor.georgia.gov/motor-vehicles/vehicle-registration-license-plates/vehicle-taxes-title-ad-valorem-tax-tavt-and' },
   tavtFaq: { label: 'Georgia DOR: Title Ad Valorem Tax (TAVT) FAQ', url: 'https://dor.georgia.gov/title-ad-valorem-tax-tavt-faq' },
-  fees: { label: 'Georgia DOR: Motor Vehicles Fees, Fines, and Penalties', url: 'https://dor.georgia.gov/motor-vehicles-fees-fines-and-penalties' },
+  fees: { label: 'Georgia DOR: Motor Vehicles Fees, Fines, and Penalties', url: 'https://dor.georgia.gov/motor-vehicles/vehicle-registration-license-plates/motor-vehicles-fees-fines-and-penalties' },
   mv16: { label: 'Georgia DOR Form MV-16: Affidavit to Certify Immediate Family Relationship', url: 'https://dor.georgia.gov/document/document-document/mv-16-affidavit-certify-immediate-family-relationship/download' },
   newResident: { label: 'Georgia DOR: New to Georgia?', url: 'https://dor.georgia.gov/motor-vehicles/vehicle-registration-license-plates/new-georgia' },
   afv: { label: 'Georgia DOR: Alternative Fuel Vehicle Annual Licensing Fees, July 2026', url: 'https://dor.georgia.gov/alternative-fuel-and-low-speed-vehicles-annual-licensing-fees-july-2026' }
@@ -247,7 +246,7 @@ const WA_SOURCES = {
 };
 
 const AZ_SOURCES = {
-  useTax: { label: 'Arizona DOR: Understanding Use Tax', url: 'https://azdor.gov/individual-income-tax-filing-assistance/understanding-use-tax' },
+  useTax: { label: 'Arizona DOR: Understanding Use Tax', url: 'https://azdor.gov/individuals/income-tax-filing-assistance/understanding-use-tax' },
   fees: { label: 'A.R.S. 28-2003: Title and registration fees', url: 'https://www.azleg.gov/ars/28/02003.htm' },
   vlt: { label: 'A.R.S. 28-5801: Vehicle license tax rate', url: 'https://www.azleg.gov/ars/28/05801.htm' },
   airQuality: { label: 'A.R.S. 49-551: Air quality fee', url: 'https://www.azleg.gov/ars/49/00551.htm' },
@@ -328,7 +327,7 @@ const SC_SOURCES = {
   buying: { label: 'SCDMV: Buying or Selling a Car', url: `${SC_DMV}/vehicle-owners/buying-or-selling-a-car` },
   titles: { label: 'SCDMV: Titles', url: `${SC_DMV}/vehicle-owners/titles` },
   moving: { label: 'SCDMV: Moving to SC, Vehicle', url: `${SC_DMV}/vehicle-owners/moving-to-sc` },
-  imf: { label: 'S.C. Code 56-3-627: Infrastructure maintenance fee', url: 'https://www.scstatehouse.gov/code/t56c003.php' }
+  imf: { label: 'S.C. Code 56-3-627: Infrastructure maintenance fee', url: 'https://www.scstatehouse.gov/code/t56c003' }
 };
 
 const AL_REVENUE = 'https://www.revenue.alabama.gov';
@@ -343,7 +342,7 @@ const AL_SOURCES = {
   priorTaxes: { label: 'ALDOR FAQ: Am I responsible for the previous owner’s unpaid taxes?', url: `${AL_REVENUE}/faqs/if-i-purchase-a-used-car-from-a-dealer-or-individual-owner-am-i-responsible-for-the-unpaid-taxes-of-the-previous-owner/` },
   moving: { label: 'ALDOR FAQ: I just moved to Alabama', url: `${AL_REVENUE}/faqs/i-just-moved-to-alabama-how-long-do-i-have-before-i-must-register-my-vehicle/` },
   usedInOtherState: { label: 'ALDOR notice: Used vehicles brought into Alabama', url: `${AL_REVENUE}/notice-all-local-licensing-officials/` },
-  tradeIn: { label: 'Ala. Code 40-23-103: Tax on the price less the trade-in credit', url: 'https://alison.legislature.state.al.us/code-of-alabama?section=40-23-103' }
+  tradeIn: { label: 'Ala. Code 40-23-103: Tax on the price less the trade-in credit', url: 'https://alaleg.gov/code-of-alabama?section=40-23-103' }
 };
 
 const KY_SOURCES = {
@@ -419,9 +418,9 @@ const NE_DMV = 'https://dmv.nebraska.gov/dvr';
 const NE_SOURCES = {
   transfer: { label: 'Nebraska DMV: Transfer of Ownership', url: `${NE_DMV}/title/transfer-ownership` },
   outOfState: { label: 'Nebraska DMV: Out-of-State Titles', url: `${NE_DMV}/title/out-state-titles` },
-  fees: { label: 'Nebraska DMV: Registration Fees and Taxes', url: `${NE_DMV}/registration-fees-and-taxes` },
-  nonResident: { label: 'Nebraska DMV: Non-Resident Registration', url: `${NE_DMV}/non-resident-registration` },
-  treasurer: { label: 'Nebraska DOR: Instructions for County Treasurers, Sales and Use Tax on Motor Vehicles', url: 'https://revenue.nebraska.gov/sites/revenue.nebraska.gov/files/doc/info/6-191.pdf' },
+  fees: { label: 'Nebraska DMV: Registration Fees and Taxes', url: `${NE_DMV}/reg/registration-fees-and-taxes` },
+  nonResident: { label: 'Nebraska DMV: Non-Resident Registration', url: `${NE_DMV}/reg/non-resident-registration` },
+  treasurer: { label: 'Nebraska DOR: Instructions for County Treasurers, Sales and Use Tax on Motor Vehicles', url: 'https://revenue.nebraska.gov/sites/default/files/doc/info/6-191.pdf' },
   rates: { label: 'Nebraska DOR: Local Sales and Use Tax Rates, effective July 1, 2026', url: 'https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/salestax/slstax_rates_07-01-2026.pdf' },
   fuelFee: { label: 'Neb. Rev. Stat. 60-3,191: Alternative fuel fee', url: 'https://nebraskalegislature.gov/laws/statutes.php?statute=60-3,191' }
 };
@@ -431,7 +430,6 @@ const ID_SOURCES = {
   titles: { label: 'Idaho Transportation Department: Vehicle Titles', url: `${ID_ITD}/dmv/registrations-plates-titles/vehicle-titles/` },
   registrations: { label: 'Idaho Transportation Department: Vehicle Registrations', url: `${ID_ITD}/dmv/registrations-plates-titles/vehicle-registrations/` },
   factSheet: { label: 'ITD Fact Sheet: Registering Vehicles in Idaho', url: `${ID_ITD}/wp-content/uploads/2025/07/Registration-Fact-Sheet_DMV.pdf` },
-  countyFees: { label: 'ITD: County Registration and Title Fees', url: 'https://apps.itd.idaho.gov/Apps/Fund/Title/CountyTitleAdminFee.pdf' },
   privateSales: { label: 'Idaho State Tax Commission: Motor Vehicles, Private Parties and Nondealer Retailers', url: 'https://tax.idaho.gov/taxes/sales-use/transportation/motor-vehicles/nondealers/types-of-sales/' }
 };
 
@@ -536,7 +534,7 @@ const AK_SOURCES = {
 
 const DC_DMV = 'https://dmv.dc.gov';
 const DC_SOURCES = {
-  fees: { label: 'DC DMV: Vehicle Title and Excise Tax Fees', url: `${DC_DMV}/book/dmv-fees/vehicle-title-and-excise-tax-fees` },
+  fees: { label: 'DC DMV: Vehicle Title and Excise Tax Fees', url: `${DC_DMV}/book/dmv-fees/dmv-fees-0` },
   registrationFees: { label: 'DC DMV: Vehicle Registration Fees', url: `${DC_DMV}/book/dmv-fees/vehicle-registration-fees` },
   exemptions: { label: 'DC DMV: Excise Tax Exemption Categories', url: `${DC_DMV}/sites/default/files/dc/sites/dmv/publication/attachments/Amended_Excise_Tax_Exemption_Categories_2.5.25.pdf` },
   register: { label: 'DC DMV: Registration of a New or Used Vehicle', url: `${DC_DMV}/service/registration-new-or-used-vehicle` },
@@ -766,7 +764,7 @@ export const GUIDES: Guide[] = [
           'Those relationships are not on the MVA’s list, so the excise tax exemption does not apply and the recipient may need to pay excise tax. Contact the MVA to confirm how the vehicle will be valued.'
       }
     ],
-    sources: [SOURCES.gift, SOURCES.giftForm, SOURCES.auntUncleForm, SOURCES.inspection, SOURCES.privateParty, SOURCES.exciseTax, SOURCES.fees]
+    sources: [SOURCES.gift, SOURCES.giftForm, SOURCES.inspection, SOURCES.privateParty, SOURCES.exciseTax, SOURCES.fees]
   },
   {
     slug: 'titling-a-car-in-maryland-after-moving-from-another-state',
@@ -8951,7 +8949,7 @@ export const GUIDES: Guide[] = [
         answer: 'A bill of sale can be used, but it takes extra steps through the Conditional Title Statement of Facts process.'
       }
     ],
-    sources: [ID_SOURCES.titles, ID_SOURCES.privateSales, ID_SOURCES.factSheet, ID_SOURCES.countyFees, ID_SOURCES.registrations]
+    sources: [ID_SOURCES.titles, ID_SOURCES.privateSales, ID_SOURCES.factSheet, ID_SOURCES.registrations]
   },
   {
     slug: 'how-to-gift-a-car-in-idaho',
@@ -9095,7 +9093,7 @@ export const GUIDES: Guide[] = [
         answer: 'Idaho residents temporarily in another state, such as students or military members, may request titles and registrations by mail.'
       }
     ],
-    sources: [ID_SOURCES.factSheet, ID_SOURCES.privateSales, ID_SOURCES.titles, ID_SOURCES.countyFees]
+    sources: [ID_SOURCES.factSheet, ID_SOURCES.privateSales, ID_SOURCES.titles]
   },
   {
     slug: 'how-to-title-a-private-car-sale-in-west-virginia',

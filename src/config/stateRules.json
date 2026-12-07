@@ -388,7 +388,7 @@
       "https://delcode.delaware.gov/title30/c030/index.html",
       "https://delcode.delaware.gov/title21/c021/sc04/index.html",
       "https://regulations.delaware.gov/AdminCode/title2/2266",
-      "https://dmv.de.gov/forms/veh_serv_forms/pdfs/mv347.pdf"
+      "https://dmv.de.gov/forms/veh_serv_forms/pdfs/ve_frm_mv347.pdf"
     ]
   },
   "district-of-columbia": {
@@ -466,7 +466,7 @@
     ],
     "lastVerified": "November 2026",
     "sources": [
-      "https://dmv.dc.gov/book/dmv-fees/vehicle-title-and-excise-tax-fees",
+      "https://dmv.dc.gov/book/dmv-fees/dmv-fees-0",
       "https://dmv.dc.gov/book/dmv-fees/vehicle-registration-fees",
       "https://dmv.dc.gov/sites/default/files/dc/sites/dmv/publication/attachments/Amended_Excise_Tax_Exemption_Categories_2.5.25.pdf",
       "https://dmv.dc.gov/service/registration-new-or-used-vehicle",
@@ -1399,9 +1399,9 @@
     "lastVerified": "October 2026",
     "sources": [
       "https://dor.georgia.gov/title-ad-valorem-tax-tavt-faq",
-      "https://dor.georgia.gov/motor-vehicles/vehicle-taxes-title-ad-valorem-tax-tavt-and-annual-ad-valorem-tax",
+      "https://dor.georgia.gov/motor-vehicles/vehicle-registration-license-plates/vehicle-taxes-title-ad-valorem-tax-tavt-and",
       "https://dor.georgia.gov/motor-vehicles/title-motor-vehicles/title-and-register-vehicle-purchased-casual-sale",
-      "https://dor.georgia.gov/motor-vehicles-fees-fines-and-penalties",
+      "https://dor.georgia.gov/motor-vehicles/vehicle-registration-license-plates/motor-vehicles-fees-fines-and-penalties",
       "https://dor.georgia.gov/document/instructions/schedule-motor-vehicle-license-plates-and-fees/download",
       "https://dor.georgia.gov/alternative-fuel-and-low-speed-vehicles-annual-licensing-fees-july-2026",
       "https://dor.georgia.gov/motor-vehicles/vehicle-registration-license-plates/new-georgia"
@@ -2009,7 +2009,7 @@
     ],
     "lastVerified": "October 2026",
     "sources": [
-      "https://azdor.gov/individual-income-tax-filing-assistance/understanding-use-tax",
+      "https://azdor.gov/individuals/income-tax-filing-assistance/understanding-use-tax",
       "https://www.azleg.gov/ars/28/02003.htm",
       "https://www.azleg.gov/ars/28/05801.htm",
       "https://www.azleg.gov/ars/49/00551.htm",
@@ -2767,7 +2767,7 @@
       "https://wisconsindot.gov/Pages/online-srvcs/title-vehicle/emvpublicdefault.aspx",
       "https://wisconsindot.gov/Pages/online-srvcs/title-vehicle/faqs-purchase-price.aspx",
       "https://www.revenue.wi.gov/Pages/FAQS/pcs-taxrates.aspx",
-      "https://docs.legis.wisconsin.gov/document/statutes/341.25(1)"
+      "https://docs.legis.wisconsin.gov/statutes/statutes/341/ii/25/1"
     ],
     "localTaxMinRate": 0,
     "localTaxMaxRate": 0.029
@@ -3101,7 +3101,7 @@
       "https://dmv.sc.gov/vehicle-owners/buying-or-selling-a-car",
       "https://dmv.sc.gov/vehicle-owners/titles",
       "https://dmv.sc.gov/vehicle-owners/moving-to-sc",
-      "https://www.scstatehouse.gov/code/t56c003.php"
+      "https://www.scstatehouse.gov/code/t56c003"
     ]
   },
   "alabama": {
@@ -3195,8 +3195,8 @@
       "https://www.revenue.alabama.gov/faqs/i-just-acquired-a-vehicle-how-many-days-do-i-have-to-title-and-register-this-vehicle/",
       "https://www.revenue.alabama.gov/faqs/i-just-moved-to-alabama-how-long-do-i-have-before-i-must-register-my-vehicle/",
       "https://www.revenue.alabama.gov/notice-all-local-licensing-officials/",
-      "https://alison.legislature.state.al.us/code-of-alabama?section=40-23-101",
-      "https://alison.legislature.state.al.us/code-of-alabama?section=40-23-103"
+      "https://alaleg.gov/code-of-alabama?section=40-23-101",
+      "https://alaleg.gov/code-of-alabama?section=40-23-103"
     ],
     "localTaxMinRate": 0,
     "localTaxMaxRate": 0.0525,
@@ -3840,7 +3840,7 @@
       "https://dmv.utah.gov/register/registering-your-vehicle/",
       "https://files.tax.utah.gov/tax/salestax/rate/26q4combined.pdf",
       "https://files.tax.utah.gov/mved/media/temporarypermitfees-07-2026.pdf",
-      "https://roadusagecharge.utah.gov/",
+      "https://roadusagecharge.udot.utah.gov/",
       "https://le.utah.gov/xcode/Title41/Chapter1A/41-1a-S1206.html"
     ],
     "localTaxMinRate": 0.015,
@@ -5533,8 +5533,8 @@
     "sources": [
       "https://dmv.nebraska.gov/dvr/title/transfer-ownership",
       "https://dmv.nebraska.gov/dvr/title/out-state-titles",
-      "https://dmv.nebraska.gov/dvr/registration-fees-and-taxes",
-      "https://revenue.nebraska.gov/sites/revenue.nebraska.gov/files/doc/info/6-191.pdf",
+      "https://dmv.nebraska.gov/dvr/reg/registration-fees-and-taxes",
+      "https://revenue.nebraska.gov/sites/default/files/doc/info/6-191.pdf",
       "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/salestax/slstax_rates_07-01-2026.pdf",
       "https://nebraskalegislature.gov/laws/statutes.php?statute=60-3,187",
       "https://nebraskalegislature.gov/laws/statutes.php?statute=60-3,190",
@@ -5647,7 +5647,6 @@
       "https://itd.idaho.gov/dmv/registrations-plates-titles/vehicle-titles/",
       "https://itd.idaho.gov/dmv/registrations-plates-titles/vehicle-registrations/",
       "https://itd.idaho.gov/wp-content/uploads/2025/07/Registration-Fact-Sheet_DMV.pdf",
-      "https://apps.itd.idaho.gov/Apps/Fund/Title/CountyTitleAdminFee.pdf",
       "https://tax.idaho.gov/taxes/sales-use/transportation/motor-vehicles/nondealers/types-of-sales/"
     ]
   },

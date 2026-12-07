@@ -44,7 +44,7 @@ const STATUTE_LABELS: { host: RegExp; label: (url: URL) => string | undefined }[
   { host: /(^|\.)ncleg\.gov$/, label: (u) => cite(u.pathname, /GS_([\d.-]+)\.html$/i, (m) => `N.C.G.S. ${m[1]}`) },
   { host: /^codes\.ohio\.gov$/, label: (u) => cite(u.pathname, /section-([\d.]+)$/, (m) => `Ohio Rev. Code ${m[1]}`) },
   { host: /(^|\.)legislature\.mi\.gov$/, label: (u) => cite(u.searchParams.get('objectName'), /^mcl-(\d+)-(\w+)$/i, (m) => `MCL ${m[1]}.${m[2]}`) },
-  { host: /(^|\.)scstatehouse\.gov$/, label: (u) => cite(u.pathname, /\/code\/t(\d+)c0*(\d+)\.php$/i, (m) => `S.C. Code Title ${Number(m[1])}, Chapter ${m[2]}`) },
+  { host: /(^|\.)scstatehouse\.gov$/, label: (u) => cite(u.pathname, /\/code\/t(\d+)c0*(\d+)(?:\.php)?$/i, (m) => `S.C. Code Title ${Number(m[1])}, Chapter ${m[2]}`) },
   { host: /(^|\.)cga\.ct\.gov$/, label: (u) => cite(u.pathname, /chap_0*(\d+)\.htm$/i, (m) => `Conn. Gen. Stat. Chapter ${m[1]}`) },
   { host: /^delcode\.delaware\.gov$/, label: (u) => cite(u.pathname, /title(\d+)\/c0*(\d+)/i, (m) => `Del. Code Title ${m[1]}, Chapter ${m[2]}`) },
   { host: /(^|\.)nebraskalegislature\.gov$/, label: (u) => cite(u.searchParams.get('statute'), /^([\d-]+,[\d,]+)$/, (m) => `Neb. Rev. Stat. ${m[1]}`) },
@@ -65,7 +65,10 @@ const STATUTE_LABELS: { host: RegExp; label: (url: URL) => string | undefined }[
   { host: /(^|\.)leg\.state\.nv\.us$/, label: (u) => cite(u.pathname, /\/(nrs|nac)-(\d+[A-Z]?)\.html$/i, (m) => `${m[1].toUpperCase()} Chapter ${m[2]}`) },
   { host: /^code\.wvlegislature\.gov$/, label: (u) => cite(u.pathname, /^\/(\d+[A-Z]?-\d+[A-Z]?-\d+[A-Z]?)\/?$/i, (m) => `W. Va. Code ${m[1].replace(/([A-Z])$/, (c) => c.toLowerCase())}`) },
   { host: /(^|\.)capitol\.hawaii\.gov$/, label: (u) => cite(u.pathname, /HRS_0*(\d+)-0*(\d+(?:\.\d+)?)\.htm$/i, (m) => `HRS ${m[1]}-${m[2]}`) },
-  { host: /^alison\.legislature\.state\.al\.us$/, label: (u) => cite(u.searchParams.get('section'), /^([\d-]+)$/, (m) => `Ala. Code ${m[1]}`) },
+  { host: /^(alison\.legislature\.state\.al\.us|alaleg\.gov)$/, label: (u) => cite(u.searchParams.get('section'), /^([\d-]+)$/, (m) => `Ala. Code ${m[1]}`) },
+  { host: /^docs\.legis\.wisconsin\.gov$/, label: (u) => cite(u.pathname, /^\/statutes\/statutes\/(\d+)\/[ivx]+\/(\d+)(?:\/(\w+))?$/i, (m) => `Wis. Stat. ${m[1]}.${m[2]}${m[3] ? `(${m[3]})` : ''}`) },
+  // The DC DMV fee page's address is now the unhelpful /dmv-fees-0; keep its page name
+  { host: /^dmv\.dc\.gov$/, label: (u) => (u.pathname === '/book/dmv-fees/dmv-fees-0' ? 'vehicle title and excise tax fees' : undefined) },
   // Kentucky statute links carry only a document id, so the cited ones are listed here
   { host: /^apps\.legislature\.ky\.gov$/, label: (u) => KY_STATUTE_IDS[u.searchParams.get('id') ?? ''] }
 ];

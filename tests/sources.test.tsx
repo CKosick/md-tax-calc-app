@@ -98,7 +98,11 @@ describe('Source labels', () => {
   it('labels links by site and page name', () => {
     expect(labelForSource('https://mva.maryland.gov/title-registration/fees-payment-options/excise-tax')).toBe('mva.maryland.gov: excise tax');
     expect(labelForSource('https://www.mass.gov/doc/rmv-schedule-of-fees/download')).toBe('mass.gov: rmv schedule of fees');
-    expect(labelForSource('https://dmv.de.gov/forms/veh_serv_forms/pdfs/mv347.pdf')).toBe('dmv.de.gov: mv347');
+    expect(labelForSource('https://dmv.de.gov/forms/veh_serv_forms/pdfs/ve_frm_mv347.pdf')).toBe('dmv.de.gov: ve frm mv347');
     expect(labelForSource('https://tax.ri.gov')).toBe('tax.ri.gov');
+    // Moved pages keep a readable name (source link check, December 2026)
+    expect(labelForSource('https://docs.legis.wisconsin.gov/statutes/statutes/341/ii/25/1')).toBe('docs.legis.wisconsin.gov: Wis. Stat. 341.25(1)');
+    expect(labelForSource('https://dmv.dc.gov/book/dmv-fees/dmv-fees-0')).toBe('dmv.dc.gov: vehicle title and excise tax fees');
+    expect(labelForSource('https://alaleg.gov/code-of-alabama?section=40-23-101')).toBe('alaleg.gov: Ala. Code 40-23-101');
   });
 });

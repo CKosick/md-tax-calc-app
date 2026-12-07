@@ -79,7 +79,7 @@ describe('Statute source labels', () => {
     expect(labelForSource('https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_105/GS_105-187.3.html')).toBe('ncleg.gov: N.C.G.S. 105-187.3');
     expect(labelForSource('https://codes.ohio.gov/ohio-revised-code/section-4505.09')).toBe('codes.ohio.gov: Ohio Rev. Code 4505.09');
     expect(labelForSource('https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-257-801')).toBe('legislature.mi.gov: MCL 257.801');
-    expect(labelForSource('https://www.scstatehouse.gov/code/t56c003.php')).toBe('scstatehouse.gov: S.C. Code Title 56, Chapter 3');
+    expect(labelForSource('https://www.scstatehouse.gov/code/t56c003')).toBe('scstatehouse.gov: S.C. Code Title 56, Chapter 3');
     expect(labelForSource('https://www.cga.ct.gov/current/pub/chap_246.htm')).toBe('cga.ct.gov: Conn. Gen. Stat. Chapter 246');
     expect(labelForSource('https://delcode.delaware.gov/title30/c030/index.html')).toBe('delcode.delaware.gov: Del. Code Title 30, Chapter 30');
   });
