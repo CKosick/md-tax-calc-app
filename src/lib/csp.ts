@@ -12,7 +12,7 @@ const DIRECTIVES: [string, string[]][] = [
   ['default-src', ["'self'"]],
   ['script-src', ["'self'", "'unsafe-inline'", 'https://www.googletagmanager.com', 'https://static.cloudflareinsights.com']],
   ['connect-src', ["'self'", 'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://www.googletagmanager.com', 'https://cloudflareinsights.com']],
-  ['img-src', ["'self'", 'data:', 'https://*.google-analytics.com', 'https://www.googletagmanager.com']],
+  ['img-src', ["'self'", 'data:', 'https://cartaxhub.com', 'https://*.google-analytics.com', 'https://www.googletagmanager.com']],
   ['style-src', ["'self'", "'unsafe-inline'"]],
   ['font-src', ["'self'"]],
   ['object-src', ["'none'"]],
