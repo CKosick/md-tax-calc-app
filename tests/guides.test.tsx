@@ -479,7 +479,7 @@ describe('Batch 14 guides (Idaho, West Virginia, Hawaii)', () => {
   const text = (slug: string) => allStrings(GUIDES.find((g) => g.slug === slug)).join(' ');
   it('keeps the verified Idaho, West Virginia, and Hawaii key facts', () => {
     const [idSale, idGift, idMove] = topics('idaho').map(text);
-    for (const fact of ['30 days', '$20 late-filing penalty', '6% sales tax', 'no trade-in allowances', '$14', '$32.75', '$69', '$57', '$45', '$1.25 EMS', '$3 State Police', '$3.75', '$140', '$75', 'VIN inspection']) expect(idSale).toContain(fact);
+    for (const fact of ['30 days', '$20 late-filing penalty', '6% sales tax', 'no trade-in allowances', '$14', '$40', '$69', '$57', '$45', '$1.25 EMS', '$3 State Police', '$3.75', '$140', '$75', 'VIN inspection']) expect(idSale).toContain(fact);
     for (const fact of ['ST-133GT', 'ST-133', 'siblings', 'Taking over payments', 'foster children']) expect(idGift).toContain(fact);
     for (const fact of ['90 days', 'more than 90 days before moving', 'Use Tax Exemption Certificate', 'Ada County']) expect(idMove).toContain(fact);
 

@@ -8916,7 +8916,7 @@ export const GUIDES: Guide[] = [
       {
         title: 'Pay the sales tax and title fee',
         body: [
-          'The county collects 6% sales tax on the total price when you apply for the title. The state title fee is $14, and most counties add a title administration fee, for totals from $14 to $32.75.'
+          'The county collects 6% sales tax on the total price when you apply for the title. The state title fee is $14, and most counties add a title administration fee, for totals from $14 to $40.'
         ]
       },
       {
@@ -8934,7 +8934,7 @@ export const GUIDES: Guide[] = [
       'Payment for the sales tax, title, and registration'
     ],
     calculatorNote:
-      'The calculator shows 6% of the price, the $14 state title fee, and the registration for the vehicle’s age with the EMS, State Police, and plate fees: $77, $65, or $53. Your county’s administrative fee ($3 to $14) and title fee ($0 to $18.75) are extra.',
+      'The calculator shows 6% of the price, the $14 state title fee, and the registration for the vehicle’s age with the EMS, State Police, and plate fees: $77, $65, or $53. Your county’s administrative fee ($3 to $14) and title fee ($0 to $26) are extra.',
     faqs: [
       {
         question: 'Can I deduct a trade-in on a private sale?',
@@ -8942,7 +8942,7 @@ export const GUIDES: Guide[] = [
       },
       {
         question: 'Why does my county’s title fee differ?',
-        answer: 'Counties add their own title administration fee to the $14 state fee, from nothing up to $18.75.'
+        answer: 'Counties add their own title administration fee to the $14 state fee, from nothing up to $26.'
       },
       {
         question: 'What if the seller cannot give me a released title?',

@@ -5601,7 +5601,7 @@
     "localTaxNote": "Idaho does not levy local sales tax on motor vehicles, but counties assess minor administrative and highway district registration fees.",
     "notes": [
       "Idaho imposes a 6.0% state sales/use tax on private party vehicle purchases under Idaho Code § 63-3619.",
-      "Certificate of title fee is $14.00 (state); counties add a title administration fee of $0 to $18.75 (ITD county fee table), which the estimate leaves out.",
+      "Certificate of title fee is $14.00 (state); counties add a title administration fee of $0 to $26 (ITD county fee table), which the estimate leaves out.",
       "Passenger registration is $69 for a vehicle one or two model years old, $57 for three to six, and $45 for seven or more (the current model year counts as year 1), plus a $1.25 EMS fee, a $3 State Police fee, and $3.75 for a new plate: $77, $65, or $53. A motorcycle is $19 plus the $6 Motorcycle Safety Program fee and the same $8: $33.",
       "Idaho does not allow trade-in deductions on private-party vehicle sales; trade-in credit only applies to licensed dealers.",
       "Electric vehicles pay an additional $140/yr road surcharge ($75 for plug-in hybrids)."
@@ -5609,7 +5609,7 @@
     "disclaimers": [
       "Estimates only — not tax or legal advice. Verify with Idaho Transportation Department (ITD) and Idaho State Tax Commission.",
       "Idaho charges 6.0% sales tax on the full purchase price; private trade-ins are not deductible.",
-      "Registration shown is the age tier ($69 for one or two model years old, $57 for three to six, $45 for seven or more, counting the current model year as year 1) plus the $1.25 EMS fee, $3 State Police fee, and $3.75 new plate fee. A motorcycle is $25 ($19 plus the $6 safety program fee) plus the same fees. Not included: your county’s administrative fee ($3 to $14) and county title fee ($0 to $18.75 over the $14 state title fee), and Ada County Highway District fees.",
+      "Registration shown is the age tier ($69 for one or two model years old, $57 for three to six, $45 for seven or more, counting the current model year as year 1) plus the $1.25 EMS fee, $3 State Police fee, and $3.75 new plate fee. A motorcycle is $25 ($19 plus the $6 safety program fee) plus the same fees. Not included: your county’s administrative fee ($3 to $14) and county title fee ($0 to $26 over the $14 state title fee), and Ada County Highway District fees.",
       "Idaho’s sources do not say whether its electric vehicle and plug-in hybrid fees apply to motorcycles, so the estimate leaves them out for a motorcycle. Confirm with your county DMV office."
     ],
     "faqs": [
@@ -5623,7 +5623,7 @@
       },
       {
         "question": "How much is an Idaho vehicle title fee?",
-        "answer": "The state certificate of title fee is $14.00. Counties add a title administration fee of $0 to $18.75, so the total is $14 to $32.75 depending on your county. No separate state lien filing fee applies."
+        "answer": "The state certificate of title fee is $14.00. Counties add a title administration fee of $0 to $26, so the total is $14 to $40 depending on your county. No separate state lien filing fee applies."
       },
       {
         "question": "How do Idaho registration fees work?",
