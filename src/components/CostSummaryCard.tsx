@@ -240,7 +240,7 @@ export function CostSummaryCard({
                 <p className="mt-0.5 pl-6.5 text-xs text-slate-500 dark:text-slate-400">
                   {breakdown.lienFilingFee > 0
                     ? 'Lien recording fee for financed purchase'
-                    : 'Unfinanced / cash purchase (waived $0.00)'}
+                    : 'No lien: paid in cash'}
                 </p>
               </div>
               <span className={`flex-shrink-0 font-bold ${breakdown.lienFilingFee > 0 ? 'text-slate-900 dark:text-white' : 'text-slate-500 dark:text-slate-400'}`}>

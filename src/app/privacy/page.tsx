@@ -64,7 +64,7 @@ export default function PrivacyPolicyPage() {
               If you use &quot;Email me this estimate&quot; on a calculator, we send the email address you enter and that estimate&apos;s details (the state, vehicle price, tax, fees, total, any locality you chose, and the link back to the estimate) to Resend, the email service that delivers the estimate to you for us.
             </p>
             <p className="text-sm sm:text-base">
-              Resend also keeps your address in our contact list there. We use that list only for follow-ups about the estimate you asked for. We do not send you marketing or newsletters unless you sign up for them separately, and we do not share your address with anyone beyond Resend as the processor. Nothing is sent unless you submit the form.
+              Resend also keeps your address in our contact list there. We keep it there only so the estimate you asked for can be sent and resent, and use it for nothing else. We do not send you marketing or newsletters unless you sign up for them separately, and we do not share your address with anyone beyond Resend as the processor. Nothing is sent unless you submit the form.
             </p>
           </section>
 

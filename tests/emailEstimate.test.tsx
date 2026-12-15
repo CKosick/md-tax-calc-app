@@ -292,13 +292,14 @@ describe('Submitting from the results card', () => {
     await waitFor(() => expect(container.querySelector('#email-estimate-error')).not.toBeNull());
   });
 
-  it('includes a hidden honeypot and the follow-ups-only microcopy', () => {
+  it('includes a hidden honeypot and microcopy with no follow-ups promise', () => {
     const { container } = renderWithEmail();
     const honeypot = container.querySelector('input[name="_gotcha"]') as HTMLInputElement;
     expect(honeypot.className).toContain('hidden');
     expect(honeypot.tabIndex).toBe(-1);
     const text = container.querySelector('#email-estimate')?.textContent ?? '';
-    expect(text).toContain('keep your address only for follow-ups about it');
+    expect(text).toContain('We email you this estimate. No newsletter');
+    expect(text).not.toContain('follow-up');
     expect(text).toContain('no marketing unless you sign up for it separately');
     expect(text).not.toContain('—');
   });
@@ -320,13 +321,14 @@ describe('Submitting from the results card', () => {
 });
 
 describe('Privacy page names Resend as this feature’s processor', () => {
-  it('says what is sent, that the address is kept for estimate follow-ups only, and no marketing without a signup', () => {
+  it('says what is sent, that the address is kept only to send and resend the estimate, and no marketing without a signup', () => {
     const { container } = render(<PrivacyPage />);
     const section = container.querySelector('#email-estimate-processor')?.textContent ?? '';
     expect(section).toContain('Resend');
     expect(section).not.toContain('Formspree');
     expect(section).toContain('email address you enter');
-    expect(section).toContain('only for follow-ups about the estimate you asked for');
+    expect(section).toContain('only so the estimate you asked for can be sent and resent, and use it for nothing else');
+    expect(section).not.toContain('follow-up');
     expect(section).toContain('unless you sign up for them separately');
     expect(container.textContent).not.toContain('Formspree');
     expect(container.textContent).toContain('Last Updated: October 2026');

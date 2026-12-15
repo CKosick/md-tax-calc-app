@@ -1002,7 +1002,7 @@ export function VehicleInputForm({
               disabled={isMaryland}
               value={isMaryland ? '' : (inputs.tradeInValue || '')}
               onChange={(e) => updateField('tradeInValue', Math.max(0, parseFloat(e.target.value) || 0))}
-              placeholder={isMaryland ? 'Disabled: Trade-ins not deductible on MD private sales' : '0'}
+              placeholder={isMaryland ? 'Not deductible' : '0'}
               className={`block w-full min-h-[44px] rounded-xl border border-slate-200 py-2.5 pl-7 pr-3 text-base sm:text-sm font-bold shadow-xs focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/10 dark:border-slate-700 ${
                 isMaryland
                   ? 'cursor-not-allowed bg-slate-100/90 text-slate-500 dark:bg-slate-800/80 dark:text-slate-500'

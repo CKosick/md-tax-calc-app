@@ -152,7 +152,7 @@ export default function RootLayout({
                 href="/calculator"
                 className="inline-flex min-h-[44px] items-center px-2 text-xs font-semibold text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400"
               >
-                State directory
+                States
               </Link>
             </nav>
           </div>

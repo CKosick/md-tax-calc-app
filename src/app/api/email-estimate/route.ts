@@ -15,7 +15,7 @@ const json = (body: unknown, status = 200) => Response.json(body, { status });
 /**
  * "Email me this estimate". The request carries only the address, the state slug, and the
  * share-link params; the estimate is recalculated here, emailed via Resend, and the address is
- * added to the Resend segment for follow-ups about this estimate.
+ * added to the Resend segment, which is kept only so the estimate can be sent and resent.
  */
 export async function POST(req: Request) {
   const config = getResendConfig();

@@ -105,9 +105,11 @@ describe('Headings on the calculator, home, directory and comparison pages', () 
 });
 
 describe('Header and footer nav links', () => {
-  it('State directory, All calculators, Privacy policy; state names and one-word links unchanged', () => {
+  it('States, All calculators, Privacy policy; state names and one-word links unchanged', () => {
     const layout = read('src/app/layout.tsx');
-    for (const s of ['State directory', '>All calculators<', '>Privacy policy<', '>District of Columbia<', '>Guides<', '>About<', '>Contact<']) expect(layout).toContain(s);
+    expect(layout).toMatch(/>\s*States\s*</);
+    expect(layout).not.toContain('State directory');
+    for (const s of ['>All calculators<', '>Privacy policy<', '>District of Columbia<', '>Guides<', '>About<', '>Contact<']) expect(layout).toContain(s);
     for (const s of ['State Directory', 'All Calculators', 'Privacy Policy']) expect(layout).not.toContain(s);
   });
 });

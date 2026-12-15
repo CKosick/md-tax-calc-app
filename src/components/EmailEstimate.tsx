@@ -98,7 +98,7 @@ export function EmailEstimate({ rule, purchasePrice, inputs }: EmailEstimateProp
           </button>
         </div>
         <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-          We email you this estimate and keep your address only for follow-ups about it. No newsletter, and no
+          We email you this estimate. No newsletter, and no
           marketing unless you sign up for it separately.{' '}
           <Link href="/privacy" className="font-semibold text-indigo-600 hover:underline dark:text-indigo-400">
             Privacy
