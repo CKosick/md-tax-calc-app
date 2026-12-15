@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 import nextConfig from '../next.config';
-import { CSP_REPORT_ONLY, parseCspReports, renderCspReportEmail, resetCspEmailCap } from '../src/lib/csp';
+import { CSP_POLICY, parseCspReports, renderCspReportEmail, resetCspEmailCap } from '../src/lib/csp';
 import { POST } from '../src/app/api/csp-report/route';
 
 beforeEach(() => resetCspEmailCap());
@@ -11,17 +11,23 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-const directive = (name: string) => CSP_REPORT_ONLY.split('; ').find((d) => d.startsWith(`${name} `)) ?? '';
+const directive = (name: string) => CSP_POLICY.split('; ').find((d) => d.startsWith(`${name} `)) ?? '';
 const post = (body: string, type = 'application/csp-report') =>
   POST(new Request('https://cartaxhub.com/api/csp-report', { method: 'POST', headers: { 'content-type': type }, body }));
 
-describe('Content-Security-Policy-Report-Only header', () => {
-  it('is sent on every path in report-only mode, with no enforcing CSP header', async () => {
+// The policy exactly as soaked report-only (live header, December 2026). Enforcement must not
+// change a byte of it; a directive change is a separate, reviewed decision.
+const SOAKED_POLICY =
+  "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com; img-src 'self' data: https://cartaxhub.com https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; report-uri /api/csp-report; report-to csp";
+
+describe('Content-Security-Policy header', () => {
+  it('is enforced on every path, with no report-only header, and is byte-for-byte the soaked policy', async () => {
     const all = (await nextConfig.headers!()).find((h) => h.source === '/:path*')!;
     const keys = all.headers.map((h) => h.key);
-    expect(keys).toContain('Content-Security-Policy-Report-Only');
-    expect(keys).not.toContain('Content-Security-Policy');
-    expect(all.headers.find((h) => h.key === 'Content-Security-Policy-Report-Only')!.value).toBe(CSP_REPORT_ONLY);
+    expect(keys).toContain('Content-Security-Policy');
+    expect(keys).not.toContain('Content-Security-Policy-Report-Only');
+    expect(CSP_POLICY).toBe(SOAKED_POLICY);
+    expect(all.headers.find((h) => h.key === 'Content-Security-Policy')!.value).toBe(SOAKED_POLICY);
     expect(all.headers.find((h) => h.key === 'Reporting-Endpoints')!.value).toBe('csp="/api/csp-report"');
   });
 
@@ -57,7 +63,7 @@ describe('CSP report collector', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const ok = await post(JSON.stringify({ 'csp-report': { 'violated-directive': 'script-src', 'blocked-uri': 'inline', 'document-uri': 'https://cartaxhub.com/' } }));
     expect(ok.status).toBe(204);
-    expect(warn).toHaveBeenCalledWith('[csp-report-only] script-src blocked=inline page=https://cartaxhub.com/');
+    expect(warn).toHaveBeenCalledWith('[csp] script-src blocked=inline page=https://cartaxhub.com/');
     warn.mockClear();
     expect((await post('not json')).status).toBe(204);
     expect((await post('x'.repeat(20000))).status).toBe(204);
@@ -165,8 +171,8 @@ describe('CSP report email cap', () => {
     expect((await post(body(10))).status).toBe(204);
     expect(fetchMock).toHaveBeenCalledTimes(10);
     expect(warn.mock.calls.map(([line]) => line)).toEqual([
-      '[csp-report-only] img-src blocked=https://img.example/10.png page=https://cartaxhub.com/',
-      '[csp-report-only] script-src-elem blocked=https://js.example/10.js page=https://cartaxhub.com/',
+      '[csp] img-src blocked=https://img.example/10.png page=https://cartaxhub.com/',
+      '[csp] script-src-elem blocked=https://js.example/10.js page=https://cartaxhub.com/',
       'csp-report: email copy skipped, hourly cap reached'
     ]);
   });

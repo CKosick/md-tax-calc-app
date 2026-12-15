@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 import { shortStateRedirects, trailingSlashRedirect } from "./src/lib/shortStateRedirects";
-import { CSP_REPORT_ONLY, CSP_REPORT_PATH } from "./src/lib/csp";
+import { CSP_POLICY, CSP_REPORT_PATH } from "./src/lib/csp";
 
 const nextConfig: NextConfig = {
   compress: true,
@@ -33,9 +33,10 @@ const nextConfig: NextConfig = {
             value: 'camera=(), microphone=(), geolocation=()'
           },
           {
-            // Report-only: nothing is blocked. Enforcing it is a separate decision.
-            key: 'Content-Security-Policy-Report-Only',
-            value: CSP_REPORT_ONLY
+            // Enforcing: the browser blocks anything the policy does not allow, and still
+            // reports each violation to /api/csp-report (see src/lib/csp.ts).
+            key: 'Content-Security-Policy',
+            value: CSP_POLICY
           },
           {
             key: 'Reporting-Endpoints',

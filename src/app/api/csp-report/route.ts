@@ -27,7 +27,7 @@ async function emailCopy(violations: CspViolation[]) {
 }
 
 /**
- * Collects Content-Security-Policy-Report-Only violations. Each violation is
+ * Collects violations of the enforced Content-Security-Policy. Each violation is
  * written to the server log as one line (directive, blocked URL, page), with
  * query strings removed and no visitor details, and each POST is also emailed
  * once (see emailCopy). Always answers 204.
@@ -38,7 +38,7 @@ export async function POST(req: Request) {
     if (text.length > 0 && text.length <= MAX_BODY) {
       const violations = parseCspReports(JSON.parse(text));
       for (const v of violations) {
-        console.warn(`[csp-report-only] ${formatCspViolation(v)}`);
+        console.warn(`[csp] ${formatCspViolation(v)}`);
       }
       await emailCopy(violations);
     }

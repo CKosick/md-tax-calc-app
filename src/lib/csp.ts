@@ -1,10 +1,12 @@
 /**
- * Content Security Policy, served in REPORT-ONLY mode (nothing is blocked).
+ * Content Security Policy, ENFORCED: the browser blocks anything not allowed below.
+ * It was served report-only first and soaked from December 2026 before enforcement.
  * It allows what the site loads today: its own files (including Vercel Analytics,
  * served from /_vercel/insights), Google Analytics via Google Tag Manager, and the
- * Cloudflare Web Analytics beacon. Next.js writes inline scripts into static pages,
- * so script-src needs 'unsafe-inline' unless the site moves to per-request nonces.
- * Violations are posted to /api/csp-report, which logs one line per report.
+ * Cloudflare Web Analytics beacon. Next.js writes inline scripts and styles into
+ * statically rendered pages, so script-src and style-src keep 'unsafe-inline': nonces
+ * would need per-request rendering, which stays parked. Blocked violations are still
+ * posted to /api/csp-report, which logs one line per report.
  */
 export const CSP_REPORT_PATH = '/api/csp-report';
 
@@ -23,7 +25,7 @@ const DIRECTIVES: [string, string[]][] = [
   ['report-to', ['csp']]
 ];
 
-export const CSP_REPORT_ONLY = DIRECTIVES.map(([name, values]) => `${name} ${values.join(' ')}`).join('; ');
+export const CSP_POLICY = DIRECTIVES.map(([name, values]) => `${name} ${values.join(' ')}`).join('; ');
 
 export interface CspViolation {
   directive: string;
