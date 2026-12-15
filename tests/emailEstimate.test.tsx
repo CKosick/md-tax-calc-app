@@ -140,7 +140,8 @@ describe('The emailed estimate carries every field', () => {
     }
     expect(text).toContain(f.share_link);
     expect(html).toContain(f.share_link.replace(/&/g, '&amp;'));
-    expect(text).toContain('follow-ups about this estimate');
+    expect(text).toContain('We keep it only so this estimate can be sent and resent, and never send marketing');
+    expect(text + html).not.toContain('follow-up');
     expect(text + html).not.toContain('—');
   });
 

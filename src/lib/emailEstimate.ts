@@ -138,7 +138,7 @@ export function renderEstimateEmail(fields: EstimateFields): { subject: string; 
     : '';
   const footer = [
     'This is an estimate. Confirm the final amounts with your state motor vehicle agency.',
-    'You received this because you entered this address on cartaxhub.com. We keep it only for follow-ups about this estimate and never send marketing unless you sign up for it separately.'
+    'You received this because you entered this address on cartaxhub.com. We keep it only so this estimate can be sent and resent, and never send marketing unless you sign up for it separately.'
   ];
 
   const text = [
