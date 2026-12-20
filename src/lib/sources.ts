@@ -1,4 +1,5 @@
 import sourceLinkStatus from '@/config/sourceLinkStatus.json';
+import guideSourceNames from '@/config/guideSourceNames.json';
 import { StateRule } from './types';
 
 /** Source URLs confirmed dead or unreachable in the last link check (see sourceLinkStatus.json). */
@@ -83,23 +84,64 @@ const STATUTE_LABELS: { host: RegExp; label: (url: URL) => string | undefined }[
   { host: /^apps\.legislature\.ky\.gov$/, label: (u) => KY_STATUTE_IDS[u.searchParams.get('id') ?? ''] }
 ];
 
-/** e.g. https://mva.maryland.gov/title-registration/fees-payment-options -> "mva.maryland.gov: fees payment options" */
-export function labelForSource(url: string): string {
+/** Single-word page names that read as plain words; any other single-word page name is a raw slug or file name. */
+const PLAIN_WORD_PAGES = new Set(['fees', 'gift', 'moving', 'emission', 'ownership', 'registration', 'registrations', 'taxes', 'title', 'titles', 'vehicle', 'vehicles']);
+
+/**
+ * True when a generated page name is a fallback, the kinds the source label sweep flagged:
+ * an opaque ID (561, 6 191), a file or form code (dmv201, gt800030, 26q4combined), a run-together
+ * slug or file name (regfees, emvpublicdefault, Download), or a slug cut off mid-title ("tavt and").
+ */
+function isFallbackPage(page: string): boolean {
+  if (!page) return false;
+  if (!/[a-z]{2}/i.test(page)) return true;
+  const tokens = page.split(' ');
+  if (tokens.some((t) => /[a-z]/i.test(t) && /\d/.test(t))) return true;
+  if (tokens.length === 1 && !PLAIN_WORD_PAGES.has(page.toLowerCase())) return true;
+  return /\s(and|or|of|for|to|the|in)$/i.test(page);
+}
+
+/**
+ * The label built from the URL alone. `fallback` is true only for a generic page name of a kind
+ * isFallbackPage flags; statute and code citations and the tidied page names never are.
+ */
+export function generatedLabel(url: string): { label: string; fallback: boolean } {
   try {
     const parsed = new URL(url);
     const { hostname, pathname } = parsed;
     const host = hostname.replace(/^www\./, '');
     const statute = STATUTE_LABELS.find((s) => s.host.test(hostname))?.label(parsed);
-    if (statute) return `${host}: ${statute}`;
+    if (statute) return { label: `${host}: ${statute}`, fallback: false };
     const segments = pathname.split('/').filter(Boolean);
     let page = segments[segments.length - 1] ?? '';
     if (/^(default|index)\.\w+$/i.test(page) || page.toLowerCase() === 'download') page = segments[segments.length - 2] ?? '';
-    if (page === 'Pages') page = segments[segments.length - 3] ?? '';
-    page = decodeURIComponent(page).replace(/\.\w+$/, '').replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
-    return page ? `${host}: ${page}` : host;
+    let tidied = false;
+    if (page === 'Pages') {
+      page = segments[segments.length - 3] ?? '';
+      tidied = true;
+    }
+    const spaced = decodeURIComponent(page).replace(/\.\w+$/, '').replace(/[-_]+/g, ' ');
+    page = spaced.replace(/\s+/g, ' ').trim();
+    if (page !== spaced.trim()) tidied = true;
+    return page ? { label: `${host}: ${page}`, fallback: !tidied && isFallbackPage(page) } : { label: host, fallback: false };
   } catch {
-    return url;
+    return { label: url, fallback: false };
   }
+}
+
+/** Guide names for fallback-labelled URLs (see src/lib/guideSourceNames.ts). */
+const GUIDE_NAMES: Record<string, string> = guideSourceNames.names;
+
+/**
+ * e.g. https://mva.maryland.gov/title-registration/fees-payment-options -> "mva.maryland.gov: fees payment options".
+ * Where the generated page name is a fallback and a guide cites the same URL, the guide's name is used:
+ * https://www.nj.gov/mvc/vehicles/regfees.htm -> "nj.gov: NJ MVC: Registration and Title Fees".
+ */
+export function labelForSource(url: string): string {
+  const generated = generatedLabel(url);
+  const guideName = generated.fallback ? GUIDE_NAMES[url] : undefined;
+  if (!guideName) return generated.label;
+  return `${new URL(url).hostname.replace(/^www\./, '')}: ${guideName}`;
 }
 
 /** A state's official sources, minus links known to be dead. */
