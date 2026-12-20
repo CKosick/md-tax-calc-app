@@ -2,19 +2,19 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import stateRulesData from '@/config/stateRules.json';
 import { StateRulesConfig } from '@/lib/types';
-import { RATES_VERIFIED_YEAR } from '@/lib/constants';
+import { SITE_DISPLAY_YEAR } from '@/lib/displayYear';
 import { formatPercent, formatPercentValue } from '@/lib/formatters';
 
 const rules = stateRulesData as StateRulesConfig;
 
 export const metadata: Metadata = {
-  title: 'Private Party Vehicle Tax & Title Calculators by State (2026)',
+  title: `Private Party Vehicle Tax & Title Calculators by State (${SITE_DISPLAY_YEAR})`,
   description: 'Select your state to estimate out-of-pocket costs for a private vehicle sale: sales/excise tax, title certificate fees, tag registration, and lien fees across US states and jurisdictions.',
   alternates: {
     canonical: '/calculator'
   },
   openGraph: {
-    title: 'Private Party Vehicle Tax & Title Calculators by State (2026)',
+    title: `Private Party Vehicle Tax & Title Calculators by State (${SITE_DISPLAY_YEAR})`,
     description: 'Select your state to estimate out-of-pocket costs for a private vehicle sale across US states and jurisdictions.',
     url: '/calculator',
     type: 'website'
@@ -45,7 +45,7 @@ export default function CalculatorHubPage() {
         <header className="text-center sm:text-left">
           <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50/80 px-3 py-1 text-xs font-semibold text-indigo-700 dark:border-indigo-900/60 dark:bg-indigo-950/40 dark:text-indigo-300">
             <span className="h-1.5 w-1.5 rounded-full bg-indigo-500 animate-pulse"></span>
-            <span>{RATES_VERIFIED_YEAR} state fee directory ({stateList.length} jurisdictions)</span>
+            <span>{SITE_DISPLAY_YEAR} state fee directory ({stateList.length} jurisdictions)</span>
           </div>
           <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl dark:text-white">
             Private-Party Vehicle Tax, Tags &amp; Title Calculators
@@ -176,7 +176,7 @@ export default function CalculatorHubPage() {
         {/* State Comparison Table */}
         <section className="mt-16 rounded-3xl border border-slate-200/80 bg-white/90 p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900/80">
           <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-            State-by-state fee comparison (2026)
+            State-by-state fee comparison ({SITE_DISPLAY_YEAR})
           </h2>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
             Compare statutory vehicle taxes, title certificate fees, and trade-in deductibility across jurisdictions.

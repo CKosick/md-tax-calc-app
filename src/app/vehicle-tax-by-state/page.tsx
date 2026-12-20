@@ -4,18 +4,19 @@ import { getComparisonDataset } from '@/lib/stateComparison';
 import { VehicleTaxComparisonTables } from '@/components/VehicleTaxComparisonTables';
 import { formatFee } from '@/lib/formatters';
 import { BREADCRUMB_LINK_CLASS } from '@/lib/breadcrumb';
+import { SITE_DISPLAY_YEAR } from '@/lib/displayYear';
+
+const COMPARISON_DESCRIPTION = `Compare private-party vehicle sales tax, title fees, and total first-year costs across all 50 states + DC. Ranked tables from ${SITE_DISPLAY_YEAR} statutory rates.`;
 
 export const metadata: Metadata = {
-  title: 'Vehicle Tax by State (2026)',
-  description:
-    'Compare private-party vehicle sales tax, title fees, and total first-year costs across all 50 states + DC. Ranked tables from 2026 statutory rates.',
+  title: `Vehicle Tax by State (${SITE_DISPLAY_YEAR})`,
+  description: COMPARISON_DESCRIPTION,
   alternates: {
     canonical: '/vehicle-tax-by-state'
   },
   openGraph: {
-    title: 'Vehicle Tax by State (2026) | CarTaxHub',
-    description:
-      'Compare private-party vehicle sales tax, title fees, and total first-year costs across all 50 states + DC. Ranked tables from 2026 statutory rates.',
+    title: `Vehicle Tax by State (${SITE_DISPLAY_YEAR}) | CarTaxHub`,
+    description: COMPARISON_DESCRIPTION,
     url: '/vehicle-tax-by-state',
     type: 'article',
     images: [
@@ -23,15 +24,14 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Vehicle Sales Tax by State: 2026 Comparison - CarTaxHub'
+        alt: `Vehicle Sales Tax by State: ${SITE_DISPLAY_YEAR} Comparison - CarTaxHub`
       }
     ]
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Vehicle Tax by State (2026) | CarTaxHub',
-    description:
-      'Compare private-party vehicle sales tax, title fees, and total first-year costs across all 50 states + DC. Ranked tables from 2026 statutory rates.',
+    title: `Vehicle Tax by State (${SITE_DISPLAY_YEAR}) | CarTaxHub`,
+    description: COMPARISON_DESCRIPTION,
     images: ['/og-image.png']
   }
 };
@@ -44,7 +44,7 @@ export default function VehicleTaxByStatePage() {
   const datasetSchema = {
     '@context': 'https://schema.org',
     '@type': 'Dataset',
-    name: '2026 Vehicle Sales Tax, Title Fees, and First-Year Registration Costs by US State',
+    name: `${SITE_DISPLAY_YEAR} Vehicle Sales Tax, Title Fees, and First-Year Registration Costs by US State`,
     description:
       'Comprehensive comparative dataset of state statutory vehicle sales and use tax rates, DMV certificate of title fees, annual passenger registration fees, and total first-year out-of-pocket costs for private-party vehicle purchases across all 50 US states and Washington D.C.',
     url: 'https://cartaxhub.com/vehicle-tax-by-state',
@@ -54,7 +54,7 @@ export default function VehicleTaxByStatePage() {
       'title fees by state',
       'vehicle registration fees',
       'private party car purchase tax',
-      'car tax comparison 2026'
+      `car tax comparison ${SITE_DISPLAY_YEAR}`
     ],
     creator: {
       '@type': 'Organization',
@@ -63,7 +63,7 @@ export default function VehicleTaxByStatePage() {
     },
     license: 'https://creativecommons.org/licenses/by/4.0/',
     isAccessibleForFree: true,
-    temporalCoverage: '2026',
+    temporalCoverage: String(SITE_DISPLAY_YEAR),
     spatialCoverage: {
       '@type': 'Place',
       name: 'United States'
@@ -196,11 +196,11 @@ export default function VehicleTaxByStatePage() {
             </div>
 
             <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl dark:text-white">
-              Vehicle Sales Tax by State: 2026 Comparison
+              Vehicle Sales Tax by State: {SITE_DISPLAY_YEAR} Comparison
             </h1>
 
             <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
-              Comparing private-party vehicle sales tax, DMV title certificate fees, and mandatory license tag registration across all 50 US states and Washington D.C. This benchmark study ranks every jurisdiction by total first-year out-of-pocket costs based on current 2026 statutory rates.
+              Comparing private-party vehicle sales tax, DMV title certificate fees, and mandatory license tag registration across all 50 US states and Washington D.C. This benchmark study ranks every jurisdiction by total first-year out-of-pocket costs based on current {SITE_DISPLAY_YEAR} statutory rates.
             </p>
           </header>
 

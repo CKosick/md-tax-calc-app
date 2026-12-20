@@ -10,6 +10,7 @@ import { isEmailEstimateEnabled } from '@/lib/emailEstimate';
 import { resolvePartnerHrefs } from '@/lib/partnerLinks';
 import { getGuidesForState } from '@/config/guides';
 import { getPublishedFaqs } from '@/lib/faqs';
+import { stateDisplayYear } from '@/lib/displayYear';
 
 const rules = stateRulesData as StateRulesConfig;
 
@@ -41,7 +42,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   // Concise title (<= 60 chars with "| CarTaxHub" template)
-  const title = `${rule.label} Car Tax Calculator (2026)`;
+  const title = `${rule.label} Car Tax Calculator (${stateDisplayYear(rule)})`;
   const rateFormatted = ratePercent(rule.exciseTaxRate);
   const taxName = rule.label === 'Delaware' ? 'document fee' : rule.label === 'Virginia' ? 'SUT' : 'sales/use tax';
   const taxDetail = rule.flatTaxTable ? 'Form RUT-50 statutory tax tables' : `${rateFormatted}% ${taxName}`;

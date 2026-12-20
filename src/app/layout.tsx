@@ -5,6 +5,7 @@ import Script from 'next/script';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import { Analytics } from '@vercel/analytics/next';
+import { SITE_DISPLAY_YEAR } from '@/lib/displayYear';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -190,7 +191,7 @@ export default function RootLayout({
               © {new Date().getFullYear()} CarTaxHub.com. Estimates only. Not affiliated with or endorsed by any state DMV, MVA, or DOT agency.
             </p>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              Calculations based on published 2025–2026 statutory fee schedules and vehicle excise/sales tax codes.
+              Calculations based on published {SITE_DISPLAY_YEAR - 1}–{SITE_DISPLAY_YEAR} statutory fee schedules and vehicle excise/sales tax codes.
             </p>
           </div>
         </footer>
