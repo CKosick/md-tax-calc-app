@@ -106,3 +106,35 @@ describe('Source labels', () => {
     expect(labelForSource('https://alaleg.gov/code-of-alabama?section=40-23-101')).toBe('alaleg.gov: Ala. Code 40-23-101');
   });
 });
+
+describe('Source label sweep (December 2026)', () => {
+  it('statute and opaque page names read as citations or titles', () => {
+    const expected: [string, string][] = [
+      ['https://regulations.delaware.gov/AdminCode/title2/2266', 'regulations.delaware.gov: 2 Del. Admin. Code 2266'],
+      ['https://statutes.capitol.texas.gov/Docs/TN/htm/TN.502.htm', 'statutes.capitol.texas.gov: Tex. Transp. Code ch. 502'],
+      ['https://www.ncdot.gov/dmv/title-registration/taxes/Pages/default.aspx', 'ncdot.gov: taxes'],
+      ['https://www.ncdot.gov/dmv/title-registration/vehicle/Pages/default.aspx', 'ncdot.gov: vehicle'],
+      ['https://revenue.support.tn.gov/hc/en-us/articles/360060097432--VR-4-Registration-Fees', 'revenue.support.tn.gov: VR 4 Registration Fees'],
+      ['https://revenue.support.tn.gov/hc/en-us/articles/360060541291-VR-5-Registration-Fees-for-Hybrid-or-Electric-Vehicles', 'revenue.support.tn.gov: VR 5 Registration Fees for Hybrid or Electric Vehicles'],
+      ['https://revenue.support.tn.gov/hc/en-us/articles/360060097552-VR-6-New-Residents-Should-Register-Within-30-Days', 'revenue.support.tn.gov: VR 6 New Residents Should Register Within 30 Days'],
+      ['https://dor.mo.gov/forms/MV%20-%20Local%20Sales%20Tax.pdf', 'dor.mo.gov: MV Local Sales Tax'],
+      ['https://www.oregonlegislature.gov/bills_laws/ors/ors803.html', 'oregonlegislature.gov: ORS Chapter 803'],
+      ['https://oklahoma.gov/content/dam/service-oklahoma/intranet/job-resources/sops/g--motor-vehicles/G.02%20-%20Title%20Transfers.pdf', 'oklahoma.gov: G.02 Title Transfers'],
+      ['https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os47.pdf', 'oklegislature.gov: Okla. Stat. Title 47'],
+      ['https://le.utah.gov/xcode/Title41/Chapter1A/41-1a-S1206.html', 'le.utah.gov: Utah Code 41-1a-1206'],
+      ['https://billstatus.ls.state.ms.us/documents/20181E/html/HB/0001-0099/HB0001SG.htm', 'billstatus.ls.state.ms.us: 2018 Miss. 1st Ex. Sess. HB 1'],
+      ['https://sdlegislature.gov/Statutes/32-5B-1', 'sdlegislature.gov: SDCL 32-5B-1'],
+      ['https://sdlegislature.gov/Statutes/32-5B-2', 'sdlegislature.gov: SDCL 32-5B-2'],
+      ['https://sdlegislature.gov/Statutes/32-5B-4', 'sdlegislature.gov: SDCL 32-5B-4'],
+      ['https://sdlegislature.gov/Statutes/32-5B-11', 'sdlegislature.gov: SDCL 32-5B-11'],
+      ['https://www.akleg.gov/statutesPDF/Title-28.pdf', 'akleg.gov: AS Title 28']
+    ];
+    for (const [url, label] of expected) expect(labelForSource(url)).toBe(label);
+  });
+
+  it('labels other statute pages on those sites by the same rules', () => {
+    expect(labelForSource('https://statutes.capitol.texas.gov/Docs/TN/htm/TN.501.htm')).toBe('statutes.capitol.texas.gov: Tex. Transp. Code ch. 501');
+    expect(labelForSource('https://sdlegislature.gov/Statutes/32-5-30')).toBe('sdlegislature.gov: SDCL 32-5-30');
+    expect(labelForSource('https://sdlegislature.gov/Statutes/2-14-16')).toBe('sdlegislature.gov: SDCL 2-14-16');
+  });
+});
