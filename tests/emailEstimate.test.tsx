@@ -332,7 +332,7 @@ describe('Privacy page names Resend as this feature’s processor', () => {
     expect(section).not.toContain('follow-up');
     expect(section).toContain('unless you sign up for them separately');
     expect(container.textContent).not.toContain('Formspree');
-    expect(container.textContent).toContain('Last Updated: October 2026');
+    expect(container.textContent).toContain('Last Updated: December 2026');
     expect(container.textContent).not.toContain('—');
   });
 });

@@ -312,7 +312,7 @@ describe('Work Order Acceptance Tests', () => {
         '6. Privacy contact information'
       ]);
       expect(text).toContain('Google Analytics, Cloudflare Web Analytics, and Vercel Analytics');
-      expect(text).toContain('Last Updated: October 2026');
+      expect(text).toContain('Last Updated: December 2026');
       expect(text).toContain('Cloudflare Web Analytics is cookieless and does not fingerprint visitors.');
       expect(text).toContain('EpicVIN');
       expect(text).toContain('CJ Affiliate and Impact networks');
