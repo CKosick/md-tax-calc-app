@@ -411,7 +411,7 @@ export function CostSummaryCard({
                 <p className="mt-1 leading-relaxed">{rule.bookValueNotice.text}</p>
               ) : (
                 <p className="mt-1 leading-relaxed">
-                  Because this vehicle is 7 years old or newer{breakdown.vehicleAge !== 7 ? ` (${breakdown.vehicleAge} years old)` : ''}, {rule.label} DMV may assess the {rateLabel} tax on book value instead of your purchase price unless accompanied by a verified or notarized bill of sale.
+                  Because this vehicle is 7 years old or newer{breakdown.vehicleAge !== 7 ? ` (${breakdown.vehicleAge} ${breakdown.vehicleAge === 1 ? 'year' : 'years'} old)` : ''}, {rule.label} DMV may assess the {rateLabel} tax on book value instead of your purchase price unless accompanied by a verified or notarized bill of sale.
                 </p>
               )}
             </div>

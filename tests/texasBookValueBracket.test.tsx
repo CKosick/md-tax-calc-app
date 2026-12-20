@@ -37,4 +37,13 @@ describe('Texas book value note: the age bracket shows only when it adds somethi
       'Because this vehicle is 7 years old or newer (3 years old), Texas DMV may assess'
     );
   });
+
+  it('age 1: the bracket is singular, "(1 year old)"', () => {
+    const b = renderTexas(2025);
+    expect(b.vehicleAge).toBe(1);
+    expect(b.bookValueApplies).toBe(true);
+    const text = document.body.textContent ?? '';
+    expect(text).toContain('Because this vehicle is 7 years old or newer (1 year old), Texas DMV may assess');
+    expect(text).not.toContain('(1 years old)');
+  });
 });
