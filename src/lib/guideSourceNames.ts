@@ -1,6 +1,6 @@
 /**
  * Builds the guide-name table that src/config/guideSourceNames.json holds: for each state source URL
- * whose generated label is a fallback (a raw slug, file name or opaque ID), the name a guide gives
+ * whose generated label is a fallback (a raw slug, file name, opaque ID or bare host name), the name a guide gives
  * that same URL. URLs two guides name differently go to `conflicts` and keep their generated label.
  *
  * The table is generated rather than read from GUIDES at run time so the calculator's client bundle

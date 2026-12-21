@@ -61,6 +61,22 @@ describe('Source labels from guide names', () => {
     }
   });
 
+  it('a label that is only the host name is a fallback, so a guide naming the URL supplies the page name', () => {
+    expect(generatedLabel('https://taxes.mfn.dps.la.gov/')).toEqual({ label: 'taxes.mfn.dps.la.gov', fallback: true, ruleBased: false });
+    expect(labelForSource('https://taxes.mfn.dps.la.gov/')).toBe('taxes.mfn.dps.la.gov: Louisiana OMV: Parish Tax Table');
+    // Host-only with no guide naming the URL keeps the host name
+    expect(labelForSource('https://dmv.vermont.gov')).toBe('dmv.vermont.gov');
+    expect(labelForSource('https://roadusagecharge.udot.utah.gov/')).toBe('roadusagecharge.udot.utah.gov');
+  });
+
+  it('a host-only URL two guides name differently keeps the host name and is listed as a conflict', () => {
+    const url = 'https://example.gov/';
+    const built = buildGuideSourceNames([url], [{ label: 'Example DMV: Home', url }, { label: 'Example DMV: Fees', url }], (u) => generatedLabel(u).fallback);
+    expect(built.names).toEqual({});
+    expect(built.conflicts).toEqual([{ url, names: ['Example DMV: Fees', 'Example DMV: Home'] }]);
+    expect(labelForSource(url)).toBe('example.gov');
+  });
+
   it('a URL two guides name differently keeps its generated label and is listed as a conflict', () => {
     const url = 'https://www.nj.gov/mvc/vehicles/regfees.htm';
     const built = buildGuideSourceNames([url], [{ label: 'NJ MVC: Fees', url }, { label: 'NJ MVC: Registration Fees', url }], () => true);

@@ -102,8 +102,9 @@ function isFallbackPage(page: string): boolean {
 }
 
 /**
- * The label built from the URL alone. `fallback` is true only for a generic page name of a kind
- * isFallbackPage flags; statute and code citations and the tidied page names never are.
+ * The label built from the URL alone. `fallback` is true for a generic page name of a kind
+ * isFallbackPage flags, and for a label that is only the host name (no page name at all);
+ * statute and code citations and the tidied page names never are.
  * `ruleBased` is true for those statute citations and tidied page names, which nothing overrides.
  */
 export function generatedLabel(url: string): { label: string; fallback: boolean; ruleBased: boolean } {
@@ -126,7 +127,7 @@ export function generatedLabel(url: string): { label: string; fallback: boolean;
     if (page !== spaced.trim()) tidied = true;
     return page
       ? { label: `${host}: ${page}`, fallback: !tidied && isFallbackPage(page), ruleBased: tidied }
-      : { label: host, fallback: false, ruleBased: false };
+      : { label: host, fallback: !tidied, ruleBased: false };
   } catch {
     return { label: url, fallback: false, ruleBased: false };
   }
