@@ -69,8 +69,9 @@ describe('Source labels from guide names', () => {
     expect(guideSourceNames.conflicts).toEqual([]);
   });
 
-  it('a fallback label with no guide citing its URL keeps the generated label', () => {
-    expect(labelForSource('https://cdtfa.ca.gov/formspubs/L1037.pdf')).toBe('cdtfa.ca.gov: L1037');
-    expect(labelForSource('https://sa.dor.mo.gov/mv/stc/')).toBe('sa.dor.mo.gov: stc');
+  it('a fallback label with no guide or hand name keeps the generated label', () => {
+    expect(generatedLabel('https://example.gov/forms/ab123.pdf').fallback).toBe(true);
+    expect(labelForSource('https://example.gov/forms/ab123.pdf')).toBe('example.gov: ab123');
+    expect(labelForSource('https://example.gov/docs/stc/')).toBe('example.gov: stc');
   });
 });

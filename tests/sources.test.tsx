@@ -4,7 +4,7 @@ import { render, cleanup } from '@testing-library/react';
 import { CostSummaryCard } from '../src/components/CostSummaryCard';
 import { calculateVehicleCosts } from '../src/lib/calculator';
 import { getDefaultInputs } from '../src/lib/shareParams';
-import { getVisibleSources, labelForSource } from '../src/lib/sources';
+import { generatedLabel, getVisibleSources, labelForSource } from '../src/lib/sources';
 import stateRulesData from '../src/config/stateRules.json';
 import sourceLinkStatus from '../src/config/sourceLinkStatus.json';
 import { StateRule, StateRulesConfig } from '../src/lib/types';
@@ -98,7 +98,9 @@ describe('Source labels', () => {
   it('labels links by site and page name', () => {
     expect(labelForSource('https://mva.maryland.gov/title-registration/fees-payment-options/excise-tax')).toBe('mva.maryland.gov: excise tax');
     expect(labelForSource('https://www.mass.gov/doc/rmv-schedule-of-fees/download')).toBe('mass.gov: rmv schedule of fees');
-    expect(labelForSource('https://dmv.de.gov/forms/veh_serv_forms/pdfs/ve_frm_mv347.pdf')).toBe('dmv.de.gov: ve frm mv347');
+    // The generated name turns underscores into spaces; MV347 now carries a hand-written name (December 2026)
+    expect(generatedLabel('https://dmv.de.gov/forms/veh_serv_forms/pdfs/ve_frm_mv347.pdf').label).toBe('dmv.de.gov: ve frm mv347');
+    expect(labelForSource('https://dmv.de.gov/forms/veh_serv_forms/pdfs/ve_frm_mv347.pdf')).toBe('dmv.de.gov: Delaware DMV Form MV347: Document Fee Refund');
     expect(labelForSource('https://tax.ri.gov')).toBe('tax.ri.gov');
     // Moved pages keep a readable name (source link check, December 2026)
     expect(labelForSource('https://docs.legis.wisconsin.gov/statutes/statutes/341/ii/25/1')).toBe('docs.legis.wisconsin.gov: Wis. Stat. 341.25(1)');

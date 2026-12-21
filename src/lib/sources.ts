@@ -104,14 +104,15 @@ function isFallbackPage(page: string): boolean {
 /**
  * The label built from the URL alone. `fallback` is true only for a generic page name of a kind
  * isFallbackPage flags; statute and code citations and the tidied page names never are.
+ * `ruleBased` is true for those statute citations and tidied page names, which nothing overrides.
  */
-export function generatedLabel(url: string): { label: string; fallback: boolean } {
+export function generatedLabel(url: string): { label: string; fallback: boolean; ruleBased: boolean } {
   try {
     const parsed = new URL(url);
     const { hostname, pathname } = parsed;
     const host = hostname.replace(/^www\./, '');
     const statute = STATUTE_LABELS.find((s) => s.host.test(hostname))?.label(parsed);
-    if (statute) return { label: `${host}: ${statute}`, fallback: false };
+    if (statute) return { label: `${host}: ${statute}`, fallback: false, ruleBased: true };
     const segments = pathname.split('/').filter(Boolean);
     let page = segments[segments.length - 1] ?? '';
     if (/^(default|index)\.\w+$/i.test(page) || page.toLowerCase() === 'download') page = segments[segments.length - 2] ?? '';
@@ -123,14 +124,33 @@ export function generatedLabel(url: string): { label: string; fallback: boolean 
     const spaced = decodeURIComponent(page).replace(/\.\w+$/, '').replace(/[-_]+/g, ' ');
     page = spaced.replace(/\s+/g, ' ').trim();
     if (page !== spaced.trim()) tidied = true;
-    return page ? { label: `${host}: ${page}`, fallback: !tidied && isFallbackPage(page) } : { label: host, fallback: false };
+    return page
+      ? { label: `${host}: ${page}`, fallback: !tidied && isFallbackPage(page), ruleBased: tidied }
+      : { label: host, fallback: false, ruleBased: false };
   } catch {
-    return { label: url, fallback: false };
+    return { label: url, fallback: false, ruleBased: false };
   }
 }
 
 /** Guide names for fallback-labelled URLs (see src/lib/guideSourceNames.ts). */
 const GUIDE_NAMES: Record<string, string> = guideSourceNames.names;
+
+/**
+ * Hand-written names for state sources whose generated label is a raw code or slug and that no guide
+ * names. Each was checked against the title printed on the page the URL opens (December 2026).
+ * A hand name never overrides a statute citation or tidied page name (ruleBased), and is used ahead
+ * of a guide name; tests/sourceLabelHandNames.test.ts fails if a URL is in both tables.
+ */
+export const HAND_NAMES: Record<string, string> = {
+  'https://cdtfa.ca.gov/formspubs/L1037.pdf': 'CDTFA Special Notice L-1037: New Sales and Use Tax Rates Effective October 1, 2026',
+  'https://sa.dor.mo.gov/mv/stc/': 'Missouri DOR: Motor Vehicle, Trailer, ATV and Watercraft Tax Calculator',
+  'https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/tax-credits/579.pdf': 'Oklahoma Form 579: Electric Vehicle Charging Tax Credit (2026)',
+  'https://www.ksrevenue.gov/pub1526.html': 'Pub. KS-1526: Business Taxes for Motor Vehicle Transactions',
+  'https://dmv.de.gov/forms/veh_serv_forms/pdfs/ve_frm_mv347.pdf': 'Delaware DMV Form MV347: Document Fee Refund',
+  'https://www.pa.gov/content/dam/copapwp-pagov/en/penndot/documents/public/dvspubsforms/bmv/bmv-fact-sheets/fs-buysell.pdf': 'PennDOT Fact Sheet: Buying or Selling Your Vehicle in Pennsylvania',
+  'https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/salestax/slstax_rates_07-01-2026.pdf': 'Nebraska DOR: Local Sales and Use Tax Rates, Effective July 1, 2026',
+  'https://biz.nm.gov/newsroom/press-release-vehicle-registration-fees-weight-distance-tax-to-increas-100004574': 'NM Taxation and Revenue press release (June 29, 2026): Vehicle registration fees, weight-distance tax to increase July 1'
+};
 
 /**
  * e.g. https://mva.maryland.gov/title-registration/fees-payment-options -> "mva.maryland.gov: fees payment options".
@@ -139,9 +159,9 @@ const GUIDE_NAMES: Record<string, string> = guideSourceNames.names;
  */
 export function labelForSource(url: string): string {
   const generated = generatedLabel(url);
-  const guideName = generated.fallback ? GUIDE_NAMES[url] : undefined;
-  if (!guideName) return generated.label;
-  return `${new URL(url).hostname.replace(/^www\./, '')}: ${guideName}`;
+  const name = (!generated.ruleBased ? HAND_NAMES[url] : undefined) ?? (generated.fallback ? GUIDE_NAMES[url] : undefined);
+  if (!name) return generated.label;
+  return `${new URL(url).hostname.replace(/^www\./, '')}: ${name}`;
 }
 
 /** A state's official sources, minus links known to be dead. */
