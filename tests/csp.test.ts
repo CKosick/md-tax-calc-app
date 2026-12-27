@@ -15,19 +15,20 @@ const directive = (name: string) => CSP_POLICY.split('; ').find((d) => d.startsW
 const post = (body: string, type = 'application/csp-report') =>
   POST(new Request('https://cartaxhub.com/api/csp-report', { method: 'POST', headers: { 'content-type': type }, body }));
 
-// The policy exactly as soaked report-only (live header, December 2026). Enforcement must not
-// change a byte of it; a directive change is a separate, reviewed decision.
-const SOAKED_POLICY =
-  "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com; img-src 'self' data: https://cartaxhub.com https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; report-uri /api/csp-report; report-to csp";
+// The enforced policy, pinned byte for byte: the one soaked report-only (December 2026) plus
+// https://www.google.com in connect-src, where GA4 sends some hits (/g/collect, collector report
+// of 2026-12-27). A directive change is a separate, reviewed decision.
+const PINNED_POLICY =
+  "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https://www.googletagmanager.com https://cloudflareinsights.com; img-src 'self' data: https://cartaxhub.com https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; report-uri /api/csp-report; report-to csp";
 
 describe('Content-Security-Policy header', () => {
-  it('is enforced on every path, with no report-only header, and is byte-for-byte the soaked policy', async () => {
+  it('is enforced on every path, with no report-only header, and is byte-for-byte the pinned policy', async () => {
     const all = (await nextConfig.headers!()).find((h) => h.source === '/:path*')!;
     const keys = all.headers.map((h) => h.key);
     expect(keys).toContain('Content-Security-Policy');
     expect(keys).not.toContain('Content-Security-Policy-Report-Only');
-    expect(CSP_POLICY).toBe(SOAKED_POLICY);
-    expect(all.headers.find((h) => h.key === 'Content-Security-Policy')!.value).toBe(SOAKED_POLICY);
+    expect(CSP_POLICY).toBe(PINNED_POLICY);
+    expect(all.headers.find((h) => h.key === 'Content-Security-Policy')!.value).toBe(PINNED_POLICY);
     expect(all.headers.find((h) => h.key === 'Reporting-Endpoints')!.value).toBe('csp="/api/csp-report"');
   });
 
@@ -37,6 +38,7 @@ describe('Content-Security-Policy header', () => {
     expect(directive('script-src')).toContain('https://www.googletagmanager.com');
     expect(directive('script-src')).toContain('https://static.cloudflareinsights.com');
     expect(directive('connect-src')).toContain('https://*.google-analytics.com');
+    expect(directive('connect-src').split(' ')).toContain('https://www.google.com'); // GA4 /g/collect
     expect(directive('connect-src')).toContain('https://cloudflareinsights.com');
     expect(directive('object-src')).toBe("object-src 'none'");
     expect(directive('frame-ancestors')).toBe("frame-ancestors 'self'");
