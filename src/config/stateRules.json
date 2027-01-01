@@ -4434,7 +4434,15 @@
         ]
       },
       "evSurchargeAnnual": 70,
-      "phevSurchargeAnnual": 35
+      "phevSurchargeAnnual": 35,
+      "motorcycleFuelFees": {
+        "ev": {
+          "outcome": "excluded"
+        },
+        "phev": {
+          "outcome": "excluded"
+        }
+      }
     },
     "localTaxNote": "New Mexico's 4.0% Motor Vehicle Excise Tax applies statewide in lieu of the state and local Gross Receipts Tax (GRT); no county or municipal sales taxes apply to titled vehicles.",
     "notes": [
@@ -4450,7 +4458,8 @@
       "For a used vehicle, MVD taxes the higher of your price or 80% of the NADA average trade-in value (3.11.4.14 NMAC). You can ask for a refund later with evidence of a lower value.",
       "Trade-in value reduces your taxable base.",
       "Registration shown assumes a shipping weight over 3,000 lbs: $76 for the first five years of registration and $62.25 after that. That is the $70 or $56.25 fee (NMSA 66-6-2, raised July 1, 2026) plus a $2 administrative fee, a $2 insurance enforcement fee, a $0.50 beautification fee, and a $1.50 tire recycling fee. From 2,001 to 3,000 lbs the total is $54.75, then $44.75, and at 2,000 lbs or less $39.75, then $32.25 (MVD Fee Manual). A motorcycle is $23.50. The estimate counts the years from the model year.",
-      "Electric vehicles pay $70 a year in 2027, $80 in 2028, and $90 from 2029. Plug-in hybrids pay $35, $40, then $45 (Laws 2026, chapter 4). The estimate includes the 2027 amount."
+      "Electric vehicles pay $70 a year in 2027, $80 in 2028, and $90 from 2029. Plug-in hybrids pay $35, $40, then $45 (Laws 2026, chapter 4). The estimate includes the 2027 amount.",
+      "The additional electric vehicle and plug-in hybrid fees apply only to passenger vehicles registered under NMSA 66-6-2. Motorcycles are excluded from both fees. Vehicles registered as trucks follow a different registration schedule, which this estimate does not cover."
     ],
     "faqs": [
       {

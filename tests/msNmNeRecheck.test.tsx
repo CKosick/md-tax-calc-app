@@ -59,10 +59,11 @@ describe('New Mexico re-check and rulings (November 2026)', () => {
     expect(nm.lastVerified).toBe('November 2026');
   });
 
-  it('the January 2027 EV and plug-in hybrid fees stay out of the live estimate', () => {
-    expect(nm.registration.evSurchargeAnnual).toBeUndefined();
-    expect(nm.registration.phevSurchargeAnnual).toBeUndefined();
-    expect(copy(nm)).toContain('From January 1, 2027');
+  it('the 2027 EV and plug-in hybrid fees are in the estimate', () => {
+    expect(nm.registration.evSurchargeAnnual).toBe(70);
+    expect(nm.registration.phevSurchargeAnnual).toBe(35);
+    expect(copy(nm)).toContain('Electric vehicles pay $70 a year in 2027');
+    expect(copy(nm)).not.toContain('does not include this yet');
   });
 
   it('NADA, gift, deadline, and out-of-state answers are the verified ones', () => {

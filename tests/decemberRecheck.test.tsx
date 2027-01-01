@@ -47,6 +47,17 @@ describe('New Mexico registration (NMSA 66-6-2, Laws 2026, chapter 4)', () => {
     expect(calc('new-mexico', { fuelType: 'phev' }).registrationTotal).toBe(calc('new-mexico').registrationTotal + 35);
     expect(page('new-mexico')).toContain('The estimate includes the 2027 amount');
   });
+
+  it('a motorcycle stays at $23.50 on every fuel, and the page says why', () => {
+    for (const fuelType of ['gasoline', 'ev', 'phev'] as const) {
+      const b = calc('new-mexico', { vehicleType: 'motorcycle', fuelType });
+      expect(b.registrationTotal).toBe(23.5);
+      expect(b.evSurcharge).toBe(0);
+    }
+    expect(page('new-mexico')).toContain(
+      'The additional electric vehicle and plug-in hybrid fees apply only to passenger vehicles registered under NMSA 66-6-2. Motorcycles are excluded from both fees. Vehicles registered as trucks follow a different registration schedule, which this estimate does not cover.'
+    );
+  });
 });
 
 describe('Vermont battery electric fee (23 V.S.A. 361 and chapter 43)', () => {

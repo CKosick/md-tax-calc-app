@@ -26,15 +26,15 @@ const gasTotal = (key: string) => moto(key, 'gasoline').registrationTotal;
 
 afterEach(() => cleanup());
 
-const EXCLUDED_EV = ['virginia', 'texas', 'ohio', 'north-carolina', 'michigan', 'wisconsin', 'oregon', 'utah', 'montana', 'south-dakota', 'vermont', 'wyoming', 'arkansas', 'new-jersey', 'tennessee'];
-const EXCLUDED_PHEV = ['ohio', 'michigan', 'wisconsin', 'utah', 'montana', 'vermont', 'wyoming', 'kansas', 'arkansas', 'tennessee'];
+const EXCLUDED_EV = ['virginia', 'texas', 'ohio', 'north-carolina', 'michigan', 'wisconsin', 'oregon', 'utah', 'montana', 'south-dakota', 'vermont', 'wyoming', 'arkansas', 'new-jersey', 'tennessee', 'new-mexico'];
+const EXCLUDED_PHEV = ['ohio', 'michigan', 'wisconsin', 'utah', 'montana', 'vermont', 'wyoming', 'kansas', 'arkansas', 'tennessee', 'new-mexico'];
 const SILENT_EV = ['maryland', 'california', 'illinois', 'georgia', 'missouri', 'colorado', 'minnesota', 'south-carolina', 'alabama', 'louisiana', 'mississippi', 'idaho', 'west-virginia', 'hawaii', 'new-hampshire', 'rhode-island'];
 const SILENT_PHEV = ['maryland', 'missouri', 'colorado', 'minnesota', 'south-carolina', 'alabama', 'louisiana', 'mississippi', 'idaho', 'west-virginia', 'new-hampshire', 'north-dakota', 'washington', 'rhode-island'];
 
 describe('Motorcycle EV and plug-in hybrid fees (Option D)', () => {
   it('every state with an EV or plug-in hybrid fee rules on motorcycles for each fee it has', () => {
     const feeStates = Object.keys(rules).filter((k) => rules[k].registration.evSurchargeAnnual || rules[k].registration.phevSurchargeAnnual);
-    expect(feeStates).toHaveLength(40);
+    expect(feeStates).toHaveLength(41);
     for (const k of feeStates) {
       const reg = rules[k].registration;
       if (reg.evSurchargeAnnual) expect(reg.motorcycleFuelFees?.ev, `${k} EV`).toBeDefined();
@@ -121,6 +121,7 @@ describe('Motorcycle EV and plug-in hybrid fees (Option D)', () => {
     ['arkansas', 'Not charged', 'Not charged'],
     ['new-jersey', 'Not charged', '$0 state fee'],
     ['tennessee', 'Not charged', 'Not charged'],
+    ['new-mexico', 'Not charged', 'Not charged'],
     ['north-dakota', '+$20/yr', 'Not in estimate']
   ])('%s form labels for a motorcycle', (key, ev, phev) => {
     const { container } = render(<Calculator initialRule={rule(key)} />);
