@@ -192,11 +192,11 @@ const LA_SOURCES = {
 
 const UT_SOURCES = {
   fees: { label: 'Utah DMV: Registration Taxes and Fees', url: 'https://dmv.utah.gov/register/registration-taxes-fees/' },
-  uniform: { label: 'Utah DMV: 2026 Uniform Fees', url: 'https://dmv.utah.gov/register/registration-taxes-fees/uniform-fees/' },
+  uniform: { label: 'Utah DMV: Uniform Fees', url: 'https://dmv.utah.gov/register/registration-taxes-fees/uniform-fees/' },
   transfer: { label: 'Utah DMV: Transfer a Utah Title', url: 'https://dmv.utah.gov/titles-overview/transfer-utah-title/' },
   outOfState: { label: 'Utah DMV: Transfer an Out-of-State Title', url: 'https://dmv.utah.gov/titles-overview/transfer-outofstate/' },
   registering: { label: 'Utah DMV: Registering Your Vehicle in Utah', url: 'https://dmv.utah.gov/register/registering-your-vehicle/' },
-  rates: { label: 'Utah State Tax Commission: Combined Sales and Use Tax Rates, October 2026', url: 'https://files.tax.utah.gov/tax/salestax/rate/26q4combined.pdf' }
+  rates: { label: 'Utah State Tax Commission: Combined Sales and Use Tax Rates, January 2027', url: 'https://files.tax.utah.gov/tax/salestax/rate/27q1combined.pdf' }
 };
 
 const GA_SOURCES = {
@@ -299,9 +299,10 @@ const MO_SOURCES = {
   buying: { label: 'Missouri DOR: Buying a Vehicle', url: `${MO_DOR}/motor-vehicle/titling-registration/buying-vehicle.html` },
   fees: { label: 'Missouri DOR: Motor Vehicle Fees', url: `${MO_DOR}/motor-vehicle/titling-registration/fees.html` },
   faq: { label: 'Missouri DOR: Motor Vehicle Licensing FAQs', url: `${MO_DOR}/faq/motor-vehicle/titling-registration.html` },
-  localRates: { label: 'Missouri DOR: Motor Vehicle Sales Tax Rate Chart (October to December 2026)', url: `${MO_DOR}/forms/MV%20-%20Local%20Sales%20Tax.pdf` },
+  localRates: { label: 'Missouri DOR: Motor Vehicle Sales Tax Rate Chart (January to March 2027)', url: `${MO_DOR}/forms/MV%20-%20Local%20Sales%20Tax.pdf` },
   tradeIn: { label: 'RSMo 144.025: Trade-ins and the 180-day sold-vehicle credit', url: 'https://revisor.mo.gov/main/OneSection.aspx?section=144.025' },
-  decal: { label: 'RSMo 142.869: Alternative fuel decal fee', url: 'https://revisor.mo.gov/main/OneSection.aspx?section=142.869' }
+  decal: { label: 'RSMo 142.869: Alternative fuel decal fee', url: 'https://revisor.mo.gov/main/OneSection.aspx?section=142.869' },
+  decalFees: { label: 'Missouri DOR: Special Fuel Decals', url: `${MO_DOR}/motor-vehicle/fuel-decals.html` }
 };
 
 const WI_DMV = 'https://wisconsindot.gov/Pages';
@@ -4260,20 +4261,20 @@ export const GUIDES: Guide[] = [
         title: 'Pay the tax and fees',
         body: [
           'Sales tax is the combined rate where you will register the car (6.35% to 10.05%) on the price you actually paid. Underreporting can bring a fraud penalty of 100% of the tax or $500, whichever is greater.',
-          'The title is $6. Registration is $72.50 plus the uniform age-based fee: $150 for model years 2024 to 2026 down to $10 for 2014 and older.'
+          'The title is $6. Registration is $75.75 plus the uniform age-based fee: $150 for model years 2025 to 2027 down to $10 for 2015 and older. New plates add $8.25.'
         ]
       }
     ],
     sections: [
       {
-        heading: 'Utah’s uniform fee (2026, passenger vehicles)',
+        heading: 'Utah’s uniform fee (2027, passenger vehicles)',
         intro: 'Charged at each registration in place of property tax:',
         items: [
-          'Model years 2024 to 2026: $150',
-          '2021 to 2023: $110',
-          '2018 to 2020: $80',
-          '2015 to 2017: $50',
-          '2014 and older: $10'
+          'Model years 2025 to 2027: $150',
+          '2022 to 2024: $110',
+          '2019 to 2021: $80',
+          '2016 to 2018: $50',
+          '2015 and older: $10'
         ]
       }
     ],
@@ -4286,7 +4287,7 @@ export const GUIDES: Guide[] = [
       'Payment for sales tax, the title fee, and registration'
     ],
     calculatorNote:
-      'The calculator includes the $72.50 registration fee and the uniform fee for the model year. County corridor and air pollution control fees may add a few dollars.',
+      'The calculator includes the $75.75 registration fee and the uniform fee for the model year, but not the $8.25 plate fee. County corridor and air pollution control fees may add a few dollars.',
     faqs: [
       {
         question: 'Can I transfer a Utah title online?',
@@ -4298,7 +4299,7 @@ export const GUIDES: Guide[] = [
       },
       {
         question: 'What is the uniform fee?',
-        answer: 'An age-based fee charged at each registration in place of property tax, from $150 for 2024 to 2026 models down to $10 for 2014 and older.'
+        answer: 'An age-based fee charged at each registration in place of property tax, from $150 for 2025 to 2027 models down to $10 for 2015 and older.'
       }
     ],
     sources: [UT_SOURCES.transfer, UT_SOURCES.fees, UT_SOURCES.uniform, UT_SOURCES.rates]
@@ -4409,7 +4410,7 @@ export const GUIDES: Guide[] = [
       {
         title: 'Apply and pay the fees',
         body: [
-          'Complete Form TC-656 with ID for each owner. Fees include the $6 title, the $72.50 registration fee, and the uniform age-based fee for your model year. Electric vehicles add a $180 road usage charge for 2026.'
+          'Complete Form TC-656 with ID for each owner. Fees include the $6 title, the $75.75 registration fee, the $8.25 plate fee, and the uniform age-based fee for your model year. For 2027, electric vehicles add $288.25 and plug-in hybrids $74.50.'
         ]
       }
     ],
@@ -4434,7 +4435,7 @@ export const GUIDES: Guide[] = [
       },
       {
         question: 'Do I pay a property tax on my car in Utah?',
-        answer: 'Instead of property tax, Utah charges a uniform age-based fee at each registration: $150 for 2024 to 2026 models down to $10 for 2014 and older.'
+        answer: 'Instead of property tax, Utah charges a uniform age-based fee at each registration: $150 for 2025 to 2027 models down to $10 for 2015 and older.'
       }
     ],
     sources: [UT_SOURCES.outOfState, UT_SOURCES.registering, UT_SOURCES.uniform, UT_SOURCES.fees]
@@ -5085,7 +5086,7 @@ export const GUIDES: Guide[] = [
       'When you buy a car from a private seller in Washington, you transfer the title into your name at a vehicle licensing office and pay use tax there.',
       'Here is the order to do it in, what it costs, and what to bring.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'Washington DOL and DOR',
     steps: [
       {
@@ -5118,7 +5119,7 @@ export const GUIDES: Guide[] = [
       {
         title: 'Pay the use tax, fees, and plates',
         body: [
-          'Use tax is the 7.0% state rate (6.5% plus the 0.5% motor vehicle tax) plus the local rate where you live, 1.1% to 4.2% from October 1 to December 31, 2026. It is figured on fair market value, but your price is accepted if it is no more than 20% below fair market value or the value is under $7,500. Above $102,000, an 8% luxury tax applies to the amount over that figure.',
+          'Use tax is the 7.0% state rate (6.5% plus the 0.5% motor vehicle tax) plus the local rate where you live, 1.1% to 4.3% from January 1 to March 31, 2027. It is figured on fair market value, but your price is accepted if it is no more than 20% below fair market value or the value is under $7,500. Above $102,000, an 8% luxury tax applies to the amount over that figure.',
           'The title is $39.50 ($15 application, $6.50 filing, and $18 service). Tabs are $82.75 a year up to 4,000 lbs and $112.75 from 4,001 to 6,000 lbs. You need new plates: $50 per plate plus $2 per plate for reflectivity ($104 for a car), or $10 to move a plate you already own.'
         ]
       }
@@ -5162,7 +5163,7 @@ export const GUIDES: Guide[] = [
       'A gifted car is exempt from Washington use tax when the previous owner paid Washington sales or use tax and nothing is given in return.',
       'Here is how to check the exemption and transfer the car.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'Washington DOL and DOR',
     steps: [
       {
@@ -5236,7 +5237,7 @@ export const GUIDES: Guide[] = [
       'You have 30 days after moving to Washington to get your driver license and register your vehicle.',
       'A car you acquired and used in your old state more than 90 days before you moved is exempt from Washington use tax.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'Washington DOL and DOR',
     steps: [
       {
@@ -6157,8 +6158,8 @@ export const GUIDES: Guide[] = [
       {
         title: 'Pay the tax and fees',
         body: [
-          'The tax is 4.225% plus the local rate where you live (1.0% to 7.263% on the October to December 2026 chart). If you sold a vehicle within 180 days before or after this purchase, its sale price is credited; bring the bill of sale or Form 5049.',
-          'The title is $8.50 plus $9 processing. Plates are set by taxable horsepower ($33.25 a year for 24 to 35 horsepower, with processing). Electric vehicles also owe the yearly $150 alternative fuel decal, and plug-in hybrids $75.'
+          'The tax is 4.225% plus the local rate where you live (1.0% to 7.263% on the January to March 2027 chart). If you sold one or more vehicles within 180 days before or after this purchase, the sale price is credited; bring the bill of sale or Form 5049 for each.',
+          'The title is $8.50 plus $9 processing. Plates are set by taxable horsepower ($33.25 a year for 24 to 35 horsepower, with processing). Electric vehicles also owe the yearly $150 special fuel decal, and plug-in hybrids of model year 2018 or newer $75, plus a $9 processing fee.'
         ]
       }
     ],
@@ -6179,14 +6180,14 @@ export const GUIDES: Guide[] = [
       },
       {
         question: 'Is the $150 EV decal an official figure?',
-        answer: 'It is worked out from RSMo 142.869: $75 in 2021, raised by 20% of that each year for five years. The Department of Revenue does not list the 2026 amount on its fee page.'
+        answer: 'Yes. The Department of Revenue lists $150 for an electric passenger vehicle and $75 for a plug-in hybrid on its special fuel decal page, plus a $9 processing fee. The five yearly increases in RSMo 142.869 ended in 2026.'
       },
       {
         question: 'Can I drive the car before I title it?',
         answer: 'You can buy a 30-day temporary permit at a license office ($5 plus a $9 processing fee) with the signed title, a safety inspection if required, and proof of insurance.'
       }
     ],
-    sources: [MO_SOURCES.buying, MO_SOURCES.titling, MO_SOURCES.fees, MO_SOURCES.localRates, MO_SOURCES.faq, MO_SOURCES.tradeIn, MO_SOURCES.decal]
+    sources: [MO_SOURCES.buying, MO_SOURCES.titling, MO_SOURCES.fees, MO_SOURCES.localRates, MO_SOURCES.faq, MO_SOURCES.tradeIn, MO_SOURCES.decal, MO_SOURCES.decalFees]
   },
   {
     slug: 'how-to-gift-a-car-in-missouri',
@@ -6573,7 +6574,7 @@ export const GUIDES: Guide[] = [
       'Payment for the taxes, title, and registration'
     ],
     calculatorNote:
-      'The calculator shows the 2.9% state tax plus the 0% to 8.3% local range from the July 2026 DR 1002; your local taxes depend on the address (use the Colorado Sales Tax Lookup Tool). Registration shown is the statewide fees by vehicle age plus the specific ownership tax for the MSRP you enter; county fees are not included.',
+      'The calculator shows the 2.9% state tax plus the 0% to 8.58% local range from the January 2027 DR 1002; your local taxes depend on the address (use the Colorado Sales Tax Lookup Tool). Registration shown is the statewide fees by vehicle age plus the specific ownership tax for the MSRP you enter; county fees are not included.',
     faqs: [
       {
         question: 'Who collects the tax on a private sale in Colorado?',
@@ -9566,7 +9567,7 @@ export const GUIDES: Guide[] = [
       {
         title: 'Pay the title and state registration',
         body: [
-          'The title is $35 (RSA 261:20), plus $20 to file a security interest if you finance. State registration is $42 up to 3,000 lbs, $48 from 3,001 to 5,000 lbs, and $66 from 5,001 to 8,000 lbs, plus an $8 plate fee the first time you order plates. A battery electric vehicle adds $100 a year and a plug-in hybrid $50.'
+          'The title is $35 (RSA 261:20), plus $20 to file a security interest if you finance. State registration is $42 up to 3,000 lbs, $48 from 3,001 to 5,000 lbs, and $66 from 5,001 to 8,000 lbs, plus an $8 plate fee the first time you order plates. A battery electric vehicle usually adds $100 a year (the fee has gone by weight since January 1, 2027), and a plug-in hybrid adds $50.'
         ]
       },
       {

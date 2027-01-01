@@ -89,8 +89,8 @@ const GUIDE_STATES = {
   'district-of-columbia': { label: 'District of Columbia', agency: 'DC DMV', hosts: ['dmv.dc.gov'] },
   wyoming: { label: 'Wyoming', agency: 'Wyoming county clerks and treasurers', hosts: ['www.dot.state.wy.us', 'www.laramiecountywy.gov', 'excise-tax-div.wyo.gov', 'www.wyoleg.gov'] }
 } as const;
-// Guides re-checked in November 2026 carry that date; the rest October 2026
-const guideDate = (stateKey: string) => (['alabama', 'kentucky', 'oregon', 'nevada', 'iowa', 'kansas', 'mississippi', 'new-mexico', 'nebraska', 'idaho', 'west-virginia', 'hawaii', 'new-hampshire', 'maine', 'rhode-island', 'montana', 'delaware', 'south-dakota', 'north-dakota', 'alaska', 'district-of-columbia', 'wyoming'].includes(stateKey) ? 'November 2026' : 'October 2026');
+// Washington's guides were re-checked in January 2027; those re-checked in November 2026 carry that date; the rest October 2026
+const guideDate = (stateKey: string) => stateKey === 'washington' ? 'January 2027' : (['alabama', 'kentucky', 'oregon', 'nevada', 'iowa', 'kansas', 'mississippi', 'new-mexico', 'nebraska', 'idaho', 'west-virginia', 'hawaii', 'new-hampshire', 'maine', 'rhode-island', 'montana', 'delaware', 'south-dakota', 'north-dakota', 'alaska', 'district-of-columbia', 'wyoming'].includes(stateKey) ? 'November 2026' : 'October 2026');
 const topics = (state: string) => [
   `how-to-title-a-private-car-sale-in-${state}`,
   `how-to-gift-a-car-in-${state}`,
@@ -280,9 +280,9 @@ describe('Batch 6 guides (Arkansas, Connecticut, Louisiana, Utah)', () => {
     for (const fact of ['Section F', '$90', '90 days', '40 days']) expect(laMove).toContain(fact);
 
     const [utSale, utGift, utMove] = topics('utah').map(text);
-    for (const fact of ['TC-656', 'TC-891', 'Person to Person', 'Salt Lake', '$72.50', '$150', '$10', '$500']) expect(utSale).toContain(fact);
+    for (const fact of ['TC-656', 'TC-891', 'Person to Person', 'Salt Lake', '$75.75', '$8.25', '2025 to 2027', '$150', '$10', '$500']) expect(utSale).toContain(fact);
     for (const fact of ['no sales tax exemption for family', 'loan', 'vehicle-for-vehicle']) expect(utGift).toContain(fact);
-    for (const fact of ['60 days', 'VIN inspection', '$180']) expect(utMove).toContain(fact);
+    for (const fact of ['60 days', 'VIN inspection', '$288.25', '$74.50']) expect(utMove).toContain(fact);
   });
 });
 
