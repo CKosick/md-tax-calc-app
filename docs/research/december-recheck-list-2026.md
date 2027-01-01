@@ -2,20 +2,20 @@
 
 Re-checked November 7, 2026; results in `december-recheck-2026-11-07.md`. The rows below stay open until each state publishes. The staleness test (`src/config/datedFigures.json`) fails CI on January 1, 2027 for any still listed.
 
-## Due January 1, 2027 (the staleness test fails CI from this date)
+## Due February 1, 2027 (the staleness test fails CI from this date)
 
 | State | Figure on the site | What to re-check | Also check |
 |---|---|---|---|
-| Kentucky | $9 title fee and $3 registration add-on | Find the Transportation Cabinet regulation under KRS 186.017 that sets both. Not found on November 7. The statutes from January 1 give only the split of each fee. | `titleFee`, the $20.50 registration, and Kentucky guides |
-| Kentucky | $120 electric vehicle ownership fee | Whether the Department of Revenue has published an adjusted amount (KRS 138.475) | `evSurchargeAnnual` and `phevSurchargeAnnual` |
-| Kentucky | $60 electric motorcycle ownership fee | Same adjustment (KRS 138.475) | `motorcycleFuelFees` |
+| Kentucky | $126 electric vehicle ownership fee (2025 amount) | Whether the state has published the 2027 amount (KRS 138.475) | `evSurchargeAnnual`, `phevSurchargeAnnual`, and the Kentucky private-sale guide |
+| Kentucky | $63 electric motorcycle ownership fee (2025 amount) | Same adjustment (KRS 138.475) | `motorcycleFuelFees` |
 
 Minnesota's surcharge minimums and Oregon's motorcycle and electric fees change July 1, 2027. Both are in the staleness registry for that date.
 
 ## Closed January 1, 2027
 
-Details in `january-recheck-six-states-2027-01-01.md`. Kentucky's three rows above stay open for a ruling.
+Details in `january-recheck-six-states-2027-01-01.md`.
 
+- **Kentucky:** title $15, registration $28 and $25.50 (601 KAR 45:001E). The two electric fees above stay open.
 - **Washington:** 1.1% to 4.3% for January to March 2027. Next: April 1, 2027.
 - **Missouri:** 1.0% to 7.263% again for January to March 2027. Next: April 1, 2027.
 - **Colorado:** 0% to 8.58% on the January 2027 DR 1002. Next: July 1, 2027.
