@@ -53,7 +53,7 @@ const GUIDE_STATES = {
   arkansas: { label: 'Arkansas', agency: 'Arkansas DFA', hosts: ['www.dfa.arkansas.gov', 'codeofarrules.arkansas.gov'] },
   connecticut: { label: 'Connecticut', agency: 'Connecticut DMV and DRS', hosts: ['portal.ct.gov', 'www.cga.ct.gov'] },
   louisiana: { label: 'Louisiana', agency: 'Louisiana OMV and LDR', hosts: ['expresslane.la.gov', 'revenue.louisiana.gov', 'taxes.mfn.dps.la.gov', 'public.powerdms.com'] },
-  utah: { label: 'Utah', agency: 'Utah DMV and Tax Commission', hosts: ['dmv.utah.gov', 'files.tax.utah.gov'] },
+  utah: { label: 'Utah', agency: 'Utah DMV and Tax Commission', hosts: ['dmv.utah.gov', 'files.tax.utah.gov', 'mvp.tax.utah.gov'] },
   georgia: { label: 'Georgia', agency: 'Georgia Department of Revenue', hosts: ['dor.georgia.gov'] },
   'north-carolina': { label: 'North Carolina', agency: 'NCDMV', hosts: ['www.ncdot.gov', 'www.ncleg.gov'] },
   'new-jersey': { label: 'New Jersey', agency: 'NJ MVC and Division of Taxation', hosts: ['www.nj.gov'] },
@@ -67,7 +67,7 @@ const GUIDE_STATES = {
   colorado: { label: 'Colorado', agency: 'Colorado DMV and Department of Revenue', hosts: ['dmv.colorado.gov', 'tax.colorado.gov'] },
   'south-carolina': { label: 'South Carolina', agency: 'SCDMV', hosts: ['dmv.sc.gov', 'www.scstatehouse.gov'] },
   alabama: { label: 'Alabama', agency: 'Alabama Department of Revenue', hosts: ['www.revenue.alabama.gov', 'alaleg.gov'] },
-  kentucky: { label: 'Kentucky', agency: 'Kentucky Transportation Cabinet and DOR', hosts: ['revenue.ky.gov', 'drive.ky.gov', 'apps.legislature.ky.gov'] },
+  kentucky: { label: 'Kentucky', agency: 'Kentucky Transportation Cabinet and DOR', hosts: ['revenue.ky.gov', 'drive.ky.gov', 'apps.legislature.ky.gov', 'afdc.energy.gov'] },
   oregon: { label: 'Oregon', agency: 'Oregon DMV', hosts: ['www.oregon.gov'] },
   nevada: { label: 'Nevada', agency: 'Nevada DMV', hosts: ['dmv.nv.gov', 'www.leg.state.nv.us'] },
   iowa: { label: 'Iowa', agency: 'Iowa DOT and county treasurers', hosts: ['iowadot.gov', 'www.iowataxandtags.org', 'www.legis.iowa.gov'] },
@@ -89,8 +89,8 @@ const GUIDE_STATES = {
   'district-of-columbia': { label: 'District of Columbia', agency: 'DC DMV', hosts: ['dmv.dc.gov'] },
   wyoming: { label: 'Wyoming', agency: 'Wyoming county clerks and treasurers', hosts: ['www.dot.state.wy.us', 'www.laramiecountywy.gov', 'excise-tax-div.wyo.gov', 'www.wyoleg.gov'] }
 } as const;
-// Washington's guides were re-checked in January 2027; those re-checked in November 2026 carry that date; the rest October 2026
-const guideDate = (stateKey: string) => stateKey === 'washington' ? 'January 2027' : (['alabama', 'kentucky', 'oregon', 'nevada', 'iowa', 'kansas', 'mississippi', 'new-mexico', 'nebraska', 'idaho', 'west-virginia', 'hawaii', 'new-hampshire', 'maine', 'rhode-island', 'montana', 'delaware', 'south-dakota', 'north-dakota', 'alaska', 'district-of-columbia', 'wyoming'].includes(stateKey) ? 'November 2026' : 'October 2026');
+// Washington's, Missouri's and Utah's guides were re-checked in January 2027; those re-checked in November 2026 carry that date; the rest October 2026
+const guideDate = (stateKey: string) => ['washington', 'missouri', 'utah'].includes(stateKey) ? 'January 2027' : (['alabama', 'kentucky', 'oregon', 'nevada', 'iowa', 'kansas', 'mississippi', 'new-mexico', 'nebraska', 'idaho', 'west-virginia', 'hawaii', 'new-hampshire', 'maine', 'rhode-island', 'montana', 'delaware', 'south-dakota', 'north-dakota', 'alaska', 'district-of-columbia', 'wyoming'].includes(stateKey) ? 'November 2026' : 'October 2026');
 const topics = (state: string) => [
   `how-to-title-a-private-car-sale-in-${state}`,
   `how-to-gift-a-car-in-${state}`,
@@ -391,7 +391,7 @@ describe('Batch 11 guides (Alabama, Kentucky, Oregon)', () => {
     for (const fact of ['30 days', '40-12-262', 'substantially used', 'MVR-15', 'military']) expect(alMove).toContain(fact);
 
     const [kySale, kyGift, kyMove] = topics('kentucky').map(text);
-    for (const fact of ['15 days', 'notarized', '45 days', '6%', '50%', 'TC96-3', '$9', '$12', '$20.50', '$120', 'KRS 186.190']) expect(kySale).toContain(fact);
+    for (const fact of ['15 days', 'notarized', '45 days', '6%', '50%', 'TC96-3', '$15', '$12', '$28', '$25.50', '$126 in 2025', 'KRS 186.190']) expect(kySale).toContain(fact);
     for (const fact of ['stepchildren', 'grandchildren', '71A101', 'average trade-in value', 'Siblings', 'Kentucky residents']) expect(kyGift).toContain(fact);
     for (const fact of ['sheriff’s inspection', 'TC 96-182', '10 days', '15 days', 'substantially identical', '30 days']) expect(kyMove).toContain(fact);
 

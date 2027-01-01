@@ -1,5 +1,6 @@
 {
   "names": {
+    "https://afdc.energy.gov/laws/all?state=KY": "U.S. Department of Energy AFDC: Kentucky Laws and Incentives (2025 electric vehicle fee)",
     "https://dmv.de.gov/Common/DMVFees/index.shtml": "Delaware DMV: Fees",
     "https://dmv.nv.gov/newresident.htm": "Nevada DMV: New Resident Guide",
     "https://dmv.nv.gov/regfees.htm": "Nevada DMV: Registration Fees and Taxes",
@@ -10,6 +11,7 @@
     "https://files.tax.utah.gov/tax/salestax/rate/27q1combined.pdf": "Utah State Tax Commission: Combined Sales and Use Tax Rates, January 2027",
     "https://floridarevenue.com/Forms_library/gt800030.pdf": "Florida DOR: Sales and Use Tax on Motor Vehicles (GT-800030)",
     "https://forms.in.gov/Download.aspx?id=7261": "Indiana DOR Form ST-108E: Certificate of Gross Retail or Use Tax Exemption",
+    "https://mvp.tax.utah.gov/": "Utah State Tax Commission: Fee Estimator (Motor Vehicle Portal)",
     "https://public.powerdms.com/ladpsc/documents/370218": "Louisiana OMV Policy 48.00: Out-of-State Transfers",
     "https://public.powerdms.com/ladpsc/documents/371013": "Louisiana OMV Policy 52.00: Act of Donation / Manual Gift",
     "https://revenue.nebraska.gov/sites/default/files/doc/info/6-191.pdf": "Nebraska DOR: Instructions for County Treasurers, Sales and Use Tax on Motor Vehicles",

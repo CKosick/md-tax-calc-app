@@ -196,7 +196,8 @@ const UT_SOURCES = {
   transfer: { label: 'Utah DMV: Transfer a Utah Title', url: 'https://dmv.utah.gov/titles-overview/transfer-utah-title/' },
   outOfState: { label: 'Utah DMV: Transfer an Out-of-State Title', url: 'https://dmv.utah.gov/titles-overview/transfer-outofstate/' },
   registering: { label: 'Utah DMV: Registering Your Vehicle in Utah', url: 'https://dmv.utah.gov/register/registering-your-vehicle/' },
-  rates: { label: 'Utah State Tax Commission: Combined Sales and Use Tax Rates, January 2027', url: 'https://files.tax.utah.gov/tax/salestax/rate/27q1combined.pdf' }
+  rates: { label: 'Utah State Tax Commission: Combined Sales and Use Tax Rates, January 2027', url: 'https://files.tax.utah.gov/tax/salestax/rate/27q1combined.pdf' },
+  estimator: { label: 'Utah State Tax Commission: Fee Estimator (Motor Vehicle Portal)', url: 'https://mvp.tax.utah.gov/' }
 };
 
 const GA_SOURCES = {
@@ -351,8 +352,9 @@ const KY_SOURCES = {
   usageGuide: { label: 'Kentucky Department of Revenue: Motor Vehicle Usage Tax guide (2025)', url: 'https://revenue.ky.gov/ClerkNetwork/Documents/Motor%20Vehicle%20Usage%20Tax%20(2025).pdf' },
   titling: { label: 'Kentucky Transportation Cabinet: Vehicle Titling', url: 'https://drive.ky.gov/Vehicles/Pages/Vehicle-Titling.aspx' },
   newResident: { label: 'Kentucky Transportation Cabinet: New to Kentucky', url: 'https://drive.ky.gov/Drivers/Pages/New-To-Kentucky.aspx' },
-  titleFee: { label: 'KRS 186A.130: Fee for title application', url: 'https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57802' },
-  registrationFee: { label: 'KRS 186.050: Registration fees', url: 'https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56307' }
+  clerkFees: { label: '601 KAR 45:001E: County clerk title and registration fees (effective January 1, 2027)', url: 'https://apps.legislature.ky.gov/law/kar/titles/601/045/001/18705/' },
+  registrationFee: { label: 'KRS 186.050: Registration fees', url: 'https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56307' },
+  evFee: { label: 'U.S. Department of Energy AFDC: Kentucky Laws and Incentives (2025 electric vehicle fee)', url: 'https://afdc.energy.gov/laws/all?state=KY' }
 };
 
 const OR_DMV = 'https://www.oregon.gov/odot/dmv/pages';
@@ -4232,7 +4234,7 @@ export const GUIDES: Guide[] = [
       'When you buy a car from a private seller in Utah, you can transfer the title online with the Utah Person to Person service or at a DMV office, and pay sales tax on the price you paid.',
       'Here is the order to do it in, what it costs, and what to bring.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'Utah DMV and Tax Commission',
     steps: [
       {
@@ -4260,8 +4262,8 @@ export const GUIDES: Guide[] = [
       {
         title: 'Pay the tax and fees',
         body: [
-          'Sales tax is the combined rate where you will register the car (6.35% to 10.05%) on the price you actually paid. Underreporting can bring a fraud penalty of 100% of the tax or $500, whichever is greater.',
-          'The title is $6. Registration is $75.75 plus the uniform age-based fee: $150 for model years 2025 to 2027 down to $10 for 2015 and older. New plates add $8.25.'
+          'Sales tax is the combined rate where you will register the car (6.35% to 10.05%) on the price you actually paid. Some local taxes do not apply to vehicle sales, so your rate can be lower; the Tax Commission’s fee estimator gives the rate for your address. Underreporting can bring a fraud penalty of 100% of the tax or $500, whichever is greater.',
+          'The title is $6. Registration is $75.75 plus the uniform age-based fee: $150 for model years 2025 to 2027 down to $10 for 2015 and older. Plates add $8.25.'
         ]
       }
     ],
@@ -4287,7 +4289,7 @@ export const GUIDES: Guide[] = [
       'Payment for sales tax, the title fee, and registration'
     ],
     calculatorNote:
-      'The calculator includes the $75.75 registration fee and the uniform fee for the model year, but not the $8.25 plate fee. County corridor and air pollution control fees may add a few dollars.',
+      'The calculator includes the $75.75 registration fee, the $8.25 plate fee, and the uniform fee for the model year. County corridor and air pollution control fees may add a few dollars.',
     faqs: [
       {
         question: 'Can I transfer a Utah title online?',
@@ -4302,7 +4304,7 @@ export const GUIDES: Guide[] = [
         answer: 'An age-based fee charged at each registration in place of property tax, from $150 for 2025 to 2027 models down to $10 for 2015 and older.'
       }
     ],
-    sources: [UT_SOURCES.transfer, UT_SOURCES.fees, UT_SOURCES.uniform, UT_SOURCES.rates]
+    sources: [UT_SOURCES.transfer, UT_SOURCES.fees, UT_SOURCES.uniform, UT_SOURCES.rates, UT_SOURCES.estimator]
   },
   {
     slug: 'how-to-gift-a-car-in-utah',
@@ -4317,7 +4319,7 @@ export const GUIDES: Guide[] = [
       'Utah has no sales tax exemption for family-to-family vehicle purchases. Tax is due on sales between family members, on what was actually paid.',
       'Here is how to transfer a car within the family.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'Utah DMV and Tax Commission',
     steps: [
       {
@@ -4386,7 +4388,7 @@ export const GUIDES: Guide[] = [
       'New Utah residents have 60 days to transfer their titles and registrations.',
       'Here is what to do and what to bring.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'Utah DMV and Tax Commission',
     steps: [
       {
@@ -4423,7 +4425,7 @@ export const GUIDES: Guide[] = [
       'Payment for the title and registration fees'
     ],
     calculatorNote:
-      'Enter $0 as the price to see the title, registration, and uniform fees for your model year.',
+      'Enter $0 as the price to see the title, registration, plate, and uniform fees for your model year.',
     faqs: [
       {
         question: 'How long do I have to register my car after moving to Utah?',
@@ -6131,7 +6133,7 @@ export const GUIDES: Guide[] = [
       'When you buy a car from a private seller in Missouri, you title it at a license office within 30 days and pay state and local sales tax there.',
       'Here is the order to do it in, what it costs, and what to bring.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'Missouri Department of Revenue',
     steps: [
       {
@@ -6159,7 +6161,7 @@ export const GUIDES: Guide[] = [
         title: 'Pay the tax and fees',
         body: [
           'The tax is 4.225% plus the local rate where you live (1.0% to 7.263% on the January to March 2027 chart). If you sold one or more vehicles within 180 days before or after this purchase, the sale price is credited; bring the bill of sale or Form 5049 for each.',
-          'The title is $8.50 plus $9 processing. Plates are set by taxable horsepower ($33.25 a year for 24 to 35 horsepower, with processing). Electric vehicles also owe the yearly $150 special fuel decal, and plug-in hybrids of model year 2018 or newer $75, plus a $9 processing fee.'
+          'The title is $8.50 plus $9 processing. Plates are set by taxable horsepower ($33.25 a year for 24 to 35 horsepower, with processing). Electric vehicles also owe the yearly $150 special fuel decal, and plug-in hybrids of model year 2018 or newer $75, plus a $9 processing fee: $159 or $84 in all.'
         ]
       }
     ],
@@ -6172,7 +6174,7 @@ export const GUIDES: Guide[] = [
       'Bill of sale or Form 5049 for a vehicle you sold, to claim the 180-day credit'
     ],
     calculatorNote:
-      'The calculator applies 4.225% plus the local range to the price less any amount you enter as a trade-in. Use that field for the sale price of a vehicle you sold within 180 days. Registration shown is for 24 to 35 taxable horsepower.',
+      'The calculator applies 4.225% plus the local range to the price less any amount you enter as a trade-in. Use that field for the sale price of a vehicle you sold within 180 days. Registration shown is for 24 to 35 taxable horsepower. The electric and plug-in hybrid amounts include the decal’s $9 processing fee.',
     faqs: [
       {
         question: 'Does a trade-in lower the tax on a private sale in Missouri?',
@@ -6202,7 +6204,7 @@ export const GUIDES: Guide[] = [
       'No Missouri sales tax is due when a previously titled and taxed vehicle is given as a gift. The giver completes a gift statement for you.',
       'Here is how to transfer the car.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'Missouri Department of Revenue',
     steps: [
       {
@@ -6263,7 +6265,7 @@ export const GUIDES: Guide[] = [
       'You have 30 days from becoming a Missouri resident to title your vehicle.',
       'If it was titled in your name in another state for more than 90 days, no Missouri sales tax is due.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'Missouri Department of Revenue',
     steps: [
       {
@@ -7174,7 +7176,7 @@ export const GUIDES: Guide[] = [
       {
         title: 'Pay the title and registration fees',
         body: [
-          'The title is $9 and recording a lien is $12. Registration is $20.50 a year for a car and $18 for a motorcycle. Electric vehicles and plug-in hybrids also pay an ownership fee with a $120 statutory base that the Department of Revenue adjusts each year.'
+          'The title is $15 and recording a lien is $12. Registration is $28 a year for a car and $25.50 for a motorcycle. Electric vehicles and plug-in hybrids also pay a yearly ownership fee: $126 in 2025, the latest amount published when we checked on January 1, 2027. Kentucky adjusts it each January 1, so the 2027 fee may be higher.'
         ]
       }
     ],
@@ -7183,10 +7185,10 @@ export const GUIDES: Guide[] = [
       'Proof of Kentucky insurance issued within 45 days',
       'Your Kentucky driver’s license, Kentucky ID card, or Social Security card',
       'Form TC96-3, if more than 15 days have passed',
-      'Payment for the usage tax, $9 title, and $20.50 registration'
+      'Payment for the usage tax, $15 title, and $28 registration'
     ],
     calculatorNote:
-      'The calculator applies 6% to the price less any trade-in, with the $9 title and $20.50 registration. It does not apply the 50% floor or the yearly property tax.',
+      'The calculator applies 6% to the price less any trade-in, with the $15 title and $28 registration. It does not apply the 50% floor or the yearly property tax.',
     faqs: [
       {
         question: 'Can I keep the seller’s license plate?',
@@ -7201,7 +7203,7 @@ export const GUIDES: Guide[] = [
         answer: 'Complete the Affidavit of Incomplete Transfer (TC96-3) when you apply.'
       }
     ],
-    sources: [KY_SOURCES.titling, KY_SOURCES.usageTax, KY_SOURCES.usageGuide, KY_SOURCES.titleFee, KY_SOURCES.registrationFee]
+    sources: [KY_SOURCES.titling, KY_SOURCES.usageTax, KY_SOURCES.usageGuide, KY_SOURCES.clerkFees, KY_SOURCES.registrationFee, KY_SOURCES.evFee]
   },
   {
     slug: 'how-to-gift-a-car-in-kentucky',
@@ -7247,7 +7249,7 @@ export const GUIDES: Guide[] = [
       {
         title: 'Pay the fees',
         body: [
-          'Pay the $9 title fee and the $20.50 registration, plus the usage tax if the exemption does not apply.'
+          'Pay the $15 title fee and the $28 registration, plus the usage tax if the exemption does not apply.'
         ]
       }
     ],
@@ -7256,7 +7258,7 @@ export const GUIDES: Guide[] = [
       'Form 71A101, for an exempt family transfer',
       'Proof of Kentucky insurance issued within 45 days',
       'Your Kentucky driver’s license, ID card, or Social Security card',
-      'Payment for the $9 title and $20.50 registration'
+      'Payment for the $15 title and $28 registration'
     ],
     calculatorNote:
       'For an exempt family transfer, enter $0 as the price to see the title and registration fees. For other gifts, enter the average trade-in value.',
@@ -7274,7 +7276,7 @@ export const GUIDES: Guide[] = [
         answer: 'The Department of Revenue’s guide limits the family exemption to transfers between Kentucky residents.'
       }
     ],
-    sources: [KY_SOURCES.usageGuide, KY_SOURCES.usageTax, KY_SOURCES.titling, KY_SOURCES.titleFee]
+    sources: [KY_SOURCES.usageGuide, KY_SOURCES.usageTax, KY_SOURCES.titling, KY_SOURCES.clerkFees]
   },
   {
     slug: 'titling-a-car-in-kentucky-after-moving-from-another-state',
@@ -7319,7 +7321,7 @@ export const GUIDES: Guide[] = [
       {
         title: 'Pay the usage tax and fees',
         body: [
-          'The 6% usage tax is due, but you get credit for tax paid to another state with a substantially identical tax (KRS 138.460). The title is $9 and registration $20.50.'
+          'The 6% usage tax is due, but you get credit for tax paid to another state with a substantially identical tax (KRS 138.460). The title is $15 and registration $28.'
         ]
       }
     ],
@@ -7331,7 +7333,7 @@ export const GUIDES: Guide[] = [
       'Proof of any tax paid to your old state, for the credit'
     ],
     calculatorNote:
-      'The calculator does not apply the credit for tax paid to another state. Subtract that tax from the 6% it shows, and add any balance to the $9 title and $20.50 registration.',
+      'The calculator does not apply the credit for tax paid to another state. Subtract that tax from the 6% it shows, and add any balance to the $15 title and $28 registration.',
     faqs: [
       {
         question: 'Do I pay the 6% usage tax again?',
@@ -7346,7 +7348,7 @@ export const GUIDES: Guide[] = [
         answer: 'Out-of-state insurance is acceptable for active duty military members listed on the title, with proof such as an active military ID.'
       }
     ],
-    sources: [KY_SOURCES.newResident, KY_SOURCES.titling, KY_SOURCES.usageGuide, KY_SOURCES.titleFee]
+    sources: [KY_SOURCES.newResident, KY_SOURCES.titling, KY_SOURCES.usageGuide, KY_SOURCES.clerkFees]
   },
   {
     slug: 'how-to-title-a-private-car-sale-in-oregon',
