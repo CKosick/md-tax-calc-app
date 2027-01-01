@@ -16,7 +16,7 @@ import { getAssumingLine } from '../src/components/VehicleInputForm';
 import HomePage from '../src/app/page';
 import CalculatorSlugPage, { generateMetadata } from '../src/app/calculator/[slug]/page';
 import { getDefaultInputs } from '../src/lib/shareParams';
-import { getCalculationYear } from '../src/lib/constants';
+import { getCalculationYear, getModelYearPresets } from '../src/lib/constants';
 import stateRulesData from '../src/config/stateRules.json';
 import { StateRule, StateRulesConfig } from '../src/lib/types';
 
@@ -45,11 +45,12 @@ describe('Item 4: Refine your estimate', () => {
     for (const id of ['state-select', 'type-passenger', 'purchase-price-input', 'financed-yes', 'trade-in-input']) {
       expect(panel.contains(document.getElementById(id))).toBe(false);
     }
-    expect(screen.queryByRole('button', { name: '2024' })).toBeNull();
+    const newestPreset = String(getModelYearPresets(getCalculationYear())[0]); // moves each calendar year
+    expect(screen.queryByRole('button', { name: newestPreset })).toBeNull();
     openRefine();
     expect(toggle.getAttribute('aria-expanded')).toBe('true');
     expect(panel.hidden).toBe(false);
-    expect(screen.getByRole('button', { name: '2024' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: newestPreset })).toBeTruthy();
   });
 
   it('the Assuming line always shows the defaults in use, outside the closed panel', () => {
