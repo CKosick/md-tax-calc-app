@@ -7176,7 +7176,7 @@ export const GUIDES: Guide[] = [
       {
         title: 'Pay the title and registration fees',
         body: [
-          'The title is $15 and recording a lien is $12. Registration is $28 a year for a car and $25.50 for a motorcycle. Electric vehicles and plug-in hybrids also pay a yearly ownership fee: $126 in 2025, the latest amount published when we checked on January 1, 2027. Kentucky adjusts it each January 1, so the 2027 fee may be higher.'
+          'The title is $15 and recording a lien is $12. Registration is $28 a year for a car and $25.50 for a motorcycle. Electric vehicles and plug-in hybrids also pay a yearly ownership fee: $126 in 2025, the latest the state had announced when we checked on January 1, 2027. Kentucky adjusts it each January 1, so the 2027 fee may be higher.'
         ]
       }
     ],
