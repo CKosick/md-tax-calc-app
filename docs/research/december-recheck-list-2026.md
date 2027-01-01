@@ -21,7 +21,7 @@ Minnesota's surcharge minimums and Oregon's motorcycle and electric fees change 
 
 - **New Mexico:** the July 1 increase happened and is in the estimate. Its EV and plug-in hybrid fees for 2027 are in the estimate; the next step is January 1, 2028.
 - **Tennessee:** the $274 fee is in the estimate. It and the hybrid fee adjust for inflation from January 1, 2028.
-- **Vermont (January 1, 2027):** 23 V.S.A. 361(b) is repealed, so the battery electric +$87 is out of the estimate. The mileage-based user fee that replaces it (23 V.S.A. chapter 43) is page copy only. The $44.50 plug-in hybrid fee continues under 361(c).
+- **Vermont (January 1, 2027):** 23 V.S.A. 361(b) is repealed, so the battery electric +$87 is out of the estimate. The mileage fee replaces it (23 V.S.A. chapter 43). The DMV collects a prepaid mileage fee at first registration, $89 for one year or $178 for two, and that is in the estimate (dmv.vermont.gov/registrations/fees/mileagefee). The per-mile fee is page copy only. The $44.50 plug-in hybrid fee continues under 361(c).
 - **Idaho:** H0533 changed no registration fee. It removes registration stickers.
 - **New Hampshire:** the EV fee classes are explained on the page. The statute sets no later change, so the registry entry is removed.
 

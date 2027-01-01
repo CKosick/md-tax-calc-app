@@ -99,10 +99,10 @@
   },
   {
     "state": "vermont",
-    "figure": "Battery electric mileage-based user fee, 1.4 cents a mile capped at $178 (23 V.S.A. 4302, from January 1, 2027; copy only, not in the estimate; no change is scheduled, so this is a yearly re-check)",
+    "figure": "Battery electric mileage fee, 1.4 cents a mile up to $178 (23 V.S.A. 4302, from January 1, 2027), and the prepaid mileage fee at first registration, $89 for one year or $178 for two, which is in the estimate (no change is scheduled, so this is a yearly re-check)",
     "staleOn": "2028-01-01",
-    "contains": "1.4 cents a mile, capped at $178",
-    "alsoCheck": "phevSurchargeAnnual ($44.50, 23 V.S.A. 361(c)) and the $89 and $163 battery electric registration in Vermont’s copy"
+    "contains": "1.4 cents a mile, up to $178",
+    "alsoCheck": "evSurchargeAnnual ($89 prepaid), phevSurchargeAnnual ($44.50, 23 V.S.A. 361(c)) and the $89 and $163 battery electric registration in Vermont’s copy"
   },
   {
     "state": "kentucky",
