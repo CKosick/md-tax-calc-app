@@ -6569,7 +6569,6 @@
       "motorcycle": {
         "1": 58
       },
-      "evSurchargeAnnual": 87,
       "phevSurchargeAnnual": 44.5,
       "motorcycleFuelFees": {
         "ev": {
@@ -6593,7 +6592,8 @@
       "Estimates only — not tax or legal advice. Verify with Vermont Department of Motor Vehicles (DMV).",
       "Vermont charges a 6% Purchase and Use Tax on the higher of the purchase price or J.D. Power clean trade-in book value.",
       "Trade-in credits apply to private sales if the previous vehicle was registered in Vermont and sold within 3 months.",
-      "Vermont DMV lists a battery electric car at $178 for one year or $341 for two. That is registration of $89 or $163, without the $2 a year Clean Air Fund fee, plus an $89 a year infrastructure fee, so the form’s +$87 is the difference from the $91 gas registration. A plug-in hybrid adds $44.50 a year to the gas registration, for $135.50 or $256 in all. Motorcycles do not pay the infrastructure fee, and DMV lists a battery electric motorcycle at $56 a year. The battery electric fee is repealed on January 1, 2027 (23 V.S.A. 361)."
+      "Vermont repealed its flat battery electric registration fee on January 1, 2027. A battery electric car now pays a mileage-based user fee instead: 1.4 cents a mile, capped at $178 for each period between annual inspections, or a flat $178 if you choose not to report mileage. The DMV bills it separately, due by your next registration renewal, so the estimate does not include it. Plug-in hybrids still pay the $44.50 a year infrastructure fee. (23 V.S.A. 361 and chapter 43)",
+      "Battery electric registration is $89 for one year or $163 for two, without the $2 a year Clean Air Fund fee, so the estimate’s $91 or $167 is $2 a year high for a battery electric car. A plug-in hybrid adds $44.50 a year to the gas registration, for $135.50 or $256 in all. Motorcycles do not pay the infrastructure fee, and DMV lists a battery electric motorcycle at $56 a year."
     ],
     "faqs": [
       {
@@ -6631,6 +6631,7 @@
       "https://dmv.vermont.gov/registrations/fees",
       "https://dmv.vermont.gov/registrations/fees/ev-infrastructure-fee",
       "https://legislature.vermont.gov/statutes/section/23/007/00361",
+      "https://legislature.vermont.gov/statutes/section/23/043/04302",
       "https://legislature.vermont.gov/statutes/section/23/007/00362"
     ]
   },

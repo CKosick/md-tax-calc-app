@@ -49,6 +49,27 @@ describe('New Mexico registration (NMSA 66-6-2, Laws 2026, chapter 4)', () => {
   });
 });
 
+describe('Vermont battery electric fee (23 V.S.A. 361 and chapter 43)', () => {
+  it('shows the approved mileage fee note word for word', () => {
+    expect(page('vermont')).toContain(
+      'Vermont repealed its flat battery electric registration fee on January 1, 2027. A battery electric car now pays a mileage-based user fee instead: 1.4 cents a mile, capped at $178 for each period between annual inspections, or a flat $178 if you choose not to report mileage. The DMV bills it separately, due by your next registration renewal, so the estimate does not include it. Plug-in hybrids still pay the $44.50 a year infrastructure fee. (23 V.S.A. 361 and chapter 43)'
+    );
+  });
+
+  it('leaves the mileage fee out of the estimate and keeps the plug-in hybrid fee', () => {
+    const gas = calc('vermont').registrationTotal;
+    expect(rule('vermont').registration.evSurchargeAnnual).toBeUndefined();
+    expect(calc('vermont', { fuelType: 'ev' }).registrationTotal).toBe(gas);
+    expect(calc('vermont', { fuelType: 'phev', registrationTerm: 1 }).evSurcharge).toBe(44.5);
+    expect(calc('vermont', { fuelType: 'phev', registrationTerm: 2 }).evSurcharge).toBe(89);
+  });
+
+  it('no longer shows the repealed fee', () => {
+    const text = page('vermont');
+    for (const old of ['+$87', '$341', 'is repealed on January 1, 2027']) expect(text).not.toContain(old);
+  });
+});
+
 describe('New Hampshire EV fee by weight (RSA 261:141-c)', () => {
   it('explains the classes on the page and keeps the $100 class in the estimate', () => {
     const text = page('new-hampshire');

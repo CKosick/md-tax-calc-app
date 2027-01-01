@@ -35,20 +35,20 @@ describe('Car EV and plug-in hybrid fee re-check, November 2026', () => {
     ['nebraska', 150, 75],
     ['south-dakota', 100, 0],
     ['montana', 133.9, 72.1], // $130 and $70 plus the 3% administrative fee (MCA 61-3-111)
-    ['vermont', 87, 44.5]
+    ['vermont', 0, 44.5]
   ])('%s charges a car the source amount', (state, ev, phev) => {
     expect(calc(state, { fuelType: 'ev' }).evSurcharge).toBe(ev);
     expect(calc(state, { fuelType: 'phev' }).evSurcharge).toBe(phev);
     expect(calc(state, { fuelType: 'gasoline' }).evSurcharge).toBe(0);
   });
 
-  it('Vermont matches the DMV totals for one and two years', () => {
+  it('Vermont: plug-in hybrid matches the DMV totals; battery electric has no flat fee from January 1, 2027', () => {
     const total = (fuelType: CalculatorInputs['fuelType'], registrationTerm: CalculatorInputs['registrationTerm']) =>
       calc('vermont', { fuelType, registrationTerm }).registrationTotal;
     expect(total('gasoline', 1)).toBe(91);
     expect(total('gasoline', 2)).toBe(167);
-    expect(total('ev', 1)).toBe(178);
-    expect(total('ev', 2)).toBe(341);
+    expect(total('ev', 1)).toBe(91);
+    expect(total('ev', 2)).toBe(167);
     expect(total('phev', 1)).toBe(135.5);
     expect(total('phev', 2)).toBe(256);
   });
@@ -63,7 +63,7 @@ describe('Car EV and plug-in hybrid fee re-check, November 2026', () => {
     ['nebraska', '$150 for an electric vehicle and $75 for a plug-in hybrid'],
     ['south-dakota', 'annual electric vehicle fee is $100'],
     ['montana', 'From 6,000 to 10,000 lbs the fees are $190 and $100'],
-    ['vermont', '$178 for one year or $341 for two']
+    ['vermont', '$135.50 or $256 in all']
   ])('%s explains the fee on the rendered page', (state, text) => {
     expect(page(state)).toContain(text);
   });
@@ -99,7 +99,10 @@ describe('Car EV and plug-in hybrid fee re-check, November 2026', () => {
 
   it('the form shows cents on a fee label only when the fee has them', () => {
     render(<Calculator initialRule={rule('vermont')} />);
-    expect(screen.getByText('+$87/yr')).toBeTruthy();
     expect(screen.getByText('+$44.50/yr')).toBeTruthy();
+    expect(screen.queryByText('+$87/yr')).toBeNull();
+    cleanup();
+    render(<Calculator initialRule={rule('wyoming')} />);
+    expect(screen.getByText('+$100/yr')).toBeTruthy();
   });
 });

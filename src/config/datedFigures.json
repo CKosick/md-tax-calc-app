@@ -99,10 +99,10 @@
   },
   {
     "state": "vermont",
-    "figure": "$89 battery electric infrastructure fee, $178 one-year total (23 V.S.A. 361(b) is repealed January 1, 2027)",
-    "staleOn": "2027-01-01",
-    "contains": "$178",
-    "alsoCheck": "evSurchargeAnnual; the $89 and $163 battery electric registration is below the gas registration the engine uses"
+    "figure": "Battery electric mileage-based user fee, 1.4 cents a mile capped at $178 (23 V.S.A. 4302, from January 1, 2027; copy only, not in the estimate; no change is scheduled, so this is a yearly re-check)",
+    "staleOn": "2028-01-01",
+    "contains": "1.4 cents a mile, capped at $178",
+    "alsoCheck": "phevSurchargeAnnual ($44.50, 23 V.S.A. 361(c)) and the $89 and $163 battery electric registration in Vermont’s copy"
   },
   {
     "state": "kentucky",
