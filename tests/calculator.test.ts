@@ -573,14 +573,14 @@ describe('Batch 1 (Mega-States) Worked Acceptance Tests ($15,000 baseline)', () 
     expect(res.totalFirstYearCost).toBe(856.50);
   });
 
-  it('Kentucky: exact worked test ($15,000 -> $929.50)', () => {
+  it('Kentucky: exact worked test ($15,000 -> $943.00)', () => {
     const rule = allRules.kentucky;
     const res = calculateVehicleCosts(rule, { ...std1Yr, state: 'kentucky' }, 2026);
     expect(res.exciseTax).toBe(900.00); // 6.0% of 15000
-    expect(res.titleFee).toBe(9.00);
+    expect(res.titleFee).toBe(15.00);
     expect(res.lienFilingFee).toBe(0.00);
-    expect(res.registrationTotal).toBe(20.50); // $11.50 + $6 clerk + $3 (KRS 186.050, 186.040)
-    expect(res.totalFirstYearCost).toBe(929.50);
+    expect(res.registrationTotal).toBe(28.00); // $11.50 + $10 clerk + $6 + $0.50 plate (KRS 186.050, 186.240; 601 KAR 45:001E)
+    expect(res.totalFirstYearCost).toBe(943.00);
   });
 
   it('Oregon: exact worked test with zero sales tax ($15,000 -> $242.00, 20 to 39 MPG tier)', () => {
@@ -625,14 +625,14 @@ describe('Batch 1 (Mega-States) Worked Acceptance Tests ($15,000 baseline)', () 
     expect(res.totalFirstYearCost).toBe(4844.00);
   });
 
-  it('Utah: exact worked test ($15,000 -> $889.25)', () => {
+  it('Utah: exact worked test ($15,000 -> $897.50)', () => {
     const rule = allRules.utah;
     const res = calculateVehicleCosts(rule, { ...std1Yr, state: 'utah' }, 2026);
     expect(res.exciseTax).toBe(727.50); // 4.85% of 15000
     expect(res.titleFee).toBe(6.00);
     expect(res.lienFilingFee).toBe(0.00);
-    expect(res.registrationTotal).toBe(155.75); // $75.75 registration + $80 uniform fee (seventh to ninth model year)
-    expect(res.totalFirstYearCost).toBe(889.25);
+    expect(res.registrationTotal).toBe(164.00); // $75.75 registration + $8.25 plate + $80 uniform fee (seventh to ninth model year)
+    expect(res.totalFirstYearCost).toBe(897.50);
   });
 
   it('Batch 3 trade-in deductibility verification (SC, KY & MN allow trade-in; CT does not)', () => {

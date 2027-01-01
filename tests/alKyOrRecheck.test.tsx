@@ -54,26 +54,27 @@ describe('Alabama re-check', () => {
 });
 
 describe('Kentucky re-check', () => {
-  it('6% usage tax with no local tax, $9 title, $12 lien, $20.50 registration', () => {
+  it('6% usage tax with no local tax, $15 title, $12 lien, $28 registration (601 KAR 45:001E)', () => {
     const b = calc(ky);
     expect(b.exciseTax).toBe(900);
     expect(b.hasLocalTax).toBe(false);
-    expect(b.titleFee).toBe(9);
+    expect(b.titleFee).toBe(15);
     expect(calc(ky, { isFinanced: true }).lienFilingFee).toBe(12);
-    expect(b.registrationTotal).toBe(20.5);
-    expect(b.totalFirstYearCost).toBe(929.5);
+    expect(b.registrationTotal).toBe(28);
+    expect(b.totalFirstYearCost).toBe(943);
   });
 
-  it('trade-in deducted; $120 electric vehicle fee for EVs and plug-in hybrids; motorcycle $18', () => {
+  it('trade-in deducted; $126 (2025) electric vehicle fee for EVs and plug-in hybrids; motorcycle $25.50, electric motorcycle $63 more', () => {
     expect(calc(ky, { tradeInValue: 5000 }).exciseTax).toBe(600);
-    expect(calc(ky, { fuelType: 'ev' }).registrationTotal).toBe(140.5);
-    expect(calc(ky, { fuelType: 'phev' }).registrationTotal).toBe(140.5);
-    expect(calc(ky, { vehicleType: 'motorcycle' }).registrationTotal).toBe(18);
+    expect(calc(ky, { fuelType: 'ev' }).registrationTotal).toBe(154);
+    expect(calc(ky, { fuelType: 'phev' }).registrationTotal).toBe(154);
+    expect(calc(ky, { vehicleType: 'motorcycle' }).registrationTotal).toBe(25.5);
+    expect(calc(ky, { vehicleType: 'motorcycle', fuelType: 'ev' }).registrationTotal).toBe(88.5);
   });
 
   it('copy covers the affidavit floor, family exemptions, gifts, the new resident credit, deadlines, and the dated fees', () => {
     const text = copy(ky);
-    for (const fact of ['TC 96-182', '50%', 'grandchildren', '71A101', 'average trade-in value', 'substantially identical', '10 days', '15 days', 'until January 1, 2027', '$120 statutory base', 'property tax']) expect(text).toContain(fact);
+    for (const fact of ['TC 96-182', '50%', 'grandchildren', '71A101', 'average trade-in value', 'substantially identical', '10 days', '15 days', '601 KAR 45:001E', '$126, the 2025 amount', '$63, the 2025 amount', 'property tax']) expect(text).toContain(fact);
   });
 });
 
@@ -119,7 +120,8 @@ describe('Batch 11 source repair', () => {
   it('Alabama and Kentucky statute links get readable citations', () => {
     expect(labelForSource('https://alaleg.gov/code-of-alabama?section=40-23-103')).toBe('alaleg.gov: Ala. Code 40-23-103');
     expect(labelForSource('https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55787')).toBe('apps.legislature.ky.gov: KRS 138.475');
-    for (const url of ky.sources.filter((u) => u.includes('apps.legislature.ky.gov'))) expect(labelForSource(url)).toMatch(/: KRS \d/);
+    for (const url of ky.sources.filter((u) => u.includes('apps.legislature.ky.gov'))) expect(labelForSource(url)).toMatch(/: (KRS|\d+ KAR) \d/);
+    expect(labelForSource('https://apps.legislature.ky.gov/law/kar/titles/601/045/001/18705/')).toBe('apps.legislature.ky.gov: 601 KAR 45:001');
   });
 
   it('new copy for the three states has no em dashes', () => {

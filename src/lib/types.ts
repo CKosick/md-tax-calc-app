@@ -287,6 +287,8 @@ export interface StateRule {
   flatTaxTable?: FlatTaxTableConfig;
   veipFee?: number;
   localTaxNote?: string;
+  /** Official page shown as a link at the end of the local tax note (Utah: the state's fee estimator). */
+  localTaxNoteLink?: { label: string; url: string };
   notes: string[];
   disclaimers: string[];
   faqs: FaqItem[];

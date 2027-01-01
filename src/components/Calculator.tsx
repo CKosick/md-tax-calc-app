@@ -235,6 +235,7 @@ function CalculatorView({
               bookValueApplies={breakdown.bookValueApplies}
               tradeInIgnored={breakdown.tradeInIgnored}
               localTaxNote={initialRule.localTaxNote}
+              localTaxNoteLink={initialRule.localTaxNoteLink}
             />
           </div>
         </div>
@@ -268,6 +269,7 @@ function CalculatorView({
               bookValueApplies={breakdown.bookValueApplies}
               tradeInIgnored={breakdown.tradeInIgnored}
               localTaxNote={initialRule.localTaxNote}
+              localTaxNoteLink={initialRule.localTaxNoteLink}
             />
           </div>
 

@@ -114,19 +114,19 @@ describe('Louisiana re-check', () => {
 });
 
 describe('Utah re-check', () => {
-  it('2027 registration fee plus the uniform age-based fee by model year', () => {
+  it('2027 registration and plate fees plus the uniform age-based fee by model year', () => {
     const in2027 = (extra: Partial<CalculatorInputs>) =>
       calculateVehicleCosts(ut, { ...getDefaultInputs(ut, 2027), purchasePrice: 15000, ...extra }, 2027).registrationTotal;
-    for (const [year, fee] of [[2027, 225.75], [2025, 225.75], [2024, 185.75], [2022, 185.75], [2021, 155.75], [2019, 155.75], [2018, 125.75], [2016, 125.75], [2015, 85.75]]) {
+    for (const [year, fee] of [[2027, 234], [2025, 234], [2024, 194], [2022, 194], [2021, 164], [2019, 164], [2018, 134], [2016, 134], [2015, 94]]) {
       expect(in2027({ vehicleYear: year }), String(year)).toBe(fee);
     }
-    for (const [year, fee] of [[2027, 171.5], [2024, 146.5], [2021, 126.5], [2018, 111.5], [2015, 86.5]]) {
+    for (const [year, fee] of [[2027, 178.25], [2024, 153.25], [2021, 133.25], [2018, 118.25], [2015, 93.25]]) {
       expect(in2027({ vehicleYear: year, vehicleType: 'motorcycle' }), `motorcycle ${year}`).toBe(fee);
     }
-    // The Utah fee estimator's 2022 electric and plug-in hybrid totals, without the title, plate, and corridor fees
-    expect(in2027({ vehicleYear: 2022, fuelType: 'ev' })).toBe(474);
-    expect(in2027({ vehicleYear: 2022, fuelType: 'phev' })).toBe(260.25);
-    expect(in2027({ vehicleYear: 2024, vehicleType: 'motorcycle', fuelType: 'ev' })).toBe(146.5);
+    // The Utah fee estimator's 2022 electric and plug-in hybrid totals, without the title and corridor fees
+    expect(in2027({ vehicleYear: 2022, fuelType: 'ev' })).toBe(482.25);
+    expect(in2027({ vehicleYear: 2022, fuelType: 'phev' })).toBe(268.5);
+    expect(in2027({ vehicleYear: 2024, vehicleType: 'motorcycle', fuelType: 'ev' })).toBe(153.25);
   });
 
   it('4.85% plus local, combined 6.35% to 10.05%; a vehicle-for-vehicle trade lowers the price', () => {
@@ -134,6 +134,13 @@ describe('Utah re-check', () => {
     expect(b.combinedTaxMin).toBe(952.5);
     expect(b.combinedTaxMax).toBe(1507.5);
     expect(calc(ut, { tradeInValue: 5000 }).exciseTax).toBe(485);
+  });
+
+  it('the tax note says a vehicle’s rate can be lower and links to the state fee estimator', () => {
+    const { container } = render(<Calculator initialRule={ut} />);
+    expect(container.textContent).toContain('so the rate on a vehicle can be lower than this range shows');
+    const link = [...container.querySelectorAll('a')].find((a) => a.textContent === ut.localTaxNoteLink?.label);
+    expect(link?.getAttribute('href')).toBe('https://mvp.tax.utah.gov/');
   });
 });
 
@@ -153,10 +160,10 @@ describe('Weight labels (repair batch check)', () => {
   });
 });
 
-describe('Batch 6 states are verified for October 2026', () => {
-  it('no generic FAQs, no em dashes, October 2026', () => {
+describe('Batch 6 states are verified', () => {
+  it('no generic FAQs, no em dashes, October 2026 (Utah January 2027)', () => {
     for (const rule of [ar, ct, la, ut]) {
-      expect(rule.lastVerified).toBe('October 2026');
+      expect(rule.lastVerified).toBe(rule === ut ? 'January 2027' : 'October 2026');
       const text = JSON.stringify([rule.faqs, rule.notes, rule.disclaimers, rule.localTaxNote, rule.bookValueRule]);
       expect(text).not.toMatch(/vary significantly by state|vary by jurisdiction|reciprocal tax credit/i);
       expect(text).not.toContain('—');

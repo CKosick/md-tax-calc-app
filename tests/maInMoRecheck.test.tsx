@@ -77,17 +77,17 @@ describe('Missouri re-check', () => {
     expect(b.totalFirstYearCostMax).toBe(1773.95);
   });
 
-  it('motorcycle $17.75, EV decal $150 and plug-in hybrid $75, the 180-day credit through the trade-in field', () => {
+  it('motorcycle $17.75, EV decal $159 and plug-in hybrid $84 with the $9 processing fee, the 180-day credit through the trade-in field', () => {
     expect(calc(mo, { vehicleType: 'motorcycle' }).registrationTotal).toBe(17.75);
-    expect(calc(mo, { fuelType: 'ev' }).registrationTotal).toBe(177.25); // under-12-hp-or-electric tier $27.25 + $150 decal (DOR fee table)
-    expect(calc(mo, { fuelType: 'phev' }).registrationTotal).toBe(108.25);
+    expect(calc(mo, { fuelType: 'ev' }).registrationTotal).toBe(186.25); // under-12-hp-or-electric tier $27.25 + $150 decal + $9 processing (DOR fee table and decal page)
+    expect(calc(mo, { fuelType: 'phev' }).registrationTotal).toBe(117.25);
     expect(calc(mo, { tradeInValue: 5000 }).exciseTax).toBe(422.5);
   });
 
   it('copy covers the published decal with its processing fee, the sold-vehicle credit, and the trade-in rule conflict', () => {
     const text = copy(mo);
     expect(text).not.toMatch(/worked out from|Only one sold vehicle/);
-    for (const fact of ['$150 a year', '$75', '$9 processing fee for the decal', 'one or more vehicles', 'January to March 2027', '12 CSR 10-103.350', '180 days', 'Form 5049', '30 days', '$200', '90 days', 'taxable horsepower']) expect(text).toContain(fact);
+    for (const fact of ['$150 a year', '$75', '$9 processing fee for the decal', '$159 or $84', 'one or more vehicles', 'January to March 2027', '12 CSR 10-103.350', '180 days', 'Form 5049', '30 days', '$200', '90 days', 'taxable horsepower']) expect(text).toContain(fact);
   });
 });
 
@@ -108,7 +108,7 @@ describe('Batch 9 source repair', () => {
     for (const key of ['massachusetts', 'indiana', 'missouri']) {
       expect((sourceLinkStatus.hidden as { state: string; url: string; finding: string }[]).some((h) => h.state === key)).toBe(false);
       expect(sourceLinkStatus.repaired.some((r) => r.state === key)).toBe(true);
-      expect(rules[key].lastVerified).toBe('October 2026');
+      expect(rules[key].lastVerified).toBe(key === 'missouri' ? 'January 2027' : 'October 2026');
       expect(rules[key].sources.length).toBeGreaterThanOrEqual(5);
     }
   });

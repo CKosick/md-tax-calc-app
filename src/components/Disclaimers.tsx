@@ -3,6 +3,7 @@ import React from 'react';
 interface DisclaimersProps {
   disclaimers?: string[];
   localTaxNote?: string;
+  localTaxNoteLink?: { label: string; url: string };
   bookValueApplies?: boolean;
   tradeInIgnored?: boolean;
 }
@@ -10,6 +11,7 @@ interface DisclaimersProps {
 export function Disclaimers({
   disclaimers = [],
   localTaxNote,
+  localTaxNoteLink,
   bookValueApplies = false,
   tradeInIgnored = false
 }: DisclaimersProps) {
@@ -64,7 +66,18 @@ export function Disclaimers({
         {localTaxNote && (
           <p className="flex items-start gap-2 font-medium text-slate-800 dark:text-slate-100">
             <span className="mt-1 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-blue-500"></span>
-            <span><strong>County &amp; local tax note:</strong> {localTaxNote}</span>
+            <span>
+              <strong>County &amp; local tax note:</strong> {localTaxNote}
+              {localTaxNoteLink && (
+                <>
+                  {' '}
+                  <a href={localTaxNoteLink.url} target="_blank" rel="noopener noreferrer" className="underline hover:no-underline">
+                    {localTaxNoteLink.label}
+                  </a>
+                  .
+                </>
+              )}
+            </span>
           </p>
         )}
       </div>

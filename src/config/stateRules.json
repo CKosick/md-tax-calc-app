@@ -2572,8 +2572,8 @@
       "motorcycle": {
         "1": 17.75
       },
-      "evSurchargeAnnual": 150,
-      "phevSurchargeAnnual": 75,
+      "evSurchargeAnnual": 159,
+      "phevSurchargeAnnual": 84,
       "motorcycleFuelFees": {
         "ev": {
           "outcome": "silent"
@@ -2630,11 +2630,11 @@
       "If you sell a vehicle within 180 days before or after the purchase, the sale price is credited against the price of the vehicle you buy. Bring the bill of sale or Notice of Sale (Form 5049).",
       "The title is $8.50 plus a $9 processing fee. Title within 30 days: the penalty is $25 on the 31st day, $25 more for each 30 days after, up to $200.",
       "Registration is set by taxable horsepower (DOR fee table), from $18.25 (under 12 horsepower or electric) to $51.25 (72 horsepower and up), plus the $9 processing fee. Pick your vehicle's taxable horsepower, shown on the title; the estimate uses the 24 to 35 horsepower fee ($24.25 + $9) until you do. An electric vehicle registers at the lowest rate. A motorcycle is $8.75 plus $9.",
-      "Electric vehicles pay the yearly alternative fuel decal, $150 for 2026 and later, and plug-in hybrids pay half, $75. The Department of Revenue lists both on its special fuel decal page, plus a $9 processing fee that the estimate does not include."
+      "Electric vehicles pay the yearly alternative fuel decal, $150 for 2026 and later, and plug-in hybrids pay half, $75. The Department of Revenue lists both on its special fuel decal page, plus a $9 processing fee. The estimate includes it: $159 and $84."
     ],
     "disclaimers": [
       "Estimates only, not tax or legal advice. Verify with the Missouri Department of Revenue.",
-      "The special fuel decal is $150 a year for an electric passenger vehicle and $75 for a plug-in hybrid of model year 2018 or newer. The Department of Revenue also charges a $9 processing fee for the decal, which the estimate does not include.",
+      "The special fuel decal is $150 a year for an electric passenger vehicle and $75 for a plug-in hybrid of model year 2018 or newer. The Department of Revenue also charges a $9 processing fee for the decal, so the estimate adds $159 or $84.",
       "Department of Revenue pages apply the tax to the price less any trade-in allowance, but its rule 12 CSR 10-103.350 says a trade-in allowance applies only to purchases from a dealer. On a private sale, the 180-day sold-vehicle credit is the usual way to lower the tax.",
       "Local rates change each quarter. The range shown is for January to March 2027.",
       "County personal property tax is not included. To buy new plates you also need a paid personal property tax receipt or a statement of non-assessment from your county for the prior year.",
@@ -2651,7 +2651,7 @@
       },
       {
         "question": "How much does titling and registration cost in Missouri?",
-        "answer": "The title is $8.50 plus a $9 processing fee. Registration is set by taxable horsepower, shown on the title: from $18.25 (under 12 horsepower or electric) to $51.25 (72 horsepower and up) a year, plus $9 processing; a 24 to 35 horsepower car is $33.25. Pick the horsepower on the form. An electric vehicle registers at the lowest rate and also pays for the $150 special fuel decal; plug-in hybrids pay $75."
+        "answer": "The title is $8.50 plus a $9 processing fee. Registration is set by taxable horsepower, shown on the title: from $18.25 (under 12 horsepower or electric) to $51.25 (72 horsepower and up) a year, plus $9 processing; a 24 to 35 horsepower car is $33.25. Pick the horsepower on the form. An electric vehicle registers at the lowest rate and also pays for the $150 special fuel decal; plug-in hybrids pay $75. The decal has its own $9 processing fee, for $159 or $84 in all."
       },
       {
         "question": "How long do I have to title a car in Missouri after a private purchase?",
@@ -2666,7 +2666,7 @@
         "answer": "No. A vehicle that was previously titled and taxed can be given without sales tax. The person giving it completes a gift statement for you to present when you title."
       }
     ],
-    "lastVerified": "October 2026",
+    "lastVerified": "January 2027",
     "sources": [
       "https://dor.mo.gov/motor-vehicle/titling-registration/",
       "https://dor.mo.gov/motor-vehicle/titling-registration/buying-vehicle.html",
@@ -3308,7 +3308,7 @@
     "minExciseTax": null,
     "maxExciseTax": null,
     "taxBase": "price",
-    "titleFee": 9,
+    "titleFee": 15,
     "lienFilingFee": 12,
     "tradeInDeductible": true,
     "registration": {
@@ -3317,42 +3317,42 @@
       ],
       "passenger": {
         "under3700lbs": {
-          "1": 20.5
+          "1": 28
         },
         "over3700lbs": {
-          "1": 20.5
+          "1": 28
         }
       },
       "motorcycle": {
-        "1": 18
+        "1": 25.5
       },
-      "evSurchargeAnnual": 120,
-      "phevSurchargeAnnual": 120,
+      "evSurchargeAnnual": 126,
+      "phevSurchargeAnnual": 126,
       "motorcycleFuelFees": {
         "ev": {
           "outcome": "charged",
-          "amount": 60
+          "amount": 63
         },
         "phev": {
           "outcome": "charged",
-          "amount": 60
+          "amount": 63
         }
       }
     },
     "localTaxNote": "Kentucky charges a 6% motor vehicle usage tax statewide (KRS 138.460). Counties and cities add no sales tax to a vehicle purchase.",
     "notes": [
       "The 6% usage tax is on the total price shown on the notarized affidavit of total consideration (Form TC 96-182), less any trade-in allowance. It cannot be less than 50% of the trade-in value of the vehicle you buy minus the trade-in value of any vehicle traded. Without the affidavit, the tax is on the average retail value in the reference manual.",
-      "Title applications are $9 and recording a lien is $12 (KRS 186A.130 and KRS 64.012, the lien fee since July 15, 2026). The $9 title fee is set in statute until January 1, 2027, when the fee moves to regulation.",
-      "Registration is $20.50 a year for a car ($11.50 state fee, $6 clerk fee, and $3 more until January 1, 2027) and $18 for a motorcycle. A $10 wildlife contribution is added unless you opt out.",
-      "Electric vehicles, including plug-in hybrids, pay an electric vehicle ownership fee. The statute sets it at $120 ($60 for electric motorcycles) and has the Department of Revenue adjust it each year; regular hybrids pay no fee.",
+      "Title applications are $15 from January 1, 2027, set by emergency regulation 601 KAR 45:001E under KRS 186.017. Recording a lien is $12 (KRS 64.012, since July 15, 2026).",
+      "Registration is $28 a year for a car ($11.50 state fee, $10 clerk fee, $6 additional fee, and $0.50 reflectorized plate fee) and $25.50 for a motorcycle ($9 state fee and the same others). A $10 wildlife contribution is added unless you opt out.",
+      "Electric vehicles, including plug-in hybrids, pay an electric vehicle ownership fee (KRS 138.475). The statute sets it at $120 ($60 for electric motorcycles) and has the Department of Revenue adjust it each January 1. The estimate uses the 2025 amounts, $126 and $63; regular hybrids pay no fee.",
       "Kentucky also bills a yearly property tax on the vehicle you own on January 1, at local rates, with your renewal. It is not part of this estimate."
     ],
     "disclaimers": [
       "Estimates only, not tax or legal advice. Verify with your county clerk or the Kentucky Transportation Cabinet.",
-      "The electric vehicle fee shown is the $120 statutory base. The Department of Revenue adjusts it each year, and the adjusted 2026 amount is not published on the Cabinet's fee pages.",
+      "The electric vehicle fee shown is $126, the 2025 amount and the latest the state had published when we checked on January 1, 2027. Kentucky adjusts it each January 1, so the 2027 fee may be higher. Confirm with your county clerk.",
       "The usage tax cannot fall below the floor set from the reference manual values, which the estimate does not apply.",
       "Yearly vehicle property tax and the optional $10 wildlife contribution are not included.",
-      "An electric or plug-in hybrid motorcycle pays a $60 ownership fee instead (KRS 138.475). That is the base amount; the state adjusts it yearly, and the adjusted figure was not published when we checked."
+      "An electric or plug-in hybrid motorcycle pays its own ownership fee. The estimate uses $63, the 2025 amount and the latest published when we checked on January 1, 2027."
     ],
     "faqs": [
       {
@@ -3365,11 +3365,11 @@
       },
       {
         "question": "How much are Kentucky title and lien fees?",
-        "answer": "A title application is $9 under KRS 186A.130, which sets that fee until January 1, 2027; after that the fee is set by regulation. Recording a lien is $12 under KRS 64.012, effective July 15, 2026."
+        "answer": "A title application is $15 from January 1, 2027, set by emergency regulation 601 KAR 45:001E. Recording a lien is $12 under KRS 64.012."
       },
       {
         "question": "How much does vehicle registration cost in Kentucky?",
-        "answer": "A car is $20.50 a year: the $11.50 fee in KRS 186.050, the $6 clerk fee, and $3 more under KRS 186.040 until January 1, 2027. Motorcycles are $18. Electric vehicles and plug-in hybrids also pay an ownership fee with a $120 statutory base that the Department of Revenue adjusts each year; regular hybrids pay none."
+        "answer": "A car is $28 a year: the $11.50 state fee, the $10 clerk fee, a $6 additional fee, and a $0.50 plate fee. Motorcycles are $25.50. Electric vehicles and plug-in hybrids also pay a yearly ownership fee; regular hybrids pay none."
       },
       {
         "question": "I am moving to Kentucky. What do I pay?",
@@ -3390,11 +3390,13 @@
       "https://revenue.ky.gov/ClerkNetwork/Documents/Motor%20Vehicle%20Usage%20Tax%20(2025).pdf",
       "https://drive.ky.gov/Vehicles/Pages/Vehicle-Titling.aspx",
       "https://drive.ky.gov/Drivers/Pages/New-To-Kentucky.aspx",
-      "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57802",
+      "https://apps.legislature.ky.gov/law/kar/titles/601/045/001/18705/",
       "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57720",
       "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56307",
-      "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56142",
-      "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55787"
+      "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=58258",
+      "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55787",
+      "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=58177",
+      "https://afdc.energy.gov/laws/all?state=KY"
     ],
     "tradeInNote": "Kentucky taxes the price on the notarized affidavit (Form TC 96-182) less the seller's trade-in allowance, but not below 50% of the trade-in value of the vehicle you buy minus the trade-in value of the vehicle traded."
   },
@@ -3725,14 +3727,14 @@
       ],
       "passenger": {
         "under3700lbs": {
-          "1": 225.75
+          "1": 234
         },
         "over3700lbs": {
-          "1": 225.75
+          "1": 234
         }
       },
       "motorcycle": {
-        "1": 171.5
+        "1": 178.25
       },
       "evSurchargeAnnual": 288.25,
       "phevSurchargeAnnual": 74.5,
@@ -3740,43 +3742,43 @@
         "passenger": [
           {
             "maxYear": 3,
-            "fee": 225.75
+            "fee": 234
           },
           {
             "maxYear": 6,
-            "fee": 185.75
+            "fee": 194
           },
           {
             "maxYear": 9,
-            "fee": 155.75
+            "fee": 164
           },
           {
             "maxYear": 12,
-            "fee": 125.75
+            "fee": 134
           },
           {
-            "fee": 85.75
+            "fee": 94
           }
         ],
         "motorcycle": [
           {
             "maxYear": 3,
-            "fee": 171.5
+            "fee": 178.25
           },
           {
             "maxYear": 6,
-            "fee": 146.5
+            "fee": 153.25
           },
           {
             "maxYear": 9,
-            "fee": 126.5
+            "fee": 133.25
           },
           {
             "maxYear": 12,
-            "fee": 111.5
+            "fee": 118.25
           },
           {
-            "fee": 86.5
+            "fee": 93.25
           }
         ]
       },
@@ -3789,7 +3791,7 @@
         }
       }
     },
-    "localTaxNote": "Utah’s 4.85% state rate plus local taxes gives combined rates from 6.35% to 10.05% (January 2027). The rate is the one for where the vehicle will be registered.",
+    "localTaxNote": "Utah’s 4.85% state rate plus local taxes gives combined rates from 6.35% to 10.05% (January 2027). The rate is the one for where the vehicle will be registered. Some local taxes do not apply to vehicle sales, so the rate on a vehicle can be lower than this range shows.",
     "notes": [
       "Utah’s state sales tax is 4.85%; local taxes bring the combined rate to between 6.35% and 10.05%.",
       "The title fee is $6.",
@@ -3798,7 +3800,7 @@
     "disclaimers": [
       "Estimates only, not tax or legal advice. Verify with the Utah DMV or the Utah State Tax Commission.",
       "Sales tax is based on the price you actually paid, at the combined rate (6.35% to 10.05%) where the vehicle will be registered. Utah has no family exemption.",
-      "Registration shown is the $75.75 registration fee ($76.50 for motorcycles) plus the 2027 uniform age-based fee, which replaces property tax. New plates add $8.25 ($6.75 for motorcycles), which is not included. Some counties add a $10 corridor fee or a $2 to $3 air pollution control fee.",
+      "Registration shown is the $75.75 registration fee ($76.50 for motorcycles) plus the $8.25 plate fee ($6.75 for motorcycles) and the 2027 uniform age-based fee, which replaces property tax. Some counties add a $10 corridor fee or a $2 to $3 air pollution control fee.",
       "For 2027, an electric vehicle adds $288.25 a year: a $280 fee and $8.25 in registration add-ons charged with it. A plug-in hybrid adds $74.50: $66.25 plus the same $8.25.",
       "A trade lowers the price only for a vehicle-for-vehicle trade in the same transaction.",
       "Utah’s electric and plug-in hybrid charges are added to the fee for vehicles other than motorcycles (Utah Code 41-1a-1206), so the estimate does not add them to a motorcycle."
@@ -3806,7 +3808,7 @@
     "faqs": [
       {
         "question": "What is the vehicle sales tax rate in Utah for private sales?",
-        "answer": "Utah’s state rate is 4.85%. With local taxes, combined rates run from 6.35% to 10.05% (January 2027). You pay the rate for where the vehicle will be registered, on the price you actually paid."
+        "answer": "Utah’s state rate is 4.85%. With local taxes, combined rates run from 6.35% to 10.05% (January 2027). You pay the rate for where the vehicle will be registered, on the price you actually paid. Some local taxes do not apply to vehicle sales, so your rate can be lower; the Tax Commission’s fee estimator gives the rate for an address."
       },
       {
         "question": "Can I deduct my trade-in on a private vehicle sale in Utah?",
@@ -3833,7 +3835,7 @@
         "answer": "The DMV gives no fixed deadline for a private sale, but you need the title transfer and registration before driving. New residents have 60 days to transfer their titles and registrations."
       }
     ],
-    "lastVerified": "October 2026",
+    "lastVerified": "January 2027",
     "sources": [
       "https://dmv.utah.gov/register/registration-taxes-fees/",
       "https://dmv.utah.gov/register/registration-taxes-fees/uniform-fees/",
@@ -3845,7 +3847,11 @@
       "https://le.utah.gov/xcode/Title41/Chapter1A/41-1a-S1206.html"
     ],
     "localTaxMinRate": 0.015,
-    "localTaxMaxRate": 0.052
+    "localTaxMaxRate": 0.052,
+    "localTaxNoteLink": {
+      "label": "Check an address with the Utah State Tax Commission’s fee estimator",
+      "url": "https://mvp.tax.utah.gov/"
+    }
   },
   "iowa": {
     "label": "Iowa",

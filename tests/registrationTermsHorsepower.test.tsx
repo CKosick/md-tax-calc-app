@@ -73,9 +73,9 @@ describe('Missouri taxable horsepower (DOR fee table)', () => {
     expect(calc('missouri').registrationTotal).toBe(33.25);
   });
 
-  it('an electric vehicle uses the under-12-hp-or-electric tier, plus the $150 decal; plug-in hybrids keep the chosen tier', () => {
-    expect(calc('missouri', { fuelType: 'ev', horsepowerTier: '72-plus' }).registrationTotal).toBe(27.25 + 150);
-    expect(calc('missouri', { fuelType: 'phev', horsepowerTier: '72-plus' }).registrationTotal).toBe(60.25 + 75);
+  it('an electric vehicle uses the under-12-hp-or-electric tier, plus the $150 decal and its $9 processing fee; plug-in hybrids keep the chosen tier', () => {
+    expect(calc('missouri', { fuelType: 'ev', horsepowerTier: '72-plus' }).registrationTotal).toBe(27.25 + 159);
+    expect(calc('missouri', { fuelType: 'phev', horsepowerTier: '72-plus' }).registrationTotal).toBe(60.25 + 84);
   });
 
   it('motorcycles are unaffected ($8.75 + $9)', () => {

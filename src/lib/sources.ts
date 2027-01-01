@@ -17,13 +17,13 @@ const cite = (text: string | null | undefined, pattern: RegExp, format: (m: RegE
   return m ? format(m) : undefined;
 };
 
-/** Kentucky Legislative Research Commission statute document ids -> citation (versions in force November 2026). */
+/** Kentucky Legislative Research Commission statute document ids -> citation (versions in force January 2027). */
 const KY_STATUTE_IDS: Record<string, string> = {
   '55787': 'KRS 138.475',
-  '56142': 'KRS 186.040',
   '56307': 'KRS 186.050',
   '57720': 'KRS 64.012',
-  '57802': 'KRS 186A.130'
+  '58177': 'KRS 186.240',
+  '58258': 'KRS 186.040'
 };
 
 /** Delaware DMV title page names, by the dc query parameter. */
@@ -81,7 +81,7 @@ const STATUTE_LABELS: { host: RegExp; label: (url: URL) => string | undefined }[
   // The DC DMV fee page's address is now the unhelpful /dmv-fees-0; keep its page name
   { host: /^dmv\.dc\.gov$/, label: (u) => (u.pathname === '/book/dmv-fees/dmv-fees-0' ? 'vehicle title and excise tax fees' : undefined) },
   // Kentucky statute links carry only a document id, so the cited ones are listed here
-  { host: /^apps\.legislature\.ky\.gov$/, label: (u) => KY_STATUTE_IDS[u.searchParams.get('id') ?? ''] }
+  { host: /^apps\.legislature\.ky\.gov$/, label: (u) => KY_STATUTE_IDS[u.searchParams.get('id') ?? ''] ?? cite(u.pathname, /\/kar\/titles\/(\d+)\/0*(\d+)\/(\d+)\//, (m) => `${m[1]} KAR ${m[2]}:${m[3]}`) }
 ];
 
 /** Single-word page names that read as plain words; any other single-word page name is a raw slug or file name. */

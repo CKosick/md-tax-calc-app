@@ -63,8 +63,8 @@ describe('Motorcycle EV and plug-in hybrid fees (Option D)', () => {
 
   it.each([
     ['washington', 'ev', 30],
-    ['kentucky', 'ev', 60],
-    ['kentucky', 'phev', 60],
+    ['kentucky', 'ev', 63],
+    ['kentucky', 'phev', 63],
     ['iowa', 'ev', 9],
     ['iowa', 'phev', 9],
     ['kansas', 'ev', 14],

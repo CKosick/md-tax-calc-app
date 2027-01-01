@@ -50,17 +50,10 @@
   },
   {
     "state": "kentucky",
-    "figure": "$9 title fee and the $3 registration add-on set in statute until January 1, 2027 (KRS 186A.130 and 186.040; set by regulation after)",
-    "staleOn": "2027-01-01",
-    "contains": "until January 1, 2027",
-    "alsoCheck": "titleFee, the $20.50 registration, and Kentucky guides"
-  },
-  {
-    "state": "kentucky",
-    "figure": "$120 electric vehicle ownership fee, the KRS 138.475 base; the Department of Revenue adjusts it each year and has not published a 2026 amount",
-    "staleOn": "2027-01-01",
-    "contains": "$120 statutory base",
-    "alsoCheck": "evSurchargeAnnual and phevSurchargeAnnual"
+    "figure": "$126 electric vehicle ownership fee, the 2025 amount (KRS 138.475, adjusted each January 1; the 2027 amount was not published on January 1, 2027)",
+    "staleOn": "2027-02-01",
+    "contains": "$126, the 2025 amount",
+    "alsoCheck": "evSurchargeAnnual, phevSurchargeAnnual, and the Kentucky private-sale guide"
   },
   {
     "state": "alabama",
@@ -106,14 +99,14 @@
   },
   {
     "state": "kentucky",
-    "figure": "$60 electric motorcycle ownership fee, the base before yearly adjustment (KRS 138.475)",
-    "staleOn": "2027-01-01",
-    "contains": "pays a $60 ownership fee",
+    "figure": "$63 electric motorcycle ownership fee, the 2025 amount (KRS 138.475, adjusted each January 1; the 2027 amount was not published on January 1, 2027)",
+    "staleOn": "2027-02-01",
+    "contains": "$63, the 2025 amount",
     "alsoCheck": "motorcycleFuelFees"
   },
   {
     "state": "utah",
-    "figure": "2027 registration ($75.75, motorcycles $76.50), electric ($288.25) and plug-in hybrid ($74.50) charges, and the motorcycle exclusion (Utah Code 41-1a-1206; the Tax Commission adjusts the fees each January 1)",
+    "figure": "2027 registration ($75.75, motorcycles $76.50), plate fee ($8.25, motorcycles $6.75), electric ($288.25) and plug-in hybrid ($74.50) charges, and the motorcycle exclusion (Utah Code 41-1a-1206; the Tax Commission adjusts the fees each January 1)",
     "staleOn": "2028-01-01",
     "contains": "Utah Code 41-1a-1206",
     "alsoCheck": "feesByRegistrationYear, evSurchargeAnnual, phevSurchargeAnnual, motorcycleFuelFees, the model years in the uniform fee copy, and Utah guides"
