@@ -3,6 +3,7 @@ import Link from 'next/link';
 import stateRulesData from '@/config/stateRules.json';
 import { StateRulesConfig } from '@/lib/types';
 import { GUIDES } from '@/config/guides';
+import { BREADCRUMB_LINK_CLASS } from '@/lib/breadcrumb';
 
 const rules = stateRulesData as StateRulesConfig;
 
@@ -32,10 +33,10 @@ export default function GuidesIndexPage() {
           aria-label="Breadcrumb"
           className="mb-6 flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400"
         >
-          <Link href="/" className="hover:text-indigo-600 dark:hover:text-indigo-400">
+          <Link href="/" className={BREADCRUMB_LINK_CLASS}>
             Home
           </Link>
-          <span className="text-slate-300 dark:text-slate-700">/</span>
+          <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">/</span>
           <span className="font-semibold text-slate-900 dark:text-white" aria-current="page">
             Guides
           </span>
@@ -68,7 +69,7 @@ export default function GuidesIndexPage() {
                   >
                     <span className="text-base font-bold text-slate-900 dark:text-white">{guide.title}</span>
                     <span className="mt-1 text-sm text-slate-600 dark:text-slate-300">{guide.cardDescription}</span>
-                    <span className="mt-2 text-xs text-slate-400">Last verified: {guide.lastVerified}</span>
+                    <span className="mt-2 text-xs text-slate-500 dark:text-slate-400">Last verified: {guide.lastVerified}</span>
                   </Link>
                 ))}
               </div>

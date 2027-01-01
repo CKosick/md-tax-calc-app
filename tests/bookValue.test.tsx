@@ -206,7 +206,7 @@ describe('Maryland copy matches the under-7 rule (no notarized bill of sale)', (
     render(<Calculator initialRule={md} />);
     set('model-year-input', '2019');
     expect(ageLabel()).toContain('(7+ yrs)');
-    expect(resultsText()).not.toMatch(/Book Value Assessment Rule/);
+    expect(resultsText()).not.toMatch(/Book value assessment rule/);
   });
 
   it('6-year-old car: label and warning use the under-7 rule and documentation wording', () => {
@@ -214,7 +214,7 @@ describe('Maryland copy matches the under-7 rule (no notarized bill of sale)', (
     set('model-year-input', '2020');
     expect(ageLabel()).toContain('(under 7 yrs rule)');
     const text = resultsText();
-    expect(text).toContain('Book Value Assessment Rule (Under 7 Years Old)');
+    expect(text).toContain('Book value assessment rule (under 7 years old)');
     expect(text).toContain('Because this vehicle is under 7 years old');
     expect(text).toContain('more than $500 below it');
     expect(text).toContain('Documentation of the lower sale price can support taxing it on your price.');

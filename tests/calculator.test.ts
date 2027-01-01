@@ -158,9 +158,9 @@ describe('Phase 2 Mid-Atlantic 5-State Worked Acceptance Tests', () => {
   it('District of Columbia: exact worked test ($15,000 -> $920.00)', () => {
     const result = calculateVehicleCosts(dcRule, { ...standardVehicle, state: 'district-of-columbia' }, 2026);
     expect(result.exciseTax).toBe(750.00); // 5.0% baseline FMV
-    expect(result.titleFee).toBe(26.00);
+    expect(result.titleFee).toBe(30.00); // DMV fee page
     expect(result.lienFilingFee).toBe(0.00);
-    expect(result.registrationTotal).toBe(144.00); // 2-year Class I $72/yr
+    expect(result.registrationTotal).toBe(140.00); // 2-year Class I $70/yr (from March 30, 2026)
     expect(result.totalFirstYearCost).toBe(920.00);
   });
 
@@ -277,7 +277,7 @@ describe('Batch 1 (Mega-States) Worked Acceptance Tests ($15,000 baseline)', () 
     expect(res.lienFilingFee).toBe(0.00);
     expect(res.registrationTotal).toBe(151.00);
     expect(res.totalFirstYearCost).toBe(1166.00);
-    expect(res.itemizedList[0].label).toContain('Form RUT-50 Table');
+    expect(res.itemizedList[0].label).toContain('Vehicle Use Tax (Form RUT-50 table)');
     expect(res.itemizedList[0].description).toContain('Table B');
   });
 
@@ -695,12 +695,12 @@ describe('Batch 4 Worked Acceptance Tests (IA, NV, AR, MS, KS, NM, NE, ID, WV)',
     tradeInValue: 0
   };
 
-  it('1. Iowa (IA) worked invariant: $15,000 purchase price yields $750.00 tax and $1,024.00 total', () => {
+  it('1. Iowa (IA) worked invariant: $15,000 purchase price yields $760.00 fee ($10 plus 5%) and $1,034.00 total', () => {
     const res = calculateVehicleCosts(allRules.iowa, { ...std1Yr, state: 'iowa' }, 2026);
-    expect(res.exciseTax).toBe(750.00);
+    expect(res.exciseTax).toBe(760.00); // $10 plus 5% of 15000 (Iowa Code 321.105A)
     expect(res.titleFee).toBe(35.00);
     expect(res.registrationTotal).toBe(239.00); // 0.75% of the $30,000 default list price (8th model year) + $14 weight part
-    expect(res.totalFirstYearCost).toBe(1024.00);
+    expect(res.totalFirstYearCost).toBe(1034.00);
   });
 
   it('2. Nevada (NV) worked invariant: $15,000 purchase price yields $0.00 tax (NRS 372.320 exempt) and $208.25 total', () => {
@@ -758,47 +758,47 @@ describe('Batch 4 Worked Acceptance Tests (IA, NV, AR, MS, KS, NM, NE, ID, WV)',
     expect(res.totalFirstYearCost).toBe(788.00);
   });
 
-  it('5. Kansas (KS) worked invariant: $15,000 purchase price yields $975.00 tax and $1,015.00 total', () => {
+  it('5. Kansas (KS) worked invariant: $15,000 purchase price yields $975.00 tax and $1,027.25 total', () => {
     const res = calculateVehicleCosts(allRules.kansas, { ...std1Yr, state: 'kansas' }, 2026);
     expect(res.exciseTax).toBe(975.00);
     expect(res.titleFee).toBe(10.00);
-    expect(res.registrationTotal).toBe(30.00);
-    expect(res.totalFirstYearCost).toBe(1015.00);
+    expect(res.registrationTotal).toBe(42.25); // $30 + $12.25 fees and surcharges
+    expect(res.totalFirstYearCost).toBe(1027.25);
   });
 
-  it('6. New Mexico (NM) worked invariant: $15,000 purchase price yields $600.00 tax (4% MVET) and $662.75 total', () => {
+  it('6. New Mexico (NM) worked invariant: $15,000 purchase price yields $600.00 tax (4% MVET) and $667.25 total', () => {
     const res = calculateVehicleCosts(allRules['new-mexico'], { ...std1Yr, state: 'new-mexico' }, 2026);
     expect(res.exciseTax).toBe(600.00);
     expect(res.titleFee).toBe(5.00);
-    expect(res.registrationTotal).toBe(57.75);
-    expect(res.totalFirstYearCost).toBe(662.75);
+    expect(res.registrationTotal).toBe(62.25); // $56.25 + $2 admin + $2 insurance enforcement + $0.50 beautification + $1.50 tire
+    expect(res.totalFirstYearCost).toBe(667.25);
   });
 
-  it('7. Nebraska (NE) worked invariant: $15,000 purchase price yields $825.00 tax (5.5%) and $1,037.20 total', () => {
+  it('7. Nebraska (NE) worked invariant: $15,000 purchase price yields $825.00 tax (5.5%) and $1,042.70 total', () => {
     const res = calculateVehicleCosts(allRules.nebraska, { ...std1Yr, state: 'nebraska' }, 2026);
     expect(res.exciseTax).toBe(825.00);
     expect(res.titleFee).toBe(10.00);
-    expect(res.registrationTotal).toBe(202.20); // $23.20 + $165 tax + $14 fee on the $30,000 default, 8th year
-    expect(res.totalFirstYearCost).toBe(1037.20);
+    expect(res.registrationTotal).toBe(207.70); // $28.70 + $165 tax + $14 fee on the $30,000 default, 8th year
+    expect(res.totalFirstYearCost).toBe(1042.70);
   });
 
-  it('8. Idaho (ID) worked invariant: $15,000 purchase price yields $900.00 tax and $959.00 total', () => {
+  it('8. Idaho (ID) worked invariant: $15,000 purchase price yields $900.00 tax and $967.00 total', () => {
     const res = calculateVehicleCosts(allRules.idaho, { ...std1Yr, state: 'idaho' }, 2026);
     expect(res.exciseTax).toBe(900.00);
     expect(res.titleFee).toBe(14.00);
-    expect(res.registrationTotal).toBe(45.00);
-    expect(res.totalFirstYearCost).toBe(959.00);
+    expect(res.registrationTotal).toBe(53.00); // $45 (7+ model years) + $1.25 EMS + $3 ISP + $3.75 plate
+    expect(res.totalFirstYearCost).toBe(967.00);
   });
 
-  it('9. West Virginia (WV) worked invariant: $15,000 purchase price yields $750.00 tax (5.0% privilege tax) and $816.50 total', () => {
+  it('9. West Virginia (WV) worked invariant: $15,000 purchase price yields $900.00 tax (6% sales tax, W. Va. Code 11-15-3c) and $966.50 total', () => {
     const res = calculateVehicleCosts(allRules['west-virginia'], { ...std1Yr, state: 'west-virginia' }, 2026);
-    expect(res.exciseTax).toBe(750.00);
+    expect(res.exciseTax).toBe(900.00);
     expect(res.titleFee).toBe(15.00);
     expect(res.registrationTotal).toBe(51.50);
-    expect(res.totalFirstYearCost).toBe(816.50);
+    expect(res.totalFirstYearCost).toBe(966.50);
   });
 
-  it('Batch 4 trade-in deductibility verification (AR, KS, NM allow; IA, MS, NE, ID, WV do not)', () => {
+  it('Batch 4 trade-in deductibility verification (AR, KS, NM, WV allow; MS and ID do not)', () => {
     // Arkansas: allows trade-in (sale in lieu of trade-in)
     const arTrade = calculateVehicleCosts(allRules.arkansas, {
       ...std1Yr,
@@ -829,16 +829,16 @@ describe('Batch 4 Worked Acceptance Tests (IA, NV, AR, MS, KS, NM, NE, ID, WV)',
     expect(nmTrade.tradeInDeducted).toBe(5000);
     expect(nmTrade.exciseTax).toBe(400.00); // $10,000 * 4%
 
-    // West Virginia: does NOT allow trade-in on private sales (dealer proviso only)
+    // West Virginia: a trade-in titled in WV in the buyer's name, tax paid, is deducted (W. Va. Code 11-15-3c)
     const wvTrade = calculateVehicleCosts(allRules['west-virginia'], {
       ...std1Yr,
       state: 'west-virginia',
       purchasePrice: 15000,
       tradeInValue: 5000
     }, 2026);
-    expect(wvTrade.tradeInDeducted).toBe(0);
-    expect(wvTrade.tradeInIgnored).toBe(true);
-    expect(wvTrade.exciseTax).toBe(750.00);
+    expect(wvTrade.tradeInDeducted).toBe(5000);
+    expect(wvTrade.tradeInIgnored).toBe(false);
+    expect(wvTrade.exciseTax).toBe(600.00); // $10,000 * 6%
   });
 });
 
@@ -860,22 +860,22 @@ describe('Batch 5 Worked Acceptance Tests (HI, NH, ME, MT, RI, SD, ND, AK, VT, W
     registrationTerm: 2
   };
 
-  it('Hawaii: exact worked test ($15,000 -> $56.00, 0% casual sales GET exemption)', () => {
+  it('Hawaii: exact worked test ($15,000 -> $117.25, 0% casual sales GET exemption)', () => {
     const rule = allRules.hawaii;
     const res = calculateVehicleCosts(rule, { ...std1Yr, state: 'hawaii' }, 2026);
     expect(res.exciseTax).toBe(0.00);
     expect(res.titleFee).toBe(10.00);
-    expect(res.registrationTotal).toBe(46.00);
-    expect(res.totalFirstYearCost).toBe(56.00);
+    expect(res.registrationTotal).toBe(107.25); // $46 state fee + 1.75 cents x 3,500 lbs state weight tax
+    expect(res.totalFirstYearCost).toBe(117.25);
   });
 
-  it('New Hampshire: exact worked test ($15,000 -> $173.00, 0% state sales tax)', () => {
+  it('New Hampshire: exact worked test ($15,000 -> $181.00, 0% state sales tax)', () => {
     const rule = allRules['new-hampshire'];
     const res = calculateVehicleCosts(rule, { ...std1Yr, state: 'new-hampshire' }, 2026);
     expect(res.exciseTax).toBe(0.00);
     expect(res.titleFee).toBe(35.00);
-    expect(res.registrationTotal).toBe(138.00); // $48 + $90 permit fee on the $30,000 default
-    expect(res.totalFirstYearCost).toBe(173.00);
+    expect(res.registrationTotal).toBe(146.00); // $48 + $8 plate fee + $90 permit fee on the $30,000 default
+    expect(res.totalFirstYearCost).toBe(181.00);
   });
 
   it('Maine: exact worked test ($15,000 -> $1,013.00, 5.5% tax)', () => {
@@ -887,31 +887,31 @@ describe('Batch 5 Worked Acceptance Tests (HI, NH, ME, MT, RI, SD, ND, AK, VT, W
     expect(res.totalFirstYearCost).toBe(1013.00);
   });
 
-  it('Montana: exact worked test ($15,000 -> $99.00, 0% sales tax, $87 age-based 5-10yr reg)', () => {
+  it('Montana: exact worked test ($15,000 -> $124.63, 0% sales tax, $87 age-based 5-10yr rate plus $10 and $12 fees, all plus 3%)', () => {
     const rule = allRules.montana;
     const res = calculateVehicleCosts(rule, { ...std1Yr, state: 'montana' }, 2026);
     expect(res.exciseTax).toBe(0.00);
-    expect(res.titleFee).toBe(12.00);
-    expect(res.registrationTotal).toBe(87.00);
-    expect(res.totalFirstYearCost).toBe(99.00);
+    expect(res.titleFee).toBe(12.36); // $12 + 3% administrative fee (MCA 61-3-111)
+    expect(res.registrationTotal).toBe(112.27); // ($87 rate + $10 Highway Patrol fee + $12 plate fee) x 1.03
+    expect(res.totalFirstYearCost).toBe(124.63);
   });
 
-  it('Rhode Island: exact worked test ($15,000 -> $1,162.50, 7.0% tax, 2yr reg)', () => {
+  it('Rhode Island: exact worked test ($15,000 -> $1,207.00, 7.0% tax, 2yr reg)', () => {
     const rule = allRules['rhode-island'];
     const res = calculateVehicleCosts(rule, { ...std2Yr, state: 'rhode-island' }, 2026);
     expect(res.exciseTax).toBe(1050.00); // 7.0% of 15000
-    expect(res.titleFee).toBe(52.50);
-    expect(res.registrationTotal).toBe(60.00);
-    expect(res.totalFirstYearCost).toBe(1162.50);
+    expect(res.titleFee).toBe(53.50); // includes the $3.50 technology surcharge
+    expect(res.registrationTotal).toBe(103.50); // $60 + $3.50 + $40 DOT surcharge for two years
+    expect(res.totalFirstYearCost).toBe(1207.00);
   });
 
-  it('South Dakota: exact worked test ($15,000 -> $652.00, 4.0% motor vehicle excise tax)', () => {
+  it('South Dakota: exact worked test ($15,000 -> $686.00, 4.0% motor vehicle excise tax)', () => {
     const rule = allRules['south-dakota'];
     const res = calculateVehicleCosts(rule, { ...std1Yr, state: 'south-dakota' }, 2026);
     expect(res.exciseTax).toBe(600.00); // 4.0% of 15000
     expect(res.titleFee).toBe(10.00);
-    expect(res.registrationTotal).toBe(42.00);
-    expect(res.totalFirstYearCost).toBe(652.00);
+    expect(res.registrationTotal).toBe(76.00); // SDCL 32-5-6, 2,001 to 4,000 lbs, + $4 DOR fees
+    expect(res.totalFirstYearCost).toBe(686.00);
   });
 
   it('North Dakota: exact worked test ($15,000 -> $836.00, 5.0% motor vehicle excise tax)', () => {
@@ -950,7 +950,7 @@ describe('Batch 5 Worked Acceptance Tests (HI, NH, ME, MT, RI, SD, ND, AK, VT, W
     expect(res.totalFirstYearCost).toBe(780.00);
   });
 
-  it('Batch 5 trade-in deductibility verification (ME, SD, VT allow; RI, ND, WY do not)', () => {
+  it('Batch 5 trade-in deductibility verification (ME, SD, VT, ND, WY allow; RI does not)', () => {
     // Maine: allows trade-in on same property category
     const meTrade = calculateVehicleCosts(allRules.maine, {
       ...std1Yr,
@@ -992,26 +992,24 @@ describe('Batch 5 Worked Acceptance Tests (HI, NH, ME, MT, RI, SD, ND, AK, VT, W
     expect(riTrade.tradeInIgnored).toBe(true);
     expect(riTrade.exciseTax).toBe(1050.00);
 
-    // North Dakota: dealer only
+    // North Dakota: private trade-ins deductible (N.D.C.C. 57-40.3-01(5); batch 17 ruling)
     const ndTrade = calculateVehicleCosts(allRules['north-dakota'], {
       ...std1Yr,
       state: 'north-dakota',
       purchasePrice: 15000,
       tradeInValue: 5000
     }, 2026);
-    expect(ndTrade.tradeInDeducted).toBe(0);
-    expect(ndTrade.tradeInIgnored).toBe(true);
-    expect(ndTrade.exciseTax).toBe(750.00);
+    expect(ndTrade.tradeInDeducted).toBe(5000);
+    expect(ndTrade.exciseTax).toBe(500.00); // $10,000 * 5.0%
 
-    // Wyoming: dealer only
+    // Wyoming: trade-in in the same transaction excluded (W.S. 39-15-105(a)(ix)(A); batch 18 ruling)
     const wyTrade = calculateVehicleCosts(allRules.wyoming, {
       ...std1Yr,
       state: 'wyoming',
       purchasePrice: 15000,
       tradeInValue: 5000
     }, 2026);
-    expect(wyTrade.tradeInDeducted).toBe(0);
-    expect(wyTrade.tradeInIgnored).toBe(true);
-    expect(wyTrade.exciseTax).toBe(600.00);
+    expect(wyTrade.tradeInDeducted).toBe(5000);
+    expect(wyTrade.exciseTax).toBe(400.00); // $10,000 * 4.0%
   });
 });

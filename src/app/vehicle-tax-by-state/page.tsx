@@ -3,18 +3,20 @@ import Link from 'next/link';
 import { getComparisonDataset } from '@/lib/stateComparison';
 import { VehicleTaxComparisonTables } from '@/components/VehicleTaxComparisonTables';
 import { formatFee } from '@/lib/formatters';
+import { BREADCRUMB_LINK_CLASS } from '@/lib/breadcrumb';
+import { SITE_DISPLAY_YEAR } from '@/lib/displayYear';
+
+const COMPARISON_DESCRIPTION = `Compare private-party vehicle sales tax, title fees, and total first-year costs across all 50 states + DC. Ranked tables from ${SITE_DISPLAY_YEAR} statutory rates.`;
 
 export const metadata: Metadata = {
-  title: 'Vehicle Tax by State (2026)',
-  description:
-    'Compare private-party vehicle sales tax, title fees, and total first-year costs across all 50 states + DC. Ranked tables from 2026 statutory rates.',
+  title: `Vehicle Tax by State (${SITE_DISPLAY_YEAR})`,
+  description: COMPARISON_DESCRIPTION,
   alternates: {
     canonical: '/vehicle-tax-by-state'
   },
   openGraph: {
-    title: 'Vehicle Tax by State (2026) | CarTaxHub',
-    description:
-      'Compare private-party vehicle sales tax, title fees, and total first-year costs across all 50 states + DC. Ranked tables from 2026 statutory rates.',
+    title: `Vehicle Tax by State (${SITE_DISPLAY_YEAR}) | CarTaxHub`,
+    description: COMPARISON_DESCRIPTION,
     url: '/vehicle-tax-by-state',
     type: 'article',
     images: [
@@ -22,15 +24,14 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Vehicle Sales Tax by State: 2026 Comparison - CarTaxHub'
+        alt: `Vehicle Sales Tax by State: ${SITE_DISPLAY_YEAR} Comparison - CarTaxHub`
       }
     ]
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Vehicle Tax by State (2026) | CarTaxHub',
-    description:
-      'Compare private-party vehicle sales tax, title fees, and total first-year costs across all 50 states + DC. Ranked tables from 2026 statutory rates.',
+    title: `Vehicle Tax by State (${SITE_DISPLAY_YEAR}) | CarTaxHub`,
+    description: COMPARISON_DESCRIPTION,
     images: ['/og-image.png']
   }
 };
@@ -43,7 +44,7 @@ export default function VehicleTaxByStatePage() {
   const datasetSchema = {
     '@context': 'https://schema.org',
     '@type': 'Dataset',
-    name: '2026 Vehicle Sales Tax, Title Fees, and First-Year Registration Costs by US State',
+    name: `${SITE_DISPLAY_YEAR} Vehicle Sales Tax, Title Fees, and First-Year Registration Costs by US State`,
     description:
       'Comprehensive comparative dataset of state statutory vehicle sales and use tax rates, DMV certificate of title fees, annual passenger registration fees, and total first-year out-of-pocket costs for private-party vehicle purchases across all 50 US states and Washington D.C.',
     url: 'https://cartaxhub.com/vehicle-tax-by-state',
@@ -53,7 +54,7 @@ export default function VehicleTaxByStatePage() {
       'title fees by state',
       'vehicle registration fees',
       'private party car purchase tax',
-      'car tax comparison 2026'
+      `car tax comparison ${SITE_DISPLAY_YEAR}`
     ],
     creator: {
       '@type': 'Organization',
@@ -62,7 +63,7 @@ export default function VehicleTaxByStatePage() {
     },
     license: 'https://creativecommons.org/licenses/by/4.0/',
     isAccessibleForFree: true,
-    temporalCoverage: '2026',
+    temporalCoverage: String(SITE_DISPLAY_YEAR),
     spatialCoverage: {
       '@type': 'Place',
       name: 'United States'
@@ -170,13 +171,13 @@ export default function VehicleTaxByStatePage() {
           <nav aria-label="Breadcrumb" className="mb-6">
             <ol className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
               <li>
-                <Link href="/" className="hover:text-indigo-600 dark:hover:text-indigo-400">
+                <Link href="/" className={BREADCRUMB_LINK_CLASS}>
                   Home
                 </Link>
               </li>
               <li>›</li>
               <li>
-                <Link href="/calculator" className="hover:text-indigo-600 dark:hover:text-indigo-400">
+                <Link href="/calculator" className={BREADCRUMB_LINK_CLASS}>
                   Calculators
                 </Link>
               </li>
@@ -191,28 +192,28 @@ export default function VehicleTaxByStatePage() {
           <header className="border-b border-slate-200/80 pb-8 dark:border-slate-800">
             <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50/80 px-3.5 py-1 text-xs font-semibold text-indigo-700 dark:border-indigo-900/60 dark:bg-indigo-950/40 dark:text-indigo-300">
               <span className="h-1.5 w-1.5 rounded-full bg-indigo-500 animate-pulse"></span>
-              <span>{`Verified ${lastVerifiedDate} • All 50 States + DC`}</span>
+              <span>{`Verified ${lastVerifiedDate} • All 50 states + DC`}</span>
             </div>
 
             <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl dark:text-white">
-              Vehicle Sales Tax by State: 2026 Comparison
+              Vehicle Sales Tax by State: {SITE_DISPLAY_YEAR} Comparison
             </h1>
 
             <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
-              Comparing private-party vehicle sales tax, DMV title certificate fees, and mandatory license tag registration across all 50 US states and Washington D.C. This benchmark study ranks every jurisdiction by total first-year out-of-pocket costs based on current 2026 statutory rates.
+              Comparing private-party vehicle sales tax, DMV title certificate fees, and mandatory license tag registration across all 50 US states and Washington D.C. This benchmark study ranks every jurisdiction by total first-year out-of-pocket costs based on current {SITE_DISPLAY_YEAR} statutory rates.
             </p>
           </header>
 
           {/* Section 2: Key Findings Callouts (3-4 stat cards computed at build time) */}
           <section className="mt-10" aria-labelledby="key-findings-heading">
             <h2 id="key-findings-heading" className="sr-only">
-              Key Findings &amp; Summary Statistics
+              Key findings &amp; summary statistics
             </h2>
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {/* Card 1: 0% Tax States */}
               <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-                <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                  Tax-Exempt Private Sales
+                <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                  Tax-exempt private sales
                 </span>
                 <p className="mt-2 text-3xl font-extrabold text-slate-900 dark:text-white">
                   {stats.zeroTaxCount} States
@@ -224,8 +225,8 @@ export default function VehicleTaxByStatePage() {
 
               {/* Card 2: Highest Tax Rate */}
               <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-                <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-                  Highest Statutory Rate
+                <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400">
+                  Highest statutory rate
                 </span>
                 <p className="mt-2 text-3xl font-extrabold text-slate-900 dark:text-white">
                   {stats.highestRateState.rateDisplay}
@@ -243,8 +244,8 @@ export default function VehicleTaxByStatePage() {
 
               {/* Card 3: Highest Title Fee */}
               <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-                <span className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
-                  Highest Title Fee
+                <span className="text-xs font-bold text-amber-700 dark:text-amber-400">
+                  Highest title fee
                 </span>
                 <p className="mt-2 text-3xl font-extrabold text-slate-900 dark:text-white">
                   {stats.highestTitleFeeState.feeDisplay}
@@ -262,8 +263,8 @@ export default function VehicleTaxByStatePage() {
 
               {/* Card 4: First-Year Cost Range */}
               <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-                  First-Year Cost Range
+                <span className="text-xs font-bold text-slate-600 dark:text-slate-300">
+                  First-year cost range
                 </span>
                 <p className="mt-2 text-3xl font-extrabold text-slate-900 dark:text-white">
                   {stats.cheapestState.totalDisplay} – {stats.mostExpensiveState.totalDisplay}
@@ -295,7 +296,7 @@ export default function VehicleTaxByStatePage() {
               </span>
               <div>
                 <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-2xl">
-                  States With No Statewide Vehicle Tax on Private Sales
+                  States with no statewide vehicle tax on private sales
                 </h2>
                 <p className="text-xs text-emerald-800 dark:text-emerald-300">
                   7 jurisdictions exempt casual or private-party vehicle transactions from state sales tax
@@ -317,7 +318,7 @@ export default function VehicleTaxByStatePage() {
                   <span className="font-semibold text-slate-900 dark:text-white">
                     {st.label}
                   </span>
-                  <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                  <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
                     0.00% Tax • View Fees →
                   </span>
                 </Link>
@@ -336,9 +337,9 @@ export default function VehicleTaxByStatePage() {
                 Complete Directory
               </span>
               <h2 id="all-calculators-grid" className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-                Individual State Car Tax Calculators
+                Individual state car tax calculators
               </h2>
-              <p className="mt-2 text-xs text-slate-500 sm:text-sm dark:text-slate-400">
+              <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
                 Explore dedicated statutory calculators for all 50 states + DC, featuring vehicle age adjustments, weight classes, and local tax rules:
               </p>
             </div>
@@ -357,7 +358,7 @@ export default function VehicleTaxByStatePage() {
                       <span className="font-bold text-slate-900 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-400">
                         {st.label}
                       </span>
-                      <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                      <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                         {st.rateDisplay}
                       </span>
                     </div>
@@ -379,7 +380,7 @@ export default function VehicleTaxByStatePage() {
                 Statutory Guidance
               </span>
               <h2 id="faq-heading" className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-                Frequently Asked Questions: Vehicle Tax by State
+                Frequently asked questions: vehicle tax by state
               </h2>
             </div>
 
@@ -409,7 +410,7 @@ export default function VehicleTaxByStatePage() {
               </span>
             </div>
             <h2 id="methodology-heading" className="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-              Comparative Ranking Methodology
+              Comparative ranking methodology
             </h2>
 
             <div className="mt-4 space-y-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
@@ -419,7 +420,7 @@ export default function VehicleTaxByStatePage() {
 
               <div className="rounded-2xl border border-slate-200/90 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40">
                 <h3 className="font-bold text-slate-900 dark:text-white">
-                  The Standard Vehicle Scenario
+                  The standard vehicle scenario
                 </h3>
                 <ul className="mt-2 grid grid-cols-1 gap-2 text-xs sm:grid-cols-2 sm:text-sm text-slate-700 dark:text-slate-300">
                   <li>• <strong>Purchase Price:</strong> $25,000.00 cash transaction</li>

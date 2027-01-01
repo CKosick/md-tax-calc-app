@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { BREADCRUMB_LINK_CLASS } from '@/lib/breadcrumb';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy | CarTaxHub',
@@ -19,10 +20,10 @@ export default function PrivacyPolicyPage() {
           aria-label="Breadcrumb"
           className="mb-6 flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400"
         >
-          <Link href="/" className="hover:text-indigo-600 dark:hover:text-indigo-400">
+          <Link href="/" className={BREADCRUMB_LINK_CLASS}>
             Home
           </Link>
-          <span className="text-slate-300 dark:text-slate-700">/</span>
+          <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">/</span>
           <span className="font-semibold text-slate-900 dark:text-white" aria-current="page">
             Privacy Policy
           </span>
@@ -31,13 +32,13 @@ export default function PrivacyPolicyPage() {
         {/* Header */}
         <header className="mb-10">
           <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50/80 px-3 py-1 text-xs font-semibold text-indigo-700 dark:border-indigo-900/60 dark:bg-indigo-950/40 dark:text-indigo-300">
-            <span>Transparency &amp; Consumer Privacy</span>
+            <span>Transparency &amp; consumer privacy</span>
           </div>
           <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
             Privacy Policy
           </h1>
           <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-            Last Updated: October 2026
+            Last Updated: December 2026
           </p>
         </header>
 
@@ -45,7 +46,7 @@ export default function PrivacyPolicyPage() {
         <div className="space-y-8 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-10 text-slate-700 dark:text-slate-300 leading-relaxed">
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-              1. Calculator Inputs and Data Storage
+              1. Calculator inputs and data storage
             </h2>
             <p className="text-sm sm:text-base">
               At CarTaxHub, we believe financial estimators should not require sacrificing personal privacy. All vehicle purchase prices, trade-in valuations, model years, weight classifications, and financing selections entered into our calculators are processed strictly inside your web browser using client-side JavaScript.
@@ -57,26 +58,26 @@ export default function PrivacyPolicyPage() {
 
           <section id="email-estimate-processor" className="space-y-3">
             <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-              2. Emailing Yourself an Estimate (Resend)
+              2. Emailing yourself an estimate (Resend)
             </h2>
             <p className="text-sm sm:text-base">
               If you use &quot;Email me this estimate&quot; on a calculator, we send the email address you enter and that estimate&apos;s details (the state, vehicle price, tax, fees, total, any locality you chose, and the link back to the estimate) to Resend, the email service that delivers the estimate to you for us.
             </p>
             <p className="text-sm sm:text-base">
-              Resend also keeps your address in our contact list there. We use that list only for follow-ups about the estimate you asked for. We do not send you marketing or newsletters unless you sign up for them separately, and we do not share your address with anyone beyond Resend as the processor. Nothing is sent unless you submit the form.
+              Resend also keeps your address in our contact list there. We keep it there only so the estimate you asked for can be sent and resent, and use it for nothing else. We do not send you marketing or newsletters unless you sign up for them separately, and we do not share your address with anyone beyond Resend as the processor. Nothing is sent unless you submit the form.
             </p>
           </section>
 
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-              3. Cookies and Tracking Technologies
+              3. Cookies and tracking technologies
             </h2>
             <p className="text-sm sm:text-base">
               CarTaxHub uses standard first-party and third-party cookies, web beacons, and similar tracking technologies to ensure site functionality and understand audience engagement.
             </p>
             <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-base">
               <li>
-                <strong>Functional Cookies:</strong> Used to maintain responsive preferences and navigation state while exploring state calculators.
+                <strong>Functional cookies:</strong> Used to maintain responsive preferences and navigation state while exploring state calculators.
               </li>
               <li>
                 <strong>Analytics:</strong> Aggregated, anonymous traffic analytics (Google Analytics, Cloudflare Web Analytics, and Vercel Analytics) to monitor page performance, visitor flow, and popular jurisdictional calculators. Cloudflare Web Analytics is cookieless and does not fingerprint visitors.
@@ -86,7 +87,7 @@ export default function PrivacyPolicyPage() {
 
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-              4. Affiliate Relationships &amp; Commercial Disclosures
+              4. Affiliate relationships &amp; commercial disclosures
             </h2>
             <p className="text-sm sm:text-base">
               CarTaxHub is supported in part through affiliate marketing relationships. When you click on outbound recommendation links or promotional banners on our site and make a purchase or request a quote, we may receive a commission or referral fee at zero additional cost to you.
@@ -121,7 +122,7 @@ export default function PrivacyPolicyPage() {
 
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-              6. Privacy Contact Information
+              6. Privacy contact information
             </h2>
             <p className="text-sm sm:text-base">
               If you have any questions or feedback regarding this Privacy Policy, our data handling practices, or cookie disclosures, please contact us by email:

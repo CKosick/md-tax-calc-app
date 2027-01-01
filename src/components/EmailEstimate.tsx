@@ -70,13 +70,14 @@ export function EmailEstimate({ rule, purchasePrice, inputs }: EmailEstimateProp
           <input
             id="email-estimate-input"
             type="email"
+            inputMode="email"
             name="email"
             required
             autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="block w-full min-h-[44px] rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-3 focus:ring-indigo-500/10 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            className="block w-full min-h-[44px] rounded-xl border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-3 focus:ring-indigo-500/10 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
           />
           <input
             type="text"
@@ -97,7 +98,7 @@ export function EmailEstimate({ rule, purchasePrice, inputs }: EmailEstimateProp
           </button>
         </div>
         <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-          We email you this estimate and keep your address only for follow-ups about it. No newsletter, and no
+          We email you this estimate. No newsletter, and no
           marketing unless you sign up for it separately.{' '}
           <Link href="/privacy" className="font-semibold text-indigo-600 hover:underline dark:text-indigo-400">
             Privacy

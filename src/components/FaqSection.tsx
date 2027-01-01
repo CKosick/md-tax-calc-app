@@ -22,7 +22,7 @@ export function FaqSection({ faqs, stateLabel = 'Maryland', heading, intro }: Fa
     <section aria-labelledby="faq-section-title" className="mt-16 border-t border-slate-200 pt-12 dark:border-slate-800">
       <div className="mb-8">
         <h2 id="faq-section-title" className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-          {heading ?? `Frequently Asked Questions: ${stateLabel} Vehicle Taxes & Fees`}
+          {heading ?? `Frequently asked questions: ${stateLabel} vehicle taxes & fees`}
         </h2>
         <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
           {intro ?? `Essential statutory answers regarding ${stateLabel} vehicle sales taxes, titling requirements, and registration fees.`}

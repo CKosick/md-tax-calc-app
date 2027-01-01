@@ -1,9 +1,10 @@
 export const LAST_VERIFIED_DATE = 'September 2026';
 
 /**
- * Year the statutory rates in stateRules.json were last verified. Drives the
- * "Verified for 2026" style badges. Change it only when the rates are re-verified,
- * never because the calendar rolled over.
+ * Calculation reference year: the comparison page measures vehicle age as this year minus the
+ * scenario model year (calculateVehicleCosts defaults to it too). It no longer drives any displayed
+ * year; those follow lastVerified (see displayYear.ts). Change it only by a ruling, never because
+ * the calendar rolled over.
  */
 export const RATES_VERIFIED_YEAR = 2026;
 

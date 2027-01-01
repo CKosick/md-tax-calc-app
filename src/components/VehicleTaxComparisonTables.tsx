@@ -17,6 +17,8 @@ type TaxRateSortField = 'rank' | 'state' | 'rate' | 'tax';
 type TitleFeeSortField = 'rank' | 'state' | 'title' | 'lien';
 type SortDirection = 'asc' | 'desc';
 
+const TAX_BASIS_WORDS: Record<string, string> = { price: 'Price', fairMarketValue: 'Fair market value', bookValue: 'Book value' };
+
 export function VehicleTaxComparisonTables({
   initialHeroRows,
   initialTaxRateRows,
@@ -152,15 +154,26 @@ export function VehicleTaxComparisonTables({
     URL.revokeObjectURL(url);
   };
 
+  // The sort state lives in aria-sort on the header cell (only the sorted column carries it, as
+  // ARIA 1.2 recommends) and in a visually hidden phrase on the sorted column's button, so the
+  // arrows are decoration.
+  const ariaSortFor = (active: boolean, dir: SortDirection): 'ascending' | 'descending' | undefined =>
+    active ? (dir === 'asc' ? 'ascending' : 'descending') : undefined;
+
   const renderSortArrow = (active: boolean, dir: SortDirection) => {
     if (!active) {
       return (
-        <span className="ml-1 text-slate-300 opacity-60 group-hover:opacity-100 dark:text-slate-600">
+        <span aria-hidden="true" className="ml-1 text-slate-300 opacity-60 group-hover:opacity-100 dark:text-slate-600">
           ↕
         </span>
       );
     }
-    return <span className="ml-1 text-indigo-600 dark:text-indigo-400">{dir === 'asc' ? '▲' : '▼'}</span>;
+    return (
+      <>
+        <span aria-hidden="true" className="ml-1 text-indigo-600 dark:text-indigo-400">{dir === 'asc' ? '▲' : '▼'}</span>
+        <span className="sr-only">{dir === 'asc' ? ', sorted ascending' : ', sorted descending'}</span>
+      </>
+    );
   };
 
   return (
@@ -170,12 +183,12 @@ export function VehicleTaxComparisonTables({
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b border-slate-200 pb-5 dark:border-slate-800">
           <div>
             <div className="inline-flex items-center gap-2 rounded-md bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
-              <span>Section 3: Comprehensive Rankings</span>
+              <span>Section 3: comprehensive rankings</span>
             </div>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-              Total First-Year Vehicle Cost by State
+              Total first-year vehicle cost by state
             </h2>
-            <p className="mt-1 text-xs text-slate-500 sm:text-sm dark:text-slate-400">
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               Ranked from cheapest to most expensive for a standard $25,000 passenger purchase (sales tax + title fee + 1-year registration). Click column headers to sort.
             </p>
           </div>
@@ -184,77 +197,77 @@ export function VehicleTaxComparisonTables({
             type="button"
             onClick={handleDownloadCsv}
             id="download-csv-btn"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900"
           >
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
             </svg>
-            <span>Download Dataset (CSV)</span>
+            <span>Download dataset (CSV)</span>
           </button>
         </div>
 
         <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm text-slate-600 dark:text-slate-300">
-              <thead className="border-b border-slate-200 bg-slate-50/80 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-400">
+              <thead className="border-b border-slate-200 bg-slate-50/80 text-xs font-semibold text-slate-600 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-400">
                 <tr>
-                  <th scope="col" className="px-4 py-3.5">
+                  <th scope="col" aria-sort={ariaSortFor(heroSortField === 'rank', heroSortDir)} className="px-4 py-3.5">
                     <button
                       type="button"
                       onClick={() => handleHeroSort('rank')}
-                      className="group inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
+                      className="group -my-3.5 inline-flex min-h-[44px] min-w-[44px] items-center hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
                       <span>Rank</span>
                       {renderSortArrow(heroSortField === 'rank', heroSortDir)}
                     </button>
                   </th>
-                  <th scope="col" className="px-4 py-3.5">
+                  <th scope="col" aria-sort={ariaSortFor(heroSortField === 'state', heroSortDir)} className="px-4 py-3.5">
                     <button
                       type="button"
                       onClick={() => handleHeroSort('state')}
-                      className="group inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
+                      className="group -my-3.5 inline-flex min-h-[44px] min-w-[44px] items-center hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
                       <span>State</span>
                       {renderSortArrow(heroSortField === 'state', heroSortDir)}
                     </button>
                   </th>
-                  <th scope="col" className="px-4 py-3.5 text-right">
+                  <th scope="col" aria-sort={ariaSortFor(heroSortField === 'rate', heroSortDir)} className="px-4 py-3.5 text-right">
                     <button
                       type="button"
                       onClick={() => handleHeroSort('rate')}
-                      className="group ml-auto inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
+                      className="group -my-3.5 ml-auto inline-flex min-h-[44px] min-w-[44px] items-center justify-end hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
-                      <span>Tax Rate</span>
+                      <span>Tax rate</span>
                       {renderSortArrow(heroSortField === 'rate', heroSortDir)}
                     </button>
                   </th>
-                  <th scope="col" className="px-4 py-3.5 text-right">
+                  <th scope="col" aria-sort={ariaSortFor(heroSortField === 'title', heroSortDir)} className="px-4 py-3.5 text-right">
                     <button
                       type="button"
                       onClick={() => handleHeroSort('title')}
-                      className="group ml-auto inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
+                      className="group -my-3.5 ml-auto inline-flex min-h-[44px] min-w-[44px] items-center justify-end hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
-                      <span>Title Fee</span>
+                      <span>Title fee</span>
                       {renderSortArrow(heroSortField === 'title', heroSortDir)}
                     </button>
                   </th>
-                  <th scope="col" className="px-4 py-3.5 text-right">
+                  <th scope="col" aria-sort={ariaSortFor(heroSortField === 'reg', heroSortDir)} className="px-4 py-3.5 text-right">
                     <button
                       type="button"
                       onClick={() => handleHeroSort('reg')}
-                      className="group ml-auto inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
+                      className="group -my-3.5 ml-auto inline-flex min-h-[44px] min-w-[44px] items-center justify-end hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
-                      <span>1-Yr Reg</span>
+                      <span>1-yr reg</span>
                       {renderSortArrow(heroSortField === 'reg', heroSortDir)}
                     </button>
                   </th>
-                  <th scope="col" className="px-4 py-3.5 text-right">
+                  <th scope="col" aria-sort={ariaSortFor(heroSortField === 'total', heroSortDir)} className="px-4 py-3.5 text-right">
                     <button
                       type="button"
                       onClick={() => handleHeroSort('total')}
-                      className="group ml-auto inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
+                      className="group -my-3.5 ml-auto inline-flex min-h-[44px] min-w-[44px] items-center justify-end hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
-                      <span>Total Cost</span>
+                      <span>Total cost</span>
                       {renderSortArrow(heroSortField === 'total', heroSortDir)}
                     </button>
                   </th>
@@ -276,7 +289,7 @@ export function VehicleTaxComparisonTables({
                       >
                         {row.label}
                       </Link>
-                      <span className="row-verified mt-0.5 block text-[11px] font-normal text-slate-500 dark:text-slate-400">
+                      <span className="row-verified mt-0.5 block text-xs font-normal text-slate-500 dark:text-slate-400">
                         Verified {row.lastVerified}
                       </span>
                     </td>
@@ -306,12 +319,12 @@ export function VehicleTaxComparisonTables({
       <section id="tax-rate-ranking" className="scroll-mt-12">
         <div className="border-b border-slate-200 pb-5 dark:border-slate-800">
           <div className="inline-flex items-center gap-2 rounded-md bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
-            <span>Section 4: Tax Rates</span>
+            <span>Section 4: tax rates</span>
           </div>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-            State Vehicle Sales &amp; Use Tax Rates (Ranked)
+            State vehicle sales &amp; use tax rates (ranked)
           </h2>
-          <p className="mt-1 text-xs text-slate-500 sm:text-sm dark:text-slate-400">
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Ranked by statutory state-level sales, excise, or use tax rate descending. Illinois utilizes statutory Form RUT-50 flat brackets and is categorized with its official flat schedule.
           </p>
         </div>
@@ -319,50 +332,50 @@ export function VehicleTaxComparisonTables({
         <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm text-slate-600 dark:text-slate-300">
-              <thead className="border-b border-slate-200 bg-slate-50/80 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-400">
+              <thead className="border-b border-slate-200 bg-slate-50/80 text-xs font-semibold text-slate-600 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-400">
                 <tr>
-                  <th scope="col" className="px-4 py-3.5">
+                  <th scope="col" aria-sort={ariaSortFor(rateSortField === 'rank', rateSortDir)} className="px-4 py-3.5">
                     <button
                       type="button"
                       onClick={() => handleRateSort('rank')}
-                      className="group inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
+                      className="group -my-3.5 inline-flex min-h-[44px] min-w-[44px] items-center hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
                       <span>Rank</span>
                       {renderSortArrow(rateSortField === 'rank', rateSortDir)}
                     </button>
                   </th>
-                  <th scope="col" className="px-4 py-3.5">
+                  <th scope="col" aria-sort={ariaSortFor(rateSortField === 'state', rateSortDir)} className="px-4 py-3.5">
                     <button
                       type="button"
                       onClick={() => handleRateSort('state')}
-                      className="group inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
+                      className="group -my-3.5 inline-flex min-h-[44px] min-w-[44px] items-center hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
                       <span>State</span>
                       {renderSortArrow(rateSortField === 'state', rateSortDir)}
                     </button>
                   </th>
-                  <th scope="col" className="px-4 py-3.5 text-right">
+                  <th scope="col" aria-sort={ariaSortFor(rateSortField === 'rate', rateSortDir)} className="px-4 py-3.5 text-right">
                     <button
                       type="button"
                       onClick={() => handleRateSort('rate')}
-                      className="group ml-auto inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
+                      className="group -my-3.5 ml-auto inline-flex min-h-[44px] min-w-[44px] items-center justify-end hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
-                      <span>Statutory Rate</span>
+                      <span>Statutory rate</span>
                       {renderSortArrow(rateSortField === 'rate', rateSortDir)}
                     </button>
                   </th>
-                  <th scope="col" className="px-4 py-3.5 text-right">
+                  <th scope="col" aria-sort={ariaSortFor(rateSortField === 'tax', rateSortDir)} className="px-4 py-3.5 text-right">
                     <button
                       type="button"
                       onClick={() => handleRateSort('tax')}
-                      className="group ml-auto inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
+                      className="group -my-3.5 ml-auto inline-flex min-h-[44px] min-w-[44px] items-center justify-end hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
-                      <span>Tax on $25,000 Purchase</span>
+                      <span>Tax on $25,000 purchase</span>
                       {renderSortArrow(rateSortField === 'tax', rateSortDir)}
                     </button>
                   </th>
                   <th scope="col" className="px-4 py-3.5 text-center">
-                    <span>Tax Basis</span>
+                    <span>Tax basis</span>
                   </th>
                 </tr>
               </thead>
@@ -382,7 +395,7 @@ export function VehicleTaxComparisonTables({
                       >
                         {row.label}
                       </Link>
-                      <span className="row-verified mt-0.5 block text-[11px] font-normal text-slate-500 dark:text-slate-400">
+                      <span className="row-verified mt-0.5 block text-xs font-normal text-slate-500 dark:text-slate-400">
                         Verified {row.lastVerified}
                       </span>
                     </td>
@@ -405,8 +418,8 @@ export function VehicleTaxComparisonTables({
                       )}
                     </td>
                     <td className="whitespace-nowrap px-4 py-3 text-center">
-                      <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 uppercase dark:bg-slate-800 dark:text-slate-400">
-                        {row.isFlatTable ? 'Flat Bracket' : row.taxBase}
+                      <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                        {row.isFlatTable ? 'Flat bracket' : TAX_BASIS_WORDS[row.taxBase] ?? row.taxBase}
                       </span>
                     </td>
                   </tr>
@@ -421,12 +434,12 @@ export function VehicleTaxComparisonTables({
       <section id="title-fee-ranking" className="scroll-mt-12">
         <div className="border-b border-slate-200 pb-5 dark:border-slate-800">
           <div className="inline-flex items-center gap-2 rounded-md bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
-            <span>Section 5: Title &amp; Admin Fees</span>
+            <span>Section 5: title &amp; admin fees</span>
           </div>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-            Certificate of Title Fees by State (Ranked)
+            Certificate of title fees by state (ranked)
           </h2>
-          <p className="mt-1 text-xs text-slate-500 sm:text-sm dark:text-slate-400">
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Mandatory title issuance fees charged by state DMVs and county tax collectors upon ownership transfer, ranked from highest to lowest.
           </p>
         </div>
@@ -434,50 +447,50 @@ export function VehicleTaxComparisonTables({
         <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm text-slate-600 dark:text-slate-300">
-              <thead className="border-b border-slate-200 bg-slate-50/80 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-400">
+              <thead className="border-b border-slate-200 bg-slate-50/80 text-xs font-semibold text-slate-600 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-400">
                 <tr>
-                  <th scope="col" className="px-4 py-3.5">
+                  <th scope="col" aria-sort={ariaSortFor(titleSortField === 'rank', titleSortDir)} className="px-4 py-3.5">
                     <button
                       type="button"
                       onClick={() => handleTitleSort('rank')}
-                      className="group inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
+                      className="group -my-3.5 inline-flex min-h-[44px] min-w-[44px] items-center hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
                       <span>Rank</span>
                       {renderSortArrow(titleSortField === 'rank', titleSortDir)}
                     </button>
                   </th>
-                  <th scope="col" className="px-4 py-3.5">
+                  <th scope="col" aria-sort={ariaSortFor(titleSortField === 'state', titleSortDir)} className="px-4 py-3.5">
                     <button
                       type="button"
                       onClick={() => handleTitleSort('state')}
-                      className="group inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
+                      className="group -my-3.5 inline-flex min-h-[44px] min-w-[44px] items-center hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
                       <span>State</span>
                       {renderSortArrow(titleSortField === 'state', titleSortDir)}
                     </button>
                   </th>
-                  <th scope="col" className="px-4 py-3.5 text-right">
+                  <th scope="col" aria-sort={ariaSortFor(titleSortField === 'title', titleSortDir)} className="px-4 py-3.5 text-right">
                     <button
                       type="button"
                       onClick={() => handleTitleSort('title')}
-                      className="group ml-auto inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
+                      className="group -my-3.5 ml-auto inline-flex min-h-[44px] min-w-[44px] items-center justify-end hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
-                      <span>Certificate of Title Fee</span>
+                      <span>Certificate of title fee</span>
                       {renderSortArrow(titleSortField === 'title', titleSortDir)}
                     </button>
                   </th>
-                  <th scope="col" className="px-4 py-3.5 text-right">
+                  <th scope="col" aria-sort={ariaSortFor(titleSortField === 'lien', titleSortDir)} className="px-4 py-3.5 text-right">
                     <button
                       type="button"
                       onClick={() => handleTitleSort('lien')}
-                      className="group ml-auto inline-flex items-center hover:text-indigo-600 dark:hover:text-indigo-400"
+                      className="group -my-3.5 ml-auto inline-flex min-h-[44px] min-w-[44px] items-center justify-end hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
-                      <span>Lien Filing Fee (If Financed)</span>
+                      <span>Lien filing fee (if financed)</span>
                       {renderSortArrow(titleSortField === 'lien', titleSortDir)}
                     </button>
                   </th>
                   <th scope="col" className="px-4 py-3.5 text-right">
-                    <span>1-Year Tag Registration</span>
+                    <span>1-year tag registration</span>
                   </th>
                 </tr>
               </thead>
@@ -497,7 +510,7 @@ export function VehicleTaxComparisonTables({
                       >
                         {row.label}
                       </Link>
-                      <span className="row-verified mt-0.5 block text-[11px] font-normal text-slate-500 dark:text-slate-400">
+                      <span className="row-verified mt-0.5 block text-xs font-normal text-slate-500 dark:text-slate-400">
                         Verified {row.lastVerified}
                       </span>
                     </td>

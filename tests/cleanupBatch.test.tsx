@@ -77,6 +77,7 @@ describe('Vehicle age never displays as negative', () => {
   it('calculator in 2027: presets, age label, and rates badge', () => {
     useSystemDate('2027-03-01T12:00:00');
     const { container } = render(<Calculator initialRule={mdRule} />);
+    fireEvent.click(screen.getByRole('button', { name: /refine your estimate/i })); // the secondary fields sit in the Refine section (2026-11-29)
 
     for (const yr of [2025, 2022, 2020, 2018, 2016]) {
       expect(screen.getByRole('button', { name: String(yr) })).toBeDefined();
@@ -85,8 +86,9 @@ describe('Vehicle age never displays as negative', () => {
     // Default model year is the 7-year-old preset
     expect(screen.getByDisplayValue('2020')).toBeDefined();
     expect(container.textContent).toContain('7 years old');
-    // Rates badge still reflects the verified rates year
-    expect(container.textContent).toContain(`Verified for ${RATES_VERIFIED_YEAR} Maryland`);
+    // Rates badge still reflects the month the state was verified, not the current year
+    expect(container.textContent).toContain(`Maryland rates last verified: ${mdRule.lastVerified}`);
+    expect(container.textContent).not.toContain('2027 Maryland');
 
     fireEvent.change(screen.getByLabelText(/Vehicle Model Year/i), { target: { value: '2028' } });
     expect(container.textContent).toContain('Next model year');

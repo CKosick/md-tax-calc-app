@@ -29,16 +29,16 @@ const page = (key: string) => {
 afterEach(() => cleanup());
 
 describe('New Mexico registration (NMSA 66-6-2, Laws 2026, chapter 4)', () => {
-  it('uses the July 1, 2026 fee for a vehicle over 3,000 lbs, plus the $1.50 tire fee', () => {
-    expect(calc('new-mexico', { vehicleYear: 2026 }).registrationTotal).toBe(71.5);
-    expect(calc('new-mexico', { vehicleYear: 2022 }).registrationTotal).toBe(71.5);
-    expect(calc('new-mexico', { vehicleYear: 2021 }).registrationTotal).toBe(57.75);
-    expect(calc('new-mexico', { vehicleType: 'motorcycle' }).registrationTotal).toBe(15);
+  it('uses the July 1, 2026 fee for a vehicle over 3,000 lbs, plus the MVD Fee Manual fees ($6 in all)', () => {
+    expect(calc('new-mexico', { vehicleYear: 2026 }).registrationTotal).toBe(76);
+    expect(calc('new-mexico', { vehicleYear: 2022 }).registrationTotal).toBe(76);
+    expect(calc('new-mexico', { vehicleYear: 2021 }).registrationTotal).toBe(62.25);
+    expect(calc('new-mexico', { vehicleType: 'motorcycle' }).registrationTotal).toBe(23.5);
   });
 
   it('shows the lighter classes and no longer says $34', () => {
     const text = page('new-mexico');
-    for (const fact of ['$56.25', '$48.75', '$38.75', '$33.75', '$26.25', '$1.50 tire recycling fee']) expect(text).toContain(fact);
+    for (const fact of ['$70 or $56.25', '$76', '$62.25', '$54.75', '$44.75', '$39.75', '$32.25', '$1.50 tire recycling fee', '$23.50']) expect(text).toContain(fact);
     expect(text).not.toContain('$34');
   });
 
@@ -60,28 +60,28 @@ describe('New Hampshire EV fee by weight (RSA 261:141-c)', () => {
 describe('Kansas sold vehicle wording (K.S.A. 79-3697)', () => {
   it('names a sold vehicle on the form, FAQ, and breakdown', () => {
     const text = page('kansas');
-    for (const fact of ['Trade-in or Sold Vehicle Value', 'a used vehicle you sell instead of trading in', 'Can a trade-in or a vehicle I sold lower the tax']) expect(text).toContain(fact);
+    for (const fact of ['Trade-in or sold vehicle value', 'a used vehicle you sell instead of trading in', 'Can a trade-in or a vehicle I sold lower the tax']) expect(text).toContain(fact);
     expect(text).not.toContain('Can I deduct my trade-in');
   });
 
   it('names a sold vehicle when the credit is applied', () => {
     render(<Calculator initialRule={rule('kansas')} />);
-    fireEvent.change(screen.getByLabelText(/Trade-in or Sold Vehicle Value/i), { target: { value: '5000' } });
-    expect(document.body.textContent).toContain('Trade-in or Sold Vehicle Credit Applied');
+    fireEvent.change(screen.getByLabelText(/Trade-in or sold vehicle value/i), { target: { value: '5000' } });
+    expect(document.body.textContent).toContain('Trade-in or sold vehicle credit applied');
   });
 
   it('other states keep the trade-in wording', () => {
-    expect(page('missouri')).toContain('Trade-in Value');
-    expect(page('missouri')).not.toContain('Sold Vehicle Value');
+    expect(page('missouri')).toContain('Trade-in value');
+    expect(page('missouri')).not.toContain('sold vehicle value');
     expect(calc('new-mexico', { tradeInValue: 5000 }).itemizedList[0].description).toContain('$5,000 trade-in credit');
   });
 });
 
 describe('North Dakota electric motorcycles (N.D.C.C. 39-04-19.2)', () => {
-  it('discloses the $20 fee and leaves it out of the estimate', () => {
-    expect(page('north-dakota')).toContain('Electric motorcycles also pay a $20 road use fee');
+  it('charges an electric motorcycle the $20 fee, as NDDOT confirmed on November 9, 2026', () => {
+    expect(page('north-dakota')).toContain('An electric motorcycle pays a $20 road use fee each year in place of the $120');
     const moto = { vehicleType: 'motorcycle' as const };
-    expect(calc('north-dakota', { ...moto, fuelType: 'ev' }).registrationTotal).toBe(20);
+    expect(calc('north-dakota', { ...moto, fuelType: 'ev' }).registrationTotal).toBe(calc('north-dakota', moto).registrationTotal + 20);
     expect(calc('north-dakota', { fuelType: 'ev' }).registrationTotal).toBe(calc('north-dakota').registrationTotal + 120);
   });
 });

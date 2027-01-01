@@ -1,6 +1,7 @@
 import { CalculatorInputs, CostBreakdown, StateRule } from './types';
 import { RATES_VERIFIED_YEAR } from './constants';
 import { ratePercent } from './formatters';
+import { getEffectiveTerm, getHorsepowerTier } from './shareParams';
 
 /**
  * Annual registration by original list price (Michigan brackets, Minnesota fixed + rate), reduced
@@ -208,16 +209,43 @@ export function calculateVehicleCosts(
     exciseTax = Math.round((exciseTax + excessTax) * 100) / 100;
     extraTaxParts.push(`${ratePercent(excess.rate)}% luxury tax above $${excess.threshold.toLocaleString()} ($${excessTax.toFixed(2)})`);
   }
+  const addOn = rule.flatTaxAddOn;
+  if (addOn && price > 0 && !rule.flatTaxTable && !olderFlatTaxApplied) {
+    exciseTax = Math.round((exciseTax + addOn.amount) * 100) / 100;
+    extraTaxParts.push(`the $${addOn.amount} ${addOn.label}`);
+  }
+  // No state tax once the vehicle reaches a given model year of age (Mississippi casual sales tax:
+  // 10 or more model years old). The model year counts as year 1, as in the registration rules.
+  const ageExempt = rule.taxExemptFromModelYear;
+  // A price ceiling narrows it further (South Dakota: 11 or more model years old and $2,500 or less before trade-in)
+  if (
+    ageExempt &&
+    !rule.flatTaxTable &&
+    vehicleAge + 1 >= ageExempt.year &&
+    (ageExempt.maxPrice === undefined || price <= ageExempt.maxPrice)
+  ) {
+    exciseTax = 0;
+    extraTaxParts.length = 0;
+    specialTaxDetail = ageExempt.label;
+  }
   const extraTaxDetail = extraTaxParts.length > 0 ? ` (includes ${extraTaxParts.join(' and ')})` : '';
 
   // 2. Title Certificate Fee
-  const titleFee = rule.titleFee;
+  // No title for older vehicles (New Hampshire: model year 1999 or older; Maine: over 25 model years old)
+  const titleExempt = rule.titleExempt;
+  const titleExemptApplied = Boolean(
+    titleExempt &&
+      ((titleExempt.throughModelYear !== undefined && inputs.vehicleYear <= titleExempt.throughModelYear) ||
+        (titleExempt.fromRegistrationYear !== undefined && vehicleAge + 1 >= titleExempt.fromRegistrationYear))
+  );
+  const titleFee = titleExemptApplied ? 0 : rule.titleFee;
 
   // 3. Lien Filing Fee (only applied if financed)
   const lienFilingFee = inputs.isFinanced ? rule.lienFilingFee : 0;
 
   // 4. Registration & Tag Fee
-  const term = inputs.registrationTerm;
+  // A motorcycle uses its own registration period where the state sets one
+  const term = getEffectiveTerm(rule, inputs);
   let baseRegistrationFee = 0;
 
   // The registration year counts the model year as year 1 (Oklahoma, Michigan, Minnesota)
@@ -255,6 +283,9 @@ export function calculateVehicleCosts(
     } else if (typeof motoRule === 'number') {
       baseRegistrationFee = term === 1 ? motoRule / 2 : motoRule;
     }
+  } else if (rule.registration.horsepowerTiers) {
+    // Taxable horsepower states (Missouri): the chosen tier, or the electric tier for an EV
+    baseRegistrationFee = Math.round((getHorsepowerTier(rule, inputs)?.fee ?? 0) * term * 100) / 100;
   } else if (rule.registration.passengerWeightChart) {
     // Weight chart states (New York): look up the entered weight, or the chart's default
     const chart = rule.registration.passengerWeightChart;
@@ -314,13 +345,31 @@ export function calculateVehicleCosts(
 
   // EV / PHEV surcharges (if state levies annual surcharge)
   let evSurcharge = 0;
-  if (rule.registration.evSurchargePassengerOnly && inputs.vehicleType === 'motorcycle') {
-    evSurcharge = 0;
-  } else if (inputs.fuelType === 'ev' && rule.registration.evSurchargeAnnual) {
-    evSurcharge = rule.registration.evSurchargeAnnual * term;
-  } else if (inputs.fuelType === 'phev' && rule.registration.phevSurchargeAnnual) {
-    evSurcharge = rule.registration.phevSurchargeAnnual * term;
+  const carFuelFee =
+    inputs.fuelType === 'ev' ? rule.registration.evSurchargeAnnual : inputs.fuelType === 'phev' ? rule.registration.phevSurchargeAnnual : undefined;
+  const motorcycleFuelFee =
+    inputs.vehicleType === 'motorcycle' && (inputs.fuelType === 'ev' || inputs.fuelType === 'phev')
+      ? rule.registration.motorcycleFuelFees?.[inputs.fuelType]
+      : undefined;
+  if (motorcycleFuelFee?.outcome === 'excluded') {
+    if (motorcycleFuelFee.baseAnnual !== undefined) baseRegistrationFee = motorcycleFuelFee.baseAnnual * term;
+  } else if (motorcycleFuelFee?.outcome === 'charged') {
+    evSurcharge = (motorcycleFuelFee.amount ?? carFuelFee ?? 0) * term;
+  } else if (motorcycleFuelFee?.outcome !== 'silent' && carFuelFee) {
+    evSurcharge = carFuelFee * term;
   }
+
+  // Reduced rate for older vehicles, applied to the base fee after the weight or engine tier
+  // (South Dakota: 70% at 10 or more model years old, SDCL 32-5-30). Not applied to EV fees.
+  const olderRate = rule.registration.olderVehicleRate;
+  const olderRateApplied = Boolean(olderRate && registrationYear >= olderRate.fromRegistrationYear);
+  if (olderRate && olderRateApplied) {
+    baseRegistrationFee = Math.round(baseRegistrationFee * olderRate.multiplier * 100) / 100;
+  }
+
+  // Flat state fees collected with every registration (South Dakota: technology, solid waste, Highway Patrol)
+  const flatFees = rule.registration.flatFeesAnnual;
+  const flatRegistrationFees = flatFees ? flatFees.amount * term : 0;
 
   // Value-based registration fees (California): estimated from the purchase price, which becomes
   // the vehicle's value for these fees when a registered vehicle is transferred. Skipped at $0.
@@ -337,13 +386,16 @@ export function calculateVehicleCosts(
 
   // Yearly list-price tax paid with the registration (Indiana excise, Colorado specific ownership tax)
   let annualValueTax = 0;
-  if (annualTaxSpec && inputs.vehicleType === 'passenger') {
+  if (
+    annualTaxSpec &&
+    (inputs.vehicleType === 'passenger' || (inputs.vehicleType === 'motorcycle' && annualTaxSpec.appliesToMotorcycles))
+  ) {
     listPriceUsed = hasEnteredListPrice ? enteredListPrice : annualTaxSpec.defaultListPrice;
     annualValueTax = Math.round(listPriceAnnualTaxFor(annualTaxSpec, listPriceUsed, registrationYear) * term * 100) / 100;
   }
 
   const registrationTotal =
-    Math.round((baseRegistrationFee + evSurcharge + vehicleLicenseFee + transportationImprovementFee + annualValueTax) * 100) / 100;
+    Math.round((baseRegistrationFee + evSurcharge + vehicleLicenseFee + transportationImprovementFee + annualValueTax + flatRegistrationFees) * 100) / 100;
 
   // 5. Local Tax & Total First-Year Out-Of-Pocket Cost
   // A chosen locality (Pennsylvania) fixes the local rate, so the result is one total, not a range
@@ -479,17 +531,19 @@ export function calculateVehicleCosts(
   // 3. Lien filing fee
   // 4. Registration/tag fee
   // 5. Total first-year cost
-  const taxLineName = rule.taxLineName ?? 'Sales / Excise Tax';
+  // The tax name is sentence case on its own ("Sales tax"); inside "Vehicle ..." its first letter is lower case
+  const taxLineName = rule.taxLineName ?? 'Sales / excise tax';
+  const taxLineInLabel = taxLineName.charAt(0).toLowerCase() + taxLineName.slice(1);
   const itemizedList = [
     {
       id: 'excise-tax',
       label: locality
-        ? `Vehicle ${taxLineName} (${Number(((effectiveRate + locality.localRate) * 100).toFixed(3))}% in ${locality.label})`
+        ? `Vehicle ${taxLineInLabel} (${Number(((effectiveRate + locality.localRate) * 100).toFixed(3))}% in ${locality.label})`
         : hasLocalTax
-        ? `Vehicle ${taxLineName} (${rateLabel} State + Local Range)`
+        ? `Vehicle ${taxLineInLabel} (${rateLabel} state + local range)`
         : rule.flatTaxTable
-        ? `${rule.label} Vehicle Use Tax (Form RUT-50 Table)`
-        : `Vehicle ${taxLineName} (${rateLabel})`,
+        ? `${rule.label} Vehicle Use Tax (Form RUT-50 table)`
+        : `Vehicle ${taxLineInLabel} (${rateLabel})`,
       amount: exciseTax,
       amountMax: combinedTaxMax,
       amountRangeFormatted: hasLocalTax && combinedTaxMin !== undefined && combinedTaxMax !== undefined
@@ -499,13 +553,15 @@ export function calculateVehicleCosts(
     },
     {
       id: 'title-fee',
-      label: 'Certificate of Title Fee',
+      label: 'Certificate of title fee',
       amount: titleFee,
-      description: 'Standard state certificate of title issuance'
+      description: titleExemptApplied
+        ? `No title for this model year in ${rule.label}`
+        : 'Standard state certificate of title issuance'
     },
     {
       id: 'lien-filing-fee',
-      label: 'Lien / Security Filing Fee',
+      label: 'Lien / security filing fee',
       amount: lienFilingFee,
       description: inputs.isFinanced
         ? 'Required when financing purchase through a lender'
@@ -513,13 +569,14 @@ export function calculateVehicleCosts(
     },
     {
       id: 'registration-fee',
-      label: `Registration & Tags (${term}-Year Term)`,
+      label: `Registration & tags (${term}-year term)`,
       amount: registrationTotal,
       description:
         [
-          vehicleLicenseFee > 0 || transportationImprovementFee > 0 || evSurcharge > 0 || annualValueTax > 0
-            ? `Base tag fee ($${baseRegistrationFee.toFixed(2)})`
+          vehicleLicenseFee > 0 || transportationImprovementFee > 0 || evSurcharge > 0 || annualValueTax > 0 || flatRegistrationFees > 0
+            ? `Base tag fee ($${baseRegistrationFee.toFixed(2)}${olderRateApplied && olderRate ? `, ${olderRate.label}` : ''})`
             : `${rule.label} license plates and tag registration`,
+          flatRegistrationFees > 0 && flatFees ? `${flatFees.label} ($${flatRegistrationFees.toFixed(2)})` : '',
           evSurcharge > 0 ? `EV/PHEV surcharge ($${evSurcharge.toFixed(2)})` : '',
           vehicleLicenseFee > 0
             ? `vehicle license fee ($${vehicleLicenseFee.toFixed(2)}, ${ratePercent(valueFees?.licenseFeeRate ?? 0)}% of price)`
@@ -536,7 +593,7 @@ export function calculateVehicleCosts(
       ? [
           {
             id: 'initial-registration-fee',
-            label: 'Initial Registration Fee',
+            label: 'Initial registration fee',
             amount: initialRegistrationFee,
             description: 'One-time fee when you have no plate of your own to transfer'
           }
@@ -546,7 +603,7 @@ export function calculateVehicleCosts(
       ? [
           {
             id: 'new-plate-fee',
-            label: needsNewPlate ? 'New License Plate' : 'Plate Transfer Fee',
+            label: needsNewPlate ? 'New license plate' : 'Plate transfer fee',
             amount: newPlateFee,
             description: needsNewPlate
               ? 'New metal plate when you have no plate to transfer'
@@ -556,7 +613,7 @@ export function calculateVehicleCosts(
       : []),
     {
       id: 'total-cost',
-      label: 'Total First-Year Out-of-Pocket Cost',
+      label: 'Total first-year out-of-pocket cost',
       amount: totalFirstYearCost,
       amountMax: totalFirstYearCostMax,
       amountRangeFormatted: hasLocalTax && totalFirstYearCostMin !== undefined && totalFirstYearCostMax !== undefined

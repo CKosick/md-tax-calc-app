@@ -51,8 +51,8 @@ describe('VehicleInputForm Interactive Testing', () => {
       />
     );
 
-    expect(screen.getByText(/Vehicle & Transaction Details/i)).toBeDefined();
-    expect(screen.getByText(/Enter purchase information to calculate true out-of-pocket costs in Maryland\./i)).toBeDefined();
+    expect(screen.getByText(/Vehicle & transaction details/)).toBeDefined();
+    expect(screen.getByText(/Enter purchase information to estimate your out-of-pocket costs in Maryland\./i)).toBeDefined();
     expect(screen.getByDisplayValue('15000')).toBeDefined();
     expect(screen.getByDisplayValue('2019')).toBeDefined();
   });
@@ -174,6 +174,7 @@ describe('VehicleInputForm Interactive Testing', () => {
       })
     );
 
+    fireEvent.click(screen.getByRole('button', { name: /refine your estimate/i })); // the secondary fields sit in the Refine section (2026-11-29)
     const newestPreset = getModelYearPresets(getCalculationYear())[0];
     const yearChip = screen.getByRole('button', { name: String(newestPreset) });
     fireEvent.click(yearChip);
@@ -196,6 +197,7 @@ describe('VehicleInputForm Interactive Testing', () => {
       />
     );
 
+    fireEvent.click(screen.getByRole('button', { name: /refine your estimate/i })); // the secondary fields sit in the Refine section (2026-11-29)
     const term1Btn = screen.getByRole('button', { name: /1-Year Term/i });
     fireEvent.click(term1Btn);
 

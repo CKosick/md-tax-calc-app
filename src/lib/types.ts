@@ -8,8 +8,28 @@ export type FuelType = 'gasoline' | 'ev' | 'phev';
 export type RegistrationTerm = 1 | 2 | 3;
 export type TaxBaseType = 'price' | 'fairMarketValue' | 'bookValue';
 
+/**
+ * A motorcycle's treatment under a state's EV or plug-in hybrid fee.
+ * - excluded: the law leaves motorcycles out, so nothing is added. baseAnnual replaces the yearly
+ *   motorcycle registration where the state sets another one for this fuel (South Dakota, Vermont).
+ * - charged: the yearly amount added, or the car amount if amount is left out (Indiana).
+ * - silent: the state's sources do not say, so nothing is added and the page discloses it.
+ */
+export type MotorcycleFuelFee =
+  | { outcome: 'excluded'; baseAnnual?: number }
+  | { outcome: 'charged'; amount?: number }
+  | { outcome: 'silent' };
+
 export interface StateRegistrationRules {
   terms: number[];
+  /** Registration periods for a motorcycle when they differ from a car's (Massachusetts [1], Wisconsin [2]). */
+  motorcycleTerms?: number[];
+  /**
+   * Passenger registration by taxable horsepower (Missouri). Fees are per year and include any
+   * per-year processing fee; the form offers a selector, defaultTierId is used when none is chosen,
+   * and evTierId (if set) applies to an electric vehicle regardless of the selection.
+   */
+  horsepowerTiers?: { tiers: { id: string; label: string; fee: number }[]; defaultTierId: string; evTierId?: string };
   passenger: {
     under3500lbs?: number | Record<string, number>;
     '3501to3700lbs'?: number | Record<string, number>;
@@ -20,8 +40,13 @@ export interface StateRegistrationRules {
   motorcycle: number | Record<string, number>;
   evSurchargeAnnual?: number;
   phevSurchargeAnnual?: number;
-  /** The EV and plug-in hybrid fees above are for passenger vehicles only (North Dakota, whose electric motorcycle fee is disclosed, not charged). */
-  evSurchargePassengerOnly?: boolean;
+  /**
+   * What a motorcycle pays in place of the EV and plug-in hybrid fees above. Every state with one of
+   * those fees sets this for each fee it has (tests/motorcycleEvFees.test.tsx enforces it).
+   */
+  motorcycleFuelFees?: { ev?: MotorcycleFuelFee; phev?: MotorcycleFuelFee };
+  /** No EV or plug-in hybrid fee was found but none is confirmed either: the form shows "Not in estimate" instead of "$0 state fee". */
+  fuelFeesUnverified?: boolean;
   /**
    * Weight (lbs) separating the two passenger tiers for states priced as under3700lbs / over3700lbs.
    * Defaults to 3,700; Virginia splits at 4,000. Only the form labels use it.
@@ -32,6 +57,13 @@ export interface StateRegistrationRules {
    * when the model year is within 2 years). Applies when the vehicle's age is at most withinYears.
    */
   recentModelYearExtra?: { withinYears: number; annualFee: number };
+  /**
+   * Reduced base registration from a model year of age on, counting the model year as year 1, applied
+   * after the weight or engine tier and before EV fees (South Dakota: 70% at 10 or more model years old).
+   */
+  olderVehicleRate?: { fromRegistrationYear: number; multiplier: number; label: string };
+  /** Flat state fees added to every registration, per year of the term (South Dakota: $2 + $1 + $1). */
+  flatFeesAnnual?: { amount: number; label: string };
   /**
    * Passenger fee chart by vehicle weight (New York). When present it replaces the weight
    * classes: the form asks for the weight in lbs and the first tier whose maxLbs is at or above
@@ -115,6 +147,8 @@ export interface StateRegistrationRules {
     minAmount?: number;
     /** Whole dollars (Iowa Code 321.110). */
     roundToDollar?: boolean;
+    /** Also charged on motorcycles, from the same list price input (Wyoming county fee, W.S. 31-3-101(a)(i)). */
+    appliesToMotorcycles?: boolean;
   };
   valueBasedFees?: {
     /** Annual license fee as a share of value (California VLF: 0.0065). */
@@ -157,7 +191,7 @@ export interface StateRule {
   label: string;
   slug: string;
   /**
-   * Name of the tax on the sale in the results, when the default "Sales / Excise Tax" would mislead
+   * Name of the tax on the sale in the results, when the default "Sales / excise tax" would mislead
    * (Indiana: the vehicle excise tax is a separate yearly charge, so this line is "Sales Tax").
    */
   taxLineName?: string;
@@ -193,6 +227,23 @@ export interface StateRule {
    * (Washington luxury motor vehicle tax: 8% above $102,000).
    */
   luxuryExcessTax?: { threshold: number; rate: number };
+  /**
+   * A flat amount added to the state tax on every purchase with a price (Iowa fee for new
+   * registration: $10 plus 5%, Iowa Code 321.105A). Not added when the price is $0 (a gift).
+   */
+  flatTaxAddOn?: { amount: number; label: string };
+  /**
+   * No state tax from this model year of age on, counting the model year as year 1
+   * (Mississippi casual sales tax: none at 10 or more model years old). label explains the $0.
+   * maxPrice adds a price ceiling before trade-in (South Dakota: $2,500 at 11 or more model years old).
+   */
+  taxExemptFromModelYear?: { year: number; label: string; maxPrice?: number };
+  /**
+   * No title fee for older vehicles the state does not title: a fixed model year and older
+   * (New Hampshire: 1999), or from a model year of age on, counting the model year as year 1
+   * (Maine: 26, so vehicles 25 model years old or newer pay).
+   */
+  titleExempt?: { throughModelYear?: number; fromRegistrationYear?: number };
   /** Flat tax in place of the rate for older, low-priced vehicles (Minnesota: $10). */
   olderVehicleFlatTax?: { minAge: number; maxPrice: number; tax: number };
   luxuryTaxThreshold?: number | null;
@@ -271,6 +322,8 @@ export interface CalculatorInputs {
   listPrice?: number;
   /** True when the buyer has a plate of their own to transfer (states with newPlateFees). */
   hasPlateToTransfer?: boolean;
+  /** Chosen taxable horsepower tier id (states with horsepowerTiers). */
+  horsepowerTier?: string;
 }
 
 export interface ItemizedCostItem {

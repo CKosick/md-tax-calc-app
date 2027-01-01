@@ -48,7 +48,7 @@ describe('Washington re-check', () => {
     const transfer = calc(wa, { hasPlateToTransfer: true });
     expect(transfer.newPlateFee).toBe(10);
     expect(transfer.plateTransferred).toBe(true);
-    expect(transfer.itemizedList.find((i) => i.id === 'new-plate-fee')?.label).toBe('Plate Transfer Fee');
+    expect(transfer.itemizedList.find((i) => i.id === 'new-plate-fee')?.label).toBe('Plate transfer fee');
     expect(calc(wa, { fuelType: 'ev' }).registrationTotal).toBe(307.75);
     expect(calc(wa, { fuelType: 'phev' }).registrationTotal).toBe(157.75);
   });
@@ -136,7 +136,7 @@ describe('Tennessee re-check', () => {
 describe('Batch 8 source repair', () => {
   it('no hidden links remain for the three states, each has a repaired entry and verified sources', () => {
     for (const key of ['washington', 'arizona', 'tennessee']) {
-      expect(sourceLinkStatus.hidden.some((h) => h.state === key)).toBe(false);
+      expect((sourceLinkStatus.hidden as { state: string; url: string; finding: string }[]).some((h) => h.state === key)).toBe(false);
       expect(sourceLinkStatus.repaired.some((r) => r.state === key)).toBe(true);
       expect(rules[key].lastVerified).toBe('October 2026');
       expect(rules[key].sources.length).toBeGreaterThanOrEqual(5);

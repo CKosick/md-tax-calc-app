@@ -9,6 +9,7 @@ import { getStateOptions } from '@/lib/stateOptions';
 import { isEmailEstimateEnabled } from '@/lib/emailEstimate';
 import { FaqSection } from '@/components/FaqSection';
 import { resolvePartnerHrefs } from '@/lib/partnerLinks';
+import { BREADCRUMB_LINK_CLASS } from '@/lib/breadcrumb';
 
 const rules = stateRulesData as StateRulesConfig;
 
@@ -78,14 +79,14 @@ export default async function GuidePage({ params }: PageProps) {
               aria-label="Breadcrumb"
               className="mb-6 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400"
             >
-              <Link href="/" className="hover:text-indigo-600 dark:hover:text-indigo-400">
+              <Link href="/" className={BREADCRUMB_LINK_CLASS}>
                 Home
               </Link>
-              <span className="text-slate-300 dark:text-slate-700">/</span>
-              <Link href="/guides" className="hover:text-indigo-600 dark:hover:text-indigo-400">
+              <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">/</span>
+              <Link href="/guides" className={BREADCRUMB_LINK_CLASS}>
                 Guides
               </Link>
-              <span className="text-slate-300 dark:text-slate-700">/</span>
+              <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">/</span>
               <span className="font-semibold text-slate-900 dark:text-white" aria-current="page">
                 {guide.shortTitle}
               </span>
@@ -94,7 +95,7 @@ export default async function GuidePage({ params }: PageProps) {
             {/* Header */}
             <header className="mb-8">
               <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50/80 px-3 py-1 text-xs font-semibold text-indigo-700 dark:border-indigo-900/60 dark:bg-indigo-950/40 dark:text-indigo-300">
-                <span>{rule.label} Guide</span>
+                <span>{rule.label} guide</span>
               </div>
               <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
                 {guide.title}

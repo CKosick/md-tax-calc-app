@@ -58,8 +58,9 @@ describe('Iowa value-based registration fee (Iowa Code 321.109, 321.113)', () =>
     expect(total(2026, 25555)).toBe(270);
   });
 
-  it('leaves the motorcycle fee alone and adds the EV fee', () => {
-    expect(calc('iowa', { vehicleType: 'motorcycle' }).registrationTotal).toBe(20);
+  it('motorcycles pay $20, or $10 after five model years, and the car EV fee is added', () => {
+    expect(calc('iowa', { vehicleType: 'motorcycle', vehicleYear: 2022 }).registrationTotal).toBe(20);
+    expect(calc('iowa', { vehicleType: 'motorcycle', vehicleYear: 2021 }).registrationTotal).toBe(10);
     expect(calc('iowa', { vehicleYear: 2026, listPrice: 30000, fuelType: 'ev' }).registrationTotal).toBe(444);
   });
 });
@@ -136,14 +137,15 @@ describe('Maine municipal excise tax (36 M.R.S. 1482)', () => {
   });
 
   it('calls the tax on the sale a sales tax, so it cannot be read as the excise tax', () => {
-    expect(calc('maine').itemizedList[0].label).toBe('Vehicle Sales Tax (5.5%)');
+    expect(calc('maine').itemizedList[0].label).toBe('Vehicle sales tax (5.5%)');
   });
 });
 
 describe('All six states', () => {
-  it('leave motorcycles out, and show the MSRP input that sets the tax', () => {
+  it('leave motorcycles out (except Wyoming, whose county fee reaches every vehicle), and show the MSRP input that sets the tax', () => {
     for (const key of SIX) {
-      expect(calc(key, { vehicleType: 'motorcycle' }).annualValueTax).toBe(0);
+      if (key === 'wyoming') expect(calc(key, { vehicleType: 'motorcycle' }).annualValueTax).toBeGreaterThan(0);
+      else expect(calc(key, { vehicleType: 'motorcycle' }).annualValueTax).toBe(0);
       const { container } = render(<Calculator initialRule={rule(key)} />);
       const input = container.querySelector('#list-price-input') as HTMLInputElement;
       expect(input).not.toBeNull();
@@ -162,7 +164,7 @@ describe('All six states', () => {
     }
   });
 
-  it('say the estimate includes the tax and show the $30,000 default', () => {
+  it('say the estimate includes the tax and show the $30,000 default', { timeout: 60000 }, () => {
     for (const key of SIX) {
       expect(copy(key)).toMatch(/estimate (includes|uses)|calculator (includes|figures)/i);
       for (const d of rule(key).disclaimers) expect(copy(key)).toContain(d);

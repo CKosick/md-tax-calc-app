@@ -50,9 +50,8 @@ const SOURCES = {
   fees: { label: 'MVA: Fees & Payment Options', url: `${MVA}/title-registration/fees-payment-options` },
   inspection: { label: 'MVA: Maryland Safety Inspections', url: `${MVA}/title-registration/vehicle-emissions-safety-inspections/safety-inspections` },
   billOfSale: { label: 'MVA bulletin: Repeal of Notarized Bill of Sale Requirement (SB125 / HB251)', url: `${MVA}/your-mva-guide/businesses/bulletins-businesses/sb125-hb251-repeal-notarized-bill-sale-requirement` },
-  gift: { label: 'MVA: Giving a Vehicle as a Gift', url: `${MVA}/about-mva/Pages/info/27300/27300-38T.aspx` },
-  giftForm: { label: 'MVA Form VR-103: Gift Certification', url: `${MVA}/Documents/VR-103.pdf` },
-  auntUncleForm: { label: 'MVA Form VR-299: Gift Title Transfer from Aunt/Uncle to Niece and/or Nephew', url: `${MVA}/Documents/VR-299.pdf` },
+  gift: { label: 'MVA: Giving a Vehicle as a Gift', url: `${MVA}/title-registration/buying-selling-or-gifting-vehicle/giving-vehicle-gift` },
+  giftForm: { label: 'MVA Form VR-103: Gift Certification', url: `${MVA}/media/161` },
   newResident: { label: 'MVA: Title & Register Your Vehicle in Maryland (new residents)', url: `${MVA}/your-mva-guide/new-maryland-residents/title-register-your-vehicle` },
   oct2026: { label: 'MVA bulletin: Legislative update, effective October 1, 2026', url: `${MVA}/your-mva-guide/businesses/bulletins-businesses/legislative-update-effective-october-1-2026` }
 };
@@ -153,7 +152,7 @@ const MN_SOURCES = {
   fees: { label: 'Minnesota DVS: Vehicle Fees', url: 'https://dps.mn.gov/divisions/dvs/vehicle/vehicle-fees' },
   registration: { label: 'Minnesota DVS: Vehicle Registration', url: 'https://dps.mn.gov/divisions/dvs/vehicle/vehicle-registration' },
   newResident: { label: 'Minnesota DVS: Title and Registration for Those New to Minnesota', url: 'https://dps.mn.gov/divisions/dvs/vehicle/vehicle-title-and-registration-those-new-mn' },
-  buyingSelling: { label: 'Minnesota DVS: Buying or Selling a Motor Vehicle', url: 'https://dps.mn.gov/divisions/dvs/forms-documents/Documents/BuyingorSellingMotorVehicle_Just_the_Facts.pdf' }
+  buyingSelling: { label: 'Minnesota DVS: Buying or Selling a Motor Vehicle', url: 'https://assets.dps.mn.gov/files/dvs/BuyingorSellingMotorVehicle_Just_the_Facts.pdf' }
 };
 
 const OK_SOURCES = {
@@ -202,9 +201,9 @@ const UT_SOURCES = {
 
 const GA_SOURCES = {
   casualSale: { label: 'Georgia DOR: Title and Register a Vehicle Purchased in a Casual Sale', url: 'https://dor.georgia.gov/motor-vehicles/title-motor-vehicles/title-and-register-vehicle-purchased-casual-sale' },
-  tavt: { label: 'Georgia DOR: Vehicle Taxes (TAVT and Annual Ad Valorem Tax)', url: 'https://dor.georgia.gov/motor-vehicles/vehicle-taxes-title-ad-valorem-tax-tavt-and-annual-ad-valorem-tax' },
+  tavt: { label: 'Georgia DOR: Vehicle Taxes (TAVT and Annual Ad Valorem Tax)', url: 'https://dor.georgia.gov/motor-vehicles/vehicle-registration-license-plates/vehicle-taxes-title-ad-valorem-tax-tavt-and' },
   tavtFaq: { label: 'Georgia DOR: Title Ad Valorem Tax (TAVT) FAQ', url: 'https://dor.georgia.gov/title-ad-valorem-tax-tavt-faq' },
-  fees: { label: 'Georgia DOR: Motor Vehicles Fees, Fines, and Penalties', url: 'https://dor.georgia.gov/motor-vehicles-fees-fines-and-penalties' },
+  fees: { label: 'Georgia DOR: Motor Vehicles Fees, Fines, and Penalties', url: 'https://dor.georgia.gov/motor-vehicles/vehicle-registration-license-plates/motor-vehicles-fees-fines-and-penalties' },
   mv16: { label: 'Georgia DOR Form MV-16: Affidavit to Certify Immediate Family Relationship', url: 'https://dor.georgia.gov/document/document-document/mv-16-affidavit-certify-immediate-family-relationship/download' },
   newResident: { label: 'Georgia DOR: New to Georgia?', url: 'https://dor.georgia.gov/motor-vehicles/vehicle-registration-license-plates/new-georgia' },
   afv: { label: 'Georgia DOR: Alternative Fuel Vehicle Annual Licensing Fees, July 2026', url: 'https://dor.georgia.gov/alternative-fuel-and-low-speed-vehicles-annual-licensing-fees-july-2026' }
@@ -247,7 +246,7 @@ const WA_SOURCES = {
 };
 
 const AZ_SOURCES = {
-  useTax: { label: 'Arizona DOR: Understanding Use Tax', url: 'https://azdor.gov/individual-income-tax-filing-assistance/understanding-use-tax' },
+  useTax: { label: 'Arizona DOR: Understanding Use Tax', url: 'https://azdor.gov/individuals/income-tax-filing-assistance/understanding-use-tax' },
   fees: { label: 'A.R.S. 28-2003: Title and registration fees', url: 'https://www.azleg.gov/ars/28/02003.htm' },
   vlt: { label: 'A.R.S. 28-5801: Vehicle license tax rate', url: 'https://www.azleg.gov/ars/28/05801.htm' },
   airQuality: { label: 'A.R.S. 49-551: Air quality fee', url: 'https://www.azleg.gov/ars/49/00551.htm' },
@@ -328,7 +327,7 @@ const SC_SOURCES = {
   buying: { label: 'SCDMV: Buying or Selling a Car', url: `${SC_DMV}/vehicle-owners/buying-or-selling-a-car` },
   titles: { label: 'SCDMV: Titles', url: `${SC_DMV}/vehicle-owners/titles` },
   moving: { label: 'SCDMV: Moving to SC, Vehicle', url: `${SC_DMV}/vehicle-owners/moving-to-sc` },
-  imf: { label: 'S.C. Code 56-3-627: Infrastructure maintenance fee', url: 'https://www.scstatehouse.gov/code/t56c003.php' }
+  imf: { label: 'S.C. Code 56-3-627: Infrastructure maintenance fee', url: 'https://www.scstatehouse.gov/code/t56c003' }
 };
 
 const AL_REVENUE = 'https://www.revenue.alabama.gov';
@@ -343,7 +342,7 @@ const AL_SOURCES = {
   priorTaxes: { label: 'ALDOR FAQ: Am I responsible for the previous owner’s unpaid taxes?', url: `${AL_REVENUE}/faqs/if-i-purchase-a-used-car-from-a-dealer-or-individual-owner-am-i-responsible-for-the-unpaid-taxes-of-the-previous-owner/` },
   moving: { label: 'ALDOR FAQ: I just moved to Alabama', url: `${AL_REVENUE}/faqs/i-just-moved-to-alabama-how-long-do-i-have-before-i-must-register-my-vehicle/` },
   usedInOtherState: { label: 'ALDOR notice: Used vehicles brought into Alabama', url: `${AL_REVENUE}/notice-all-local-licensing-officials/` },
-  tradeIn: { label: 'Ala. Code 40-23-103: Tax on the price less the trade-in credit', url: 'https://alison.legislature.state.al.us/code-of-alabama?section=40-23-103' }
+  tradeIn: { label: 'Ala. Code 40-23-103: Tax on the price less the trade-in credit', url: 'https://alaleg.gov/code-of-alabama?section=40-23-103' }
 };
 
 const KY_SOURCES = {
@@ -361,6 +360,195 @@ const OR_SOURCES = {
   titleReg: { label: 'Oregon DMV: Titling and Registering Your Vehicle', url: `${OR_DMV}/vehicle/titlereg.aspx` },
   moving: { label: 'Oregon DMV: New to Oregon', url: `${OR_DMV}/new2or/moving.aspx` },
   useTax: { label: 'Oregon Department of Revenue: Vehicle Privilege and Use Taxes', url: 'https://www.oregon.gov/dor/programs/businesses/Pages/vehicle-privilege-and-use-taxes.aspx' }
+};
+
+const NV_DMV = 'https://dmv.nv.gov';
+const NV_SOURCES = {
+  register: { label: 'Nevada DMV: Register a Vehicle', url: `${NV_DMV}/registervehicle.htm` },
+  title: { label: 'Nevada DMV: Vehicle Title and Ownership', url: `${NV_DMV}/title.htm` },
+  fees: { label: 'Nevada DMV: Registration Fees and Taxes', url: `${NV_DMV}/regfees.htm` },
+  newResident: { label: 'Nevada DMV: New Resident Guide', url: `${NV_DMV}/newresident.htm` },
+  emission: { label: 'Nevada DMV: Emission Control Program', url: `${NV_DMV}/emission.htm` },
+  titleFees: { label: 'NAC 482.907: Title fees', url: 'https://www.leg.state.nv.us/NAC/NAC-482.html' },
+  residency: { label: 'NRS 482.385: Registration after becoming a resident', url: 'https://www.leg.state.nv.us/NRS/NRS-482.html' }
+};
+
+const IA_DOT = 'https://iowadot.gov/registration-plates/vehicle-registration-titles';
+const IA_CODE = 'https://www.legis.iowa.gov/docs/code';
+const IA_SOURCES = {
+  register: { label: 'Iowa DOT: Register a Vehicle', url: `${IA_DOT}/register-vehicle` },
+  title: { label: 'Iowa DOT: Title a Vehicle', url: `${IA_DOT}/title-vehicle` },
+  fees: { label: 'Iowa County Treasurers: Registration Fees by Vehicle Type', url: 'https://www.iowataxandtags.org/vehicle-registration/registration-fees-by-vehicle-type/' },
+  newRegistrationFee: { label: 'Iowa Code 321.105A: Fee for new registration', url: `${IA_CODE}/321.105A.pdf` },
+  transfer: { label: 'Iowa Code 321.46: New title and registration on transfer', url: `${IA_CODE}/321.46.pdf` },
+  chapter: { label: 'Iowa Code chapter 321 (2026), including 321.49 and 321.113', url: `${IA_CODE}/2026/321.pdf` }
+};
+
+const KS_DOV = 'https://www.ksrevenue.gov';
+const KS_SOURCES = {
+  used: { label: 'Kansas Division of Vehicles: Titling a Used Vehicle', url: `${KS_DOV}/dovtitleused.html` },
+  faq: { label: 'Kansas Division of Vehicles: Titling a Vehicle FAQ', url: `${KS_DOV}/dovtitlefaq.html` },
+  pub1526: { label: 'KDOR Pub. KS-1526: Business Taxes for Motor Vehicle Transactions', url: `${KS_DOV}/pdf/pub1526.pdf` },
+  rates: { label: 'KDOR: Local Sales Tax Information (rate lists)', url: `${KS_DOV}/salesratechanges.html` },
+  soldVehicle: { label: 'K.S.A. 79-3697: Credit for a vehicle sold', url: 'https://ksrevisor.gov/statutes/chapters/ch79/079_036_0097.html' },
+  transfer: { label: 'K.S.A. 8-135: Transfer of ownership, title fee, and the 60-day rule', url: 'https://ksrevisor.gov/statutes/chapters/ch08/008_001_0035.html' },
+  registrationFees: { label: 'K.S.A. 8-143: Registration fees', url: 'https://ksrevisor.gov/statutes/chapters/ch08/008_001_0043.html' }
+};
+
+const MS_DOR = 'https://www.dor.ms.gov';
+const MS_SOURCES = {
+  titles: { label: 'Mississippi DOR: Motor Vehicle Titles', url: `${MS_DOR}/motor-vehicle-titles` },
+  registration: { label: 'Mississippi DOR: Motor Vehicle Registration and Renewal', url: `${MS_DOR}/motor-vehicle/motor-vehicle-registration-and-renewal` },
+  faq: { label: 'Mississippi DOR: Motor Vehicle Frequently Asked Questions', url: `${MS_DOR}/motor-vehicle/motor-vehicle-frequently-asked-questions` },
+  businessFaq: { label: 'Mississippi DOR: Business Tax Frequently Asked Questions (casual sales of vehicles)', url: `${MS_DOR}/business/business-tax-frequently-asked-questions` },
+  adValorem: { label: 'Mississippi DOR: Motor Vehicle Ad Valorem Taxes', url: `${MS_DOR}/motor-vehicle/motor-vehicle-ad-valorem-taxes` },
+  regulation: { label: '35 Miss. Admin. Code Part IV (Sales and Use Tax), 3.02 Casual Sales', url: 'https://www.sos.ms.gov/adminsearch/ACCode/00000851c.pdf' }
+};
+
+const NM_MVD = 'https://www.mvd.newmexico.gov';
+const NM_SOURCES = {
+  buying: { label: 'New Mexico MVD: Buying a Vehicle', url: `${NM_MVD}/vehicles/vehicle-registration/buying-a-vehicle/` },
+  register: { label: 'New Mexico MVD: Register Your Vehicle', url: `${NM_MVD}/vehicles/vehicle-registration/register-your-vehicle/` },
+  titles: { label: 'New Mexico MVD: Vehicle Titles', url: `${NM_MVD}/vehicles/vehicle-registration/vehicle-titles/` },
+  manual: { label: 'New Mexico MVD Vehicle Procedures Manual, Chapter 6: Fees, Penalties and Excise Tax', url: `${NM_MVD}/chapter-6-fees-penalties-and-excise-tax/` },
+  feeManual: { label: 'New Mexico MVD Fee Manual (revised August 24, 2026)', url: `${NM_MVD}/wp-content/uploads/2020/12/MVD-Fee-Manual-Revised-08_24_26Vehicles1.pdf` }
+};
+
+const NE_DMV = 'https://dmv.nebraska.gov/dvr';
+const NE_SOURCES = {
+  transfer: { label: 'Nebraska DMV: Transfer of Ownership', url: `${NE_DMV}/title/transfer-ownership` },
+  outOfState: { label: 'Nebraska DMV: Out-of-State Titles', url: `${NE_DMV}/title/out-state-titles` },
+  fees: { label: 'Nebraska DMV: Registration Fees and Taxes', url: `${NE_DMV}/reg/registration-fees-and-taxes` },
+  nonResident: { label: 'Nebraska DMV: Non-Resident Registration', url: `${NE_DMV}/reg/non-resident-registration` },
+  treasurer: { label: 'Nebraska DOR: Instructions for County Treasurers, Sales and Use Tax on Motor Vehicles', url: 'https://revenue.nebraska.gov/sites/default/files/doc/info/6-191.pdf' },
+  rates: { label: 'Nebraska DOR: Local Sales and Use Tax Rates, effective July 1, 2026', url: 'https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/salestax/slstax_rates_07-01-2026.pdf' },
+  fuelFee: { label: 'Neb. Rev. Stat. 60-3,191: Alternative fuel fee', url: 'https://nebraskalegislature.gov/laws/statutes.php?statute=60-3,191' }
+};
+
+const ID_ITD = 'https://itd.idaho.gov';
+const ID_SOURCES = {
+  titles: { label: 'Idaho Transportation Department: Vehicle Titles', url: `${ID_ITD}/dmv/registrations-plates-titles/vehicle-titles/` },
+  registrations: { label: 'Idaho Transportation Department: Vehicle Registrations', url: `${ID_ITD}/dmv/registrations-plates-titles/vehicle-registrations/` },
+  factSheet: { label: 'ITD Fact Sheet: Registering Vehicles in Idaho', url: `${ID_ITD}/wp-content/uploads/2025/07/Registration-Fact-Sheet_DMV.pdf` },
+  privateSales: { label: 'Idaho State Tax Commission: Motor Vehicles, Private Parties and Nondealer Retailers', url: 'https://tax.idaho.gov/taxes/sales-use/transportation/motor-vehicles/nondealers/types-of-sales/' }
+};
+
+const WV_DMV = 'https://dmv.wv.gov';
+const WV_SOURCES = {
+  titles: { label: 'West Virginia DMV: Titles', url: `${WV_DMV}/titles` },
+  registrations: { label: 'West Virginia DMV: Registrations', url: `${WV_DMV}/vehicle-services/vehicles/registrations` },
+  feeBrochure: { label: 'West Virginia DMV: Motor Vehicle Registration Fees brochure', url: 'https://webapps.transportation.wv.gov/TWS/WVDOTDocumentStorageMigration/PDF/Webapps/DMV/DMVFormSearch/Registration-Fees-Brochure.pdf' },
+  newResidents: { label: 'West Virginia DMV: New Residents', url: `${WV_DMV}/new-residents` },
+  salesTax: { label: 'W. Va. Code 11-15-3c: Consumers sales tax on motor vehicle sales', url: 'https://code.wvlegislature.gov/11-15-3C/' },
+  titleTax: { label: 'W. Va. Code 17A-3-4: Certificate of title and gifts', url: 'https://code.wvlegislature.gov/17A-3-4/' }
+};
+
+const HI_SOURCES = {
+  stateFee: { label: 'HRS 249-31: State registration fee', url: 'https://data.capitol.hawaii.gov/hrscurrent/Vol04_Ch0201-0257/HRS0249/HRS_0249-0031.htm' },
+  weightTax: { label: 'HRS 249-33: State vehicle weight tax', url: 'https://data.capitol.hawaii.gov/hrscurrent/Vol04_Ch0201-0257/HRS0249/HRS_0249-0033.htm' },
+  honoluluDealer: { label: 'City and County of Honolulu, Customer Services: Dealer Resources (2026 fee notices)', url: 'https://www.honolulu.gov/csd/dealer-resources/' },
+  honoluluFees: { label: 'City and County of Honolulu: Vehicle Weight-Tax Waiver guidance (lists the registration fees)', url: 'https://www.honolulu.gov/csd/wp-content/uploads/sites/6/2023/07/Guidelines-for-Completing-CS-LMVR-50A-form-7.18.23.pdf' },
+  hawaiiCounty: { label: 'County of Hawaii: New Vehicle Registration', url: 'https://www.vrl.hawaiicounty.gov/motor-vehicle-registration/new-vehicle-registration' },
+  useTax: { label: 'Hawaii Department of Taxation: An Introduction to the Use Tax (2025)', url: 'https://files.hawaii.gov/tax/legal/brochures/Use_brochure-25.pdf' }
+};
+
+const NH_DMV = 'https://www.dmv.nh.gov/vehicles-boats-and-titles';
+const NH_SOURCES = {
+  registrations: { label: 'NH DMV: Vehicle Registrations', url: `${NH_DMV}/vehicle-registrations` },
+  temporaryPlates: { label: 'NH DMV: Temporary Plates', url: `${NH_DMV}/temporary-plates` },
+  newResident: { label: 'NH DMV: New Resident to New Hampshire', url: `${NH_DMV}/vehicle-registrations/new-resident-new-hampshire` },
+  exempt: { label: 'NH DMV: Exempt Vehicles (title)', url: `${NH_DMV}/exempt-vehicles` },
+  inspections: { label: 'NH DMV: Inspections & Emissions', url: `${NH_DMV}/inspections-emissions` },
+  titleFees: { label: 'RSA 261:20: Title fees', url: 'https://gc.nh.gov/rsa/html/XXI/261/261-20.htm' },
+  registrationFees: { label: 'RSA 261:141: Registration fees', url: 'https://gc.nh.gov/rsa/html/XXI/261/261-141.htm' },
+  permitFee: { label: 'RSA 261:153: Municipal permit fees', url: 'https://gc.nh.gov/rsa/html/XXI/261/261-153.htm' }
+};
+
+const ME_BMV = 'https://www.maine.gov/sos/bmv/vehicles';
+const ME_SOURCES = {
+  register: { label: 'Maine BMV: Register a Passenger Vehicle', url: `${ME_BMV}/register-a-passenger-vehicle` },
+  fees: { label: 'Maine BMV: Registration Fees', url: `${ME_BMV}/registration-fees` },
+  excise: { label: '36 M.R.S. 1482: Excise tax rates', url: 'https://legislature.maine.gov/statutes/36/title36sec1482.html' },
+  useTax: { label: '36 M.R.S. 1764: Use tax on casual sales of vehicles', url: 'https://legislature.maine.gov/statutes/36/title36sec1764.html' },
+  tradeIn: { label: '36 M.R.S. 1765: Trade-in credit', url: 'https://legislature.maine.gov/statutes/36/title36sec1765.html' }
+};
+
+const RI_DMV = 'https://dmv.ri.gov/registrations-plates-titles';
+const RI_SOURCES = {
+  salesTax: { label: 'RI DMV: Sales Tax', url: `${RI_DMV}/sales-tax` },
+  newRegistration: { label: 'RI DMV: New Registration', url: `${RI_DMV}/registration/new-registration` },
+  fees: { label: 'RI DMV: Registration & Title Fees', url: `${RI_DMV}/registration/registration-title-fees` },
+  weightTable: { label: 'RI DMV: Registration by weight and EV fees', url: 'https://dmv.ri.gov/media/561/download' },
+  moving: { label: 'RI DMV: Moving into RI from Out of State', url: `${RI_DMV}/registration/moving-ri-out-state` },
+  casualSales: { label: 'RI Division of Taxation: Casual Sales of Cars in RI', url: 'https://tax.ri.gov/sites/g/files/xkgbur541/files/2025-04/Casual%20Car%20Sales%20in%20RI%20one%20pager%2004-08-2025.pdf' }
+};
+
+const MT_MVD = 'https://mvdmt.gov';
+const MCA_61_3 = 'https://mca.legmt.gov/bills/mca/title_0610/chapter_0030';
+const MT_SOURCES = {
+  newVehicle: { label: 'Montana MVD: You Got a New Vehicle', url: `${MT_MVD}/you-got-a-new-vehicle/` },
+  buying: { label: 'Montana MVD: Tips for Buying a Vehicle', url: `${MT_MVD}/tips-for-buying-a-vehicle/` },
+  registration: { label: 'Montana MVD: Vehicle Registration', url: `${MT_MVD}/vehicle-registration/` },
+  lightFees: { label: 'Montana MVD: Light Vehicle Registration and Fees', url: `${MT_MVD}/vehicle-registration/light-vehicle-registration-and-fees/` },
+  fees: { label: 'MCA 61-3-321: Registration fees', url: `${MCA_61_3}/part_0030/section_0210/0610-0030-0030-0210.html` },
+  permanent: { label: 'MCA 61-3-562: Permanent registration', url: `${MCA_61_3}/part_0050/section_0620/0610-0030-0050-0620.html` }
+};
+
+const DE_TITLES = 'https://dmv.de.gov/VehicleServices/titles/index.shtml';
+const DE_SOURCES = {
+  transfer: { label: 'Delaware DMV: Transfer a Delaware Vehicle Title', url: `${DE_TITLES}?dc=ve_title_transfer` },
+  credit: { label: 'Delaware DMV: Vehicle Credit', url: `${DE_TITLES}?dc=ve_title_credit` },
+  outOfState: { label: 'Delaware DMV: Vehicles Purchased from Out of State', url: `${DE_TITLES}?dc=ve_title_outstate` },
+  fees: { label: 'Delaware DMV: Fees', url: 'https://dmv.de.gov/Common/DMVFees/index.shtml' },
+  documentFee: { label: '30 Del. C. ch. 30: Motor vehicle document fee', url: 'https://delcode.delaware.gov/title30/c030/index.html' },
+  regulation: { label: '2 Del. Admin. Code 2266: Vehicle Document Fees', url: 'https://regulations.delaware.gov/AdminCode/title2/2266' }
+};
+
+const SD_SOURCES = {
+  titleFees: { label: 'SD DOR: All Vehicles - Title, Fees & Registration', url: 'https://dor.sd.gov/individuals/motor-vehicle/all-vehicles-title-fees-registration/' },
+  licenseFees: { label: 'SD DOR: Non-Commercial Vehicle License Fees', url: 'https://dor.sd.gov/media/qoolm3x4/non-commercial-vehicle-license-fee.pdf' },
+  excise: { label: 'SDCL 32-5B-1: Motor vehicle excise tax', url: 'https://sdlegislature.gov/Statutes/32-5B-1' },
+  exempt: { label: 'SDCL 32-5B-2: Exempt vehicles', url: 'https://sdlegislature.gov/Statutes/32-5B-2' },
+  purchasePrice: { label: 'SDCL 32-5B-4: Purchase price defined', url: 'https://sdlegislature.gov/Statutes/32-5B-4' },
+  credit: { label: 'SDCL 32-5B-11: Credit for taxes paid', url: 'https://sdlegislature.gov/Statutes/32-5B-11' }
+};
+
+const ND_MVD = 'https://www.dot.nd.gov/sites/www/files/documents/Motor%20Vehicle%20Services';
+const ND_SOURCES = {
+  whatToBring: { label: 'NDDOT: What to Bring to Your Motor Vehicle Appointment', url: 'https://www.dot.nd.gov/motor-vehicle/what-to-bring' },
+  manual: { label: 'NDDOT: Motor Vehicle Registration Manual', url: `${ND_MVD}/registration-manual.pdf` },
+  feeSchedule: { label: 'NDDOT: 2026 Passenger Fee Schedule', url: `${ND_MVD}/mvd-2-passenger-fee-2026.pdf` },
+  excise: { label: 'N.D.C.C. chapter 57-40.3: Motor vehicle excise tax', url: 'https://ndlegis.gov/cencode/t57c40-3.pdf' },
+  title: { label: 'N.D.C.C. chapter 39-05: Titles', url: 'https://ndlegis.gov/cencode/t39c05.pdf' }
+};
+
+const AK_DMV = 'https://dmv.alaska.gov/vehicle-services';
+const AK_SOURCES = {
+  newVehicle: { label: 'Alaska DMV: New Vehicle (title transfer)', url: `${AK_DMV}/new-vehicle/` },
+  selling: { label: 'Alaska DMV: Selling a Vehicle in Alaska', url: `${AK_DMV}/selling-a-vehicle-in-alaska/` },
+  registration: { label: 'Alaska DMV: General Vehicle Registration', url: `${AK_DMV}/general-vehicle-registration/` },
+  transfer: { label: 'Alaska DMV: Transfer My Vehicle From Another State', url: `${AK_DMV}/transfer-my-vehicle-from-another-state/` },
+  seniors: { label: 'Alaska DMV: Registration for Seniors', url: `${AK_DMV}/registration-for-seniors/` },
+  mvrt: { label: 'Alaska DMV: 2026 Registration Fees and Biennial MVRT', url: 'https://dmv.alaska.gov/media/lknb3cwi/2026-mvrt-by-location.pdf' }
+};
+
+const DC_DMV = 'https://dmv.dc.gov';
+const DC_SOURCES = {
+  fees: { label: 'DC DMV: Vehicle Title and Excise Tax Fees', url: `${DC_DMV}/book/dmv-fees/dmv-fees-0` },
+  registrationFees: { label: 'DC DMV: Vehicle Registration Fees', url: `${DC_DMV}/book/dmv-fees/vehicle-registration-fees` },
+  exemptions: { label: 'DC DMV: Excise Tax Exemption Categories', url: `${DC_DMV}/sites/default/files/dc/sites/dmv/publication/attachments/Amended_Excise_Tax_Exemption_Categories_2.5.25.pdf` },
+  register: { label: 'DC DMV: Registration of a New or Used Vehicle', url: `${DC_DMV}/service/registration-new-or-used-vehicle` },
+  newResident: { label: 'DC DMV: Vehicle Registration and Inspection', url: `${DC_DMV}/service/vehicle-registration-and-inspection` },
+  titles: { label: 'DC DMV: Vehicle Titles', url: `${DC_DMV}/service/dmv-vehicle-titles` }
+};
+
+const WY_SOURCES = {
+  titles: { label: 'WYDOT: Titles, Plates and Registration', url: 'https://www.dot.state.wy.us/home/titles_plates_registration.html' },
+  treasurer: { label: 'Laramie County Treasurer: Vehicle Registration', url: 'https://www.laramiecountywy.gov/County-Government/Elected-Officials/County-Treasurer/Vehicle-Registration' },
+  clerk: { label: 'Laramie County Clerk: Motor Vehicle Titles', url: 'https://www.laramiecountywy.gov/County-Government/Elected-Officials/County-Clerk/Motor-Vehicle-Titles' },
+  rates: { label: 'Wyoming DOR: Sales and Use Tax Rate Charts', url: 'https://excise-tax-div.wyo.gov/sales-use-tax-rate-charts' },
+  title31: { label: 'Wyoming Statutes Title 31: Motor Vehicles', url: 'https://www.wyoleg.gov/statutes/compress/title31.pdf' },
+  title39: { label: 'Wyoming Statutes Title 39: Taxation and Revenue', url: 'https://www.wyoleg.gov/statutes/compress/title39.pdf' }
 };
 
 export const GUIDES: Guide[] = [
@@ -576,7 +764,7 @@ export const GUIDES: Guide[] = [
           'Those relationships are not on the MVA’s list, so the excise tax exemption does not apply and the recipient may need to pay excise tax. Contact the MVA to confirm how the vehicle will be valued.'
       }
     ],
-    sources: [SOURCES.gift, SOURCES.giftForm, SOURCES.auntUncleForm, SOURCES.inspection, SOURCES.privateParty, SOURCES.exciseTax, SOURCES.fees]
+    sources: [SOURCES.gift, SOURCES.giftForm, SOURCES.inspection, SOURCES.privateParty, SOURCES.exciseTax, SOURCES.fees]
   },
   {
     slug: 'titling-a-car-in-maryland-after-moving-from-another-state',
@@ -5334,7 +5522,7 @@ export const GUIDES: Guide[] = [
       {
         title: 'Compare the price with the car’s value',
         body: [
-          'If the price is under 75% of the value in a pricing guide such as NADA, you and the seller complete the Affidavit of Non-Dealer Transfers. Tax is then figured on the price you paid. Without the affidavit or an appraisal, tax is due on the full value.'
+          'If the price is 75% or less of the value in a pricing guide such as NADA, you and the seller complete the Affidavit of Non-Dealer Transfers. Tax is then figured on the price you paid. Without the affidavit or an appraisal, tax is due on the full value.'
         ]
       },
       {
@@ -5362,7 +5550,7 @@ export const GUIDES: Guide[] = [
       'Proof of identification and proof of residency',
       'The title, properly signed over to you',
       'Odometer disclosure statement, if applicable',
-      'Affidavit of Non-Dealer Transfers, if the price is under 75% of the value',
+      'Affidavit of Non-Dealer Transfers, if the price is 75% or less of the value',
       'A copy of your current registration, if transferring your plate',
       'Payment for the tax, title, and plate'
     ],
@@ -7374,6 +7562,4134 @@ export const GUIDES: Guide[] = [
       }
     ],
     sources: [OR_SOURCES.moving, OR_SOURCES.titleReg, OR_SOURCES.fees, OR_SOURCES.useTax]
+  },
+  {
+    slug: 'how-to-title-a-private-car-sale-in-nevada',
+    stateKey: 'nevada',
+    title: 'How to Title a Private Car Sale in Nevada',
+    shortTitle: 'Title a private car sale',
+    metaTitle: 'Titling a Private Car Sale in Nevada',
+    metaDescription:
+      'Step-by-step guide to titling a car bought from a private seller in Nevada: no sales tax, the signed title, Nevada insurance, VIN and emissions checks, the $28.25 title fee, and the GST.',
+    cardDescription: 'No sales tax, the title, insurance, emissions, and the GST.',
+    intro: [
+      'Nevada charges no sales tax on a private vehicle sale. You pay a $28.25 title fee, the $33 registration, and the yearly Governmental Services Tax (GST), and you need Nevada insurance before you register.',
+      'Here is the order to do it in, what it costs, and what to bring.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Nevada DMV',
+    steps: [
+      {
+        title: 'Get the signed title from the seller',
+        body: [
+          'The seller must give you the title, signed over to you. The DMV does not accept a bill of sale by itself, and any loan on the vehicle must be paid off first. For a 2011 or newer vehicle, the odometer reading must be filled in on the title.',
+          'If the title lists two owners joined by AND, both must sign. If they are joined by OR, either one can sign.'
+        ]
+      },
+      {
+        title: 'Buy Nevada insurance first',
+        body: [
+          'The policy must come from a Nevada-licensed insurer, in the exact names that will be on the title and registration, and start on or before the registration date. Out-of-state insurance is not accepted.'
+        ]
+      },
+      {
+        title: 'Drive it home, or get a movement permit',
+        body: [
+          'You can drive the vehicle for up to three days after the purchase, straight home or to the DMV, with the signed title or a bill of sale and your Nevada insurance card. After that you need a movement permit, $1 online for 30 days, or the registration. The seller keeps the license plates.'
+        ]
+      },
+      {
+        title: 'Get the inspections that apply',
+        body: [
+          'A vehicle never registered or titled in Nevada needs a VIN inspection (Form VP 015), which costs $1 at a DMV inspection station.',
+          'In the urban parts of Clark and Washoe counties, most gasoline vehicles need a passing emissions test, and in a private sale getting it is the buyer’s job. A test from the last 90 days covers the transfer. New vehicles are exempt for their first three registrations, hybrids for five model years, and electric vehicles and motorcycles always.'
+        ]
+      },
+      {
+        title: 'Register and pay',
+        body: [
+          'Register online with Rapid Registration or at a DMV office. There is no sales tax. You pay the $28.25 title fee, the $33 registration, and the GST: 4% of 35% of the original MSRP, reduced as the vehicle ages, with a $16 minimum. Clark and Churchill counties add a 1% Supplemental GST on the same value.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, signed over to you, with the odometer reading for a 2011 or newer vehicle',
+      'Nevada Evidence of Insurance in your name',
+      'A Vehicle Inspection Certificate (VP 015), if the vehicle was never registered or titled in Nevada',
+      'A Nevada emissions inspection report, if required where the vehicle is based',
+      'The current odometer reading',
+      'Payment for the title fee, registration, and GST'
+    ],
+    calculatorNote:
+      'There is no sales tax to calculate. The calculator shows the $28.25 title, the $33 registration, and a year of the basic GST from the MSRP you enter; add the 1% Supplemental GST in Clark or Churchill County.',
+    faqs: [
+      {
+        question: 'Do I pay sales tax on a car from a private seller?',
+        answer: 'No. The Nevada DMV says sales taxes are not charged on private party vehicle sales, family sales or gifts.'
+      },
+      {
+        question: 'Why is the title fee $28.25?',
+        answer: 'It is the $20 title fee plus $8.25 to process a title endorsed in a sale by someone who is not a dealer (NAC 482.907).'
+      },
+      {
+        question: 'What happens to the license plates?',
+        answer: 'The seller keeps them, and can surrender them or use them on another vehicle.'
+      }
+    ],
+    sources: [NV_SOURCES.register, NV_SOURCES.fees, NV_SOURCES.title, NV_SOURCES.emission, NV_SOURCES.titleFees]
+  },
+  {
+    slug: 'how-to-gift-a-car-in-nevada',
+    stateKey: 'nevada',
+    title: 'How to Gift a Car in Nevada',
+    shortTitle: 'Gift a car',
+    metaTitle: 'How to Gift a Car in Nevada',
+    metaDescription:
+      'How to gift a car in Nevada: no sales tax on family sales or gifts, the signed title, insurance in the new owner’s name, the emissions rule for spouses, and inherited vehicles.',
+    cardDescription: 'No tax, the title, the emissions rule, and inherited cars.',
+    intro: [
+      'Nevada charges no sales tax on gifts or family sales. The new owner pays the title fee, the registration, and the yearly Governmental Services Tax (GST).',
+      'Here is how to transfer the title.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Nevada DMV',
+    steps: [
+      {
+        title: 'Have the giver sign the title',
+        body: [
+          'The giver signs the title over to you. Any loan on the vehicle must be paid off first. For a 2011 or newer vehicle, fill in the odometer reading.'
+        ]
+      },
+      {
+        title: 'Get Nevada insurance in your name',
+        body: [
+          'The insurance must come from a Nevada-licensed insurer, in the exact names that will be on the new title and registration.'
+        ]
+      },
+      {
+        title: 'Check the emissions rule',
+        body: [
+          'In the Clark and Washoe emissions areas, a transfer needs a passing test unless the last one is less than 90 days old. A transfer between husband and wife is exempt.'
+        ]
+      },
+      {
+        title: 'Get a VIN inspection if needed',
+        body: [
+          'Only a vehicle never registered or titled in Nevada needs one (Form VP 015).'
+        ]
+      },
+      {
+        title: 'Register and pay',
+        body: [
+          'Register online with Rapid Registration or at a DMV office. You pay the $28.25 title fee, the $33 registration, and the GST. There is no sales tax.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, signed over to you',
+      'Nevada Evidence of Insurance in your name',
+      'A Nevada emissions inspection report, if required',
+      'The current odometer reading',
+      'Payment for the title fee, registration, and GST'
+    ],
+    calculatorNote:
+      'Enter $0 as the price. The calculator shows the $28.25 title, the $33 registration, and the GST from the MSRP you enter.',
+    faqs: [
+      {
+        question: 'Is a gifted car taxed in Nevada?',
+        answer: 'No sales tax applies. The GST is a yearly tax on the vehicle, so it is due at registration as for any other vehicle.'
+      },
+      {
+        question: 'What if the owner has died?',
+        answer: 'The vehicle usually passes through a family trust or probate. Without either, heirs can use the Affidavit for Transfer of Title for Estates Without Probate (Form VP 024), once any loan is paid off.'
+      },
+      {
+        question: 'Can I name someone to get my car when I die?',
+        answer: 'Yes. Nevada lets owners name a Transfer on Death beneficiary ahead of time.'
+      }
+    ],
+    sources: [NV_SOURCES.register, NV_SOURCES.title, NV_SOURCES.emission, NV_SOURCES.fees]
+  },
+  {
+    slug: 'titling-a-car-in-nevada-after-moving-from-another-state',
+    stateKey: 'nevada',
+    title: 'Titling a Car in Nevada After Moving From Another State',
+    shortTitle: 'Title a car after moving to Nevada',
+    metaTitle: 'Titling Your Car After Moving to Nevada',
+    metaDescription:
+      'New to Nevada? Register your car within 30 days of becoming a resident, or when you get a Nevada license if sooner. Bring a VIN inspection, Nevada insurance, and your old plates.',
+    cardDescription: '30 days, the VIN inspection, insurance, emissions, and plates.',
+    intro: [
+      'As a new Nevada resident, you register your vehicle within 30 days of becoming a resident, or when you get your Nevada driver’s license if that comes first.',
+      'Here is what to bring and what you pay.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Nevada DMV',
+    steps: [
+      {
+        title: 'Know your deadline',
+        body: [
+          'NRS 482.385 gives you 30 days after becoming a resident, or until you get a Nevada driver’s license, whichever is earlier. Starting a job in Nevada or enrolling a child in a public school also starts a 30-day clock.'
+        ]
+      },
+      {
+        title: 'Switch to Nevada insurance',
+        body: [
+          'Out-of-state insurance is not accepted. Get a policy from a Nevada-licensed insurer in the names that will be on the registration.'
+        ]
+      },
+      {
+        title: 'Get a VIN inspection',
+        body: [
+          'At the Carson City, Henderson, Las Vegas, and Reno offices, go to the inspection station outside the main building before your appointment. A sworn officer or an authorized business can also do it on Form VP 015.'
+        ]
+      },
+      {
+        title: 'Pass emissions if required',
+        body: [
+          'Vehicles based in the urban parts of Clark and Washoe counties need a passing emissions test before they are registered, unless they are exempt.'
+        ]
+      },
+      {
+        title: 'Register and turn in your old plates',
+        body: [
+          'Bring your current registration (or a title in your name), the odometer reading, your out-of-state plates, the VIN inspection, Nevada insurance, and any emissions report. If you have not switched your driver’s license yet, you must go to an office in person.',
+          'You pay the $33 registration and the GST. Moving an out-of-state title to Nevada with no change of owner costs $20.'
+        ]
+      }
+    ],
+    checklist: [
+      'Your current out-of-state registration, or a title in your name',
+      'Your out-of-state license plates',
+      'A Vehicle Inspection Certificate (VP 015)',
+      'Nevada Evidence of Insurance',
+      'A Nevada emissions inspection report, if required',
+      'The current odometer reading'
+    ],
+    calculatorNote:
+      'Enter $0 as the price, since you are not buying the vehicle. The calculator shows the $28.25 title fee for a sale; a title moved from another state with no change of owner is $20. It adds the $33 registration and the GST.',
+    faqs: [
+      {
+        question: 'Do I pay sales tax on the car I bring with me?',
+        answer: 'Nevada charges no sales tax on private sales. The DMV does collect sales tax on many out-of-state dealer sales, so if you bought from a dealer shortly before moving, ask the DMV.'
+      },
+      {
+        question: 'I am in the military. Do I have to switch?',
+        answer: 'Active duty members, spouses, and dependents do not have to transfer their driver’s license, and nonresidents stationed in Nevada may qualify for a GST exemption.'
+      },
+      {
+        question: 'Are there GST exemptions?',
+        answer: 'The county assessor approves exemptions for some veterans, disabled veterans and their surviving spouses, and blind residents. Bring the exemption to registration; the DMV does not apply exemptions afterward.'
+      }
+    ],
+    sources: [NV_SOURCES.newResident, NV_SOURCES.register, NV_SOURCES.title, NV_SOURCES.emission, NV_SOURCES.residency]
+  },
+  {
+    slug: 'how-to-title-a-private-car-sale-in-iowa',
+    stateKey: 'iowa',
+    title: 'How to Title a Private Car Sale in Iowa',
+    shortTitle: 'Title a private car sale',
+    metaTitle: 'Titling a Private Car Sale in Iowa',
+    metaDescription:
+      'Step-by-step guide to titling a car bought from a private seller in Iowa: the 30-day deadline, the $10 plus 5% fee for new registration, the $35 title fee, and the forms to bring.',
+    cardDescription: '30 days, the 5% fee, the title, and the forms.',
+    intro: [
+      'In Iowa you title and register a car bought from a private seller at any county treasurer’s office within 30 calendar days. Instead of sales tax, you pay the fee for new registration: $10 plus 5% of the purchase price.',
+      'Here is the order to do it in, what it costs, and what to bring.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Iowa DOT and county treasurers',
+    steps: [
+      {
+        title: 'Get the signed title and a bill of sale',
+        body: [
+          'The seller signs the title over to you. A bill of sale on the Iowa title, or a purchase agreement, shows the price. If an old lien shows on the front of the title, get a Cancellation of Security Interest (Form 411168).'
+        ]
+      },
+      {
+        title: 'Complete the disclosures',
+        body: [
+          'Record the odometer reading on the back of the title, or on Form 411099 for a 2011 or newer vehicle without it. A vehicle 8 years old or newer also needs a Damage Disclosure Statement (Form 411108).'
+        ]
+      },
+      {
+        title: 'Fill out the title application',
+        body: [
+          'Complete the Application for Certificate of Title and/or Registration (Form 411007), signed by every owner. If you have a loan, note the lien on the application.'
+        ]
+      },
+      {
+        title: 'Apply within 30 calendar days',
+        body: [
+          'Take everything to any county treasurer’s office within 30 calendar days of the purchase (Iowa Code 321.46). A late application adds a $10 penalty (Iowa Code 321.49), and a registration penalty also applies.'
+        ]
+      },
+      {
+        title: 'Pay the fees',
+        body: [
+          'You pay the fee for new registration ($10 plus 5% of the price), the $35 title fee, $20 for each lien, and the annual registration, prorated for the months left in the registration year. If you trade a vehicle toward the purchase, its trade-in value is left out of the price when the same person is on the title of the traded vehicle and the new one (Iowa Code 321.105A).',
+          'Registration is 1% of the list price plus 40 cents per 100 lbs, reduced to 75% after 7 model years and 50% after 9, with a $50 minimum and a flat $50 from 12 model years. A battery electric vehicle adds $130 a year and a plug-in hybrid $65.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, signed over to you',
+      'A bill of sale or purchase agreement showing the price',
+      'Form 411007, signed by all owners',
+      'The odometer statement, and Form 411108 for a vehicle 8 years old or newer',
+      'Form 411168, if an old lien shows on the title',
+      'Payment for the fee for new registration, title, lien, and registration'
+    ],
+    calculatorNote:
+      'The calculator shows the fee for new registration ($10 plus 5%, less any qualifying trade-in), the $35 title, and a full year of registration from the list price you enter; the treasurer prorates the registration to the months left.',
+    faqs: [
+      {
+        question: 'Is there sales tax on a private car sale in Iowa?',
+        answer: 'Not sales tax. Iowa charges the fee for new registration instead: $10 plus 5% of the purchase price, paid to the county treasurer (Iowa Code 321.105A).'
+      },
+      {
+        question: 'Can I get credit for the registration on a car I sold?',
+        answer: 'Yes, for the unexpired months of its registration, if you claim it within six months of the sale and the credit is at least $10 (Iowa Code 321.46).'
+      },
+      {
+        question: 'Does the registration fee drop as the car ages?',
+        answer: 'Yes. The part based on value drops to 75% after 7 model years and 50% after 9, and the fee is a flat $50 from 12 model years (Iowa Code 321.113).'
+      }
+    ],
+    sources: [IA_SOURCES.title, IA_SOURCES.register, IA_SOURCES.transfer, IA_SOURCES.newRegistrationFee, IA_SOURCES.fees, IA_SOURCES.chapter]
+  },
+  {
+    slug: 'how-to-gift-a-car-in-iowa',
+    stateKey: 'iowa',
+    title: 'How to Gift a Car in Iowa',
+    shortTitle: 'Gift a car',
+    metaTitle: 'How to Gift a Car in Iowa',
+    metaDescription:
+      'How to gift a car in Iowa: a gift between individuals is exempt from the fee for new registration, but you still title it within 30 days and pay the $35 title fee and registration.',
+    cardDescription: 'No 5% fee, 30 days, the title, and the forms.',
+    intro: [
+      'A vehicle given from one person to another, with nothing paid for it, is exempt from Iowa’s fee for new registration (Iowa Code 321.105A). You still title and register it within 30 calendar days.',
+      'Here is how to transfer the title.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Iowa DOT and county treasurers',
+    steps: [
+      {
+        title: 'Have the giver sign the title',
+        body: [
+          'The giver signs the title over to you, with the odometer reading. If an old lien shows on the title, get a Cancellation of Security Interest (Form 411168).'
+        ]
+      },
+      {
+        title: 'Make sure it is a true gift',
+        body: [
+          'The exemption covers a gift from one individual to another in which no consideration is present. If you pay anything for the vehicle, the fee is due on the price.'
+        ]
+      },
+      {
+        title: 'Complete the application and the exemption affidavit',
+        body: [
+          'Fill out Form 411007, signed by every owner. The gift exemption applies when a valid affidavit is filed with the county treasurer at the time of application, so ask the treasurer for it.'
+        ]
+      },
+      {
+        title: 'Add the disclosures',
+        body: [
+          'A vehicle 8 years old or newer needs a Damage Disclosure Statement (Form 411108).'
+        ]
+      },
+      {
+        title: 'Apply within 30 calendar days and pay',
+        body: [
+          'At any county treasurer’s office, pay the $35 title fee and the registration. A late application adds a $10 penalty.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, signed over to you',
+      'Form 411007, signed by all owners',
+      'The exemption affidavit for a gift',
+      'Form 411108 for a vehicle 8 years old or newer',
+      'Payment for the title fee and registration'
+    ],
+    calculatorNote:
+      'Enter $0 as the price. The calculator then shows no fee for new registration, the $35 title, and a year of registration from the list price you enter.',
+    faqs: [
+      {
+        question: 'Is a gift between family members exempt?',
+        answer: 'A gift between any two individuals is exempt if nothing is paid. A sale between family members for a price is taxed like any other sale.'
+      },
+      {
+        question: 'What about a vehicle I inherit?',
+        answer: 'A vehicle transferred by operation of law under Iowa Code 321.47, such as on the owner’s death, is exempt from the fee for new registration.'
+      },
+      {
+        question: 'Is a transfer into a trust taxed?',
+        answer: 'Not if there is no consideration. Transfers to or from a revocable or irrevocable trust with nothing paid are exempt.'
+      }
+    ],
+    sources: [IA_SOURCES.newRegistrationFee, IA_SOURCES.title, IA_SOURCES.transfer, IA_SOURCES.register]
+  },
+  {
+    slug: 'titling-a-car-in-iowa-after-moving-from-another-state',
+    stateKey: 'iowa',
+    title: 'Titling a Car in Iowa After Moving From Another State',
+    shortTitle: 'Title a car after moving to Iowa',
+    metaTitle: 'Titling Your Car After Moving to Iowa',
+    metaDescription:
+      'New to Iowa? Title and register your car within 30 days of establishing residency. A vehicle bought for use in your old state is exempt from the fee for new registration.',
+    cardDescription: '30 days, the fee exemption, the credit, and fees.',
+    intro: [
+      'As a new Iowa resident, you title and register your vehicle at a county treasurer’s office within 30 days of establishing residency, even if your old plates are still valid.',
+      'Here is what to bring and what you pay.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Iowa DOT and county treasurers',
+    steps: [
+      {
+        title: 'Plan for 30 days',
+        body: [
+          'Iowa DOT says to title and register within 30 days of establishing residency. Iowa registration is required even when your out-of-state plates have not expired.'
+        ]
+      },
+      {
+        title: 'Check whether the fee for new registration applies',
+        body: [
+          'A vehicle you bought for use in the state you moved from, and not for use in Iowa, is exempt (Iowa Code 321.105A). If you did buy it for use in Iowa, Iowa credits sales, use, or occupational tax you paid to another state and collects only any difference.'
+        ]
+      },
+      {
+        title: 'Gather your documents',
+        body: [
+          'Bring your out-of-state title, a sales tax receipt, bill of sale, or purchase agreement if you bought the vehicle recently, the odometer statement, and a Damage Disclosure Statement (Form 411108) for a vehicle 8 years old or newer.'
+        ]
+      },
+      {
+        title: 'Complete Form 411007',
+        body: [
+          'Fill out the Application for Certificate of Title and/or Registration, signed by every owner. The treasurer may ask for your driver’s license, state ID, or Social Security card.'
+        ]
+      },
+      {
+        title: 'Pay the title and registration fees',
+        body: [
+          'You pay the $35 title fee and the annual registration: 1% of the list price plus 40 cents per 100 lbs, less for older vehicles, with a $50 minimum. A battery electric vehicle adds $130 and a plug-in hybrid $65.'
+        ]
+      }
+    ],
+    checklist: [
+      'Your out-of-state title',
+      'A sales tax receipt, bill of sale, or purchase agreement, if needed',
+      'Form 411007, signed by all owners',
+      'Form 411108 for a vehicle 8 years old or newer',
+      'Your driver’s license, state ID, or Social Security card',
+      'Payment for the title fee and registration'
+    ],
+    calculatorNote:
+      'Enter $0 as the price if the vehicle is exempt. The calculator then shows the $35 title and a year of registration from the list price you enter.',
+    faqs: [
+      {
+        question: 'Do I pay the 5% fee on a car I already own?',
+        answer: 'Not if you bought it for use in your old state. If you do owe it, tax you paid to another state is credited.'
+      },
+      {
+        question: 'My plates are still valid. Do I need Iowa plates?',
+        answer: 'Yes. Iowa DOT says Iowa registration is required even though your plates may still be valid in another state.'
+      },
+      {
+        question: 'What if I move to another Iowa county later?',
+        answer: 'Report the address change to your former county treasurer within 10 days of the move.'
+      }
+    ],
+    sources: [IA_SOURCES.register, IA_SOURCES.title, IA_SOURCES.newRegistrationFee, IA_SOURCES.fees]
+  },
+  {
+    slug: 'how-to-title-a-private-car-sale-in-kansas',
+    stateKey: 'kansas',
+    title: 'How to Title a Private Car Sale in Kansas',
+    shortTitle: 'Title a private car sale',
+    metaTitle: 'Titling a Private Car Sale in Kansas',
+    metaDescription:
+      'Step-by-step guide to titling a car bought from a private seller in Kansas: the 60-day deadline, sales tax at your home rate, the $10 title fee, registration, and what to bring.',
+    cardDescription: '60 days, your home tax rate, the title, and fees.',
+    intro: [
+      'In Kansas you title and register a car bought from a private seller at the county treasurer’s office where it will be kept, within 60 days. You pay sales tax there at the rate where you live: the 6.5% state rate plus 0% to 4.25% local.',
+      'Here is the order to do it in, what it costs, and what to bring.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Kansas Department of Revenue',
+    steps: [
+      {
+        title: 'Get the assigned title',
+        body: [
+          'The seller completes the back of the title with the purchase price, date of sale, odometer reading, and the printed names and signatures of the sellers and buyers. Most title assignments do not need a notary.',
+          'If a lien is recorded, you also need a lien release: on the title, on a notarized Form TR-150, or in a letter from the lender.'
+        ]
+      },
+      {
+        title: 'Get insurance',
+        body: [
+          'Bring current proof of insurance. If you are not moving a plate over from another vehicle, ask your agent for a binder that shows the new vehicle.'
+        ]
+      },
+      {
+        title: 'Get an inspection if the title is from another state',
+        body: [
+          'A vehicle with an out-of-state title, or bought out of state on a bill of sale, needs a Kansas Highway Patrol inspection and an MVE-1 receipt before you apply. Kansas has no safety or emissions inspection.'
+        ]
+      },
+      {
+        title: 'Apply within 60 days',
+        body: [
+          'Go to the county treasurer in the county where the vehicle will be kept within 60 days of the purchase, weekends and holidays included (K.S.A. 8-135). A penalty applies from the 61st day. Do not drive the vehicle in the meantime without a temporary registration, such as a 60-day permit from the county treasurer.'
+        ]
+      },
+      {
+        title: 'Pay the tax and fees',
+        body: [
+          'The treasurer figures sales tax from the price on the title, at the rate where you live. A vehicle you trade to the seller reduces the taxable price by its fair market value.',
+          'You also pay the $10 title fee, $1.50 if there is a lien, the registration ($30 at 4,500 lbs or less, $40 over, $165 for an all-electric car, $100 for a plug-in hybrid), $12.25 in fees and surcharges (a $5 county service fee, a $2 Highway Patrol surcharge, a $1.25 surcharge, and a $4 modernization surcharge), and the property tax on the vehicle.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, assigned to you with the price, date, odometer reading, and signatures',
+      'A lien release, if a lien is recorded',
+      'Current proof of insurance',
+      'An MVE-1 inspection receipt, if the title is from another state',
+      'Signed bills of sale for both vehicles, if you claim the credit for a vehicle you sold',
+      'Payment for the sales tax, title, registration, and property tax'
+    ],
+    calculatorNote:
+      'The calculator shows the 6.5% state tax and a range for local tax, the $10 title, and the registration with the $12.25 in fees and surcharges: $42.25, or $177.25 for an all-electric car. Property tax and any local county fee are extra.',
+    faqs: [
+      {
+        question: 'What sales tax rate do I pay?',
+        answer: 'The rate where you live, not where you bought the car: 6.5% state plus your city and county rate of 0% to 4.25%, for a total of 6.5% to 10.75%.'
+      },
+      {
+        question: 'Does a car I sold lower the tax?',
+        answer: 'If you sell a used vehicle instead of trading it in and buy one of greater value within 120 days before or after the sale, you pay tax only on the difference (K.S.A. 79-3697). Bring signed bills of sale for both.'
+      },
+      {
+        question: 'Who keeps the license plate?',
+        answer: 'The seller removes it. If you move a plate over from a vehicle you sold or traded, the transfer is $1.50, and the old vehicle must be disposed of before the purchase or within 60 days after it.'
+      }
+    ],
+    sources: [KS_SOURCES.used, KS_SOURCES.faq, KS_SOURCES.pub1526, KS_SOURCES.rates, KS_SOURCES.transfer, KS_SOURCES.registrationFees, KS_SOURCES.soldVehicle]
+  },
+  {
+    slug: 'how-to-gift-a-car-in-kansas',
+    stateKey: 'kansas',
+    title: 'How to Gift a Car in Kansas',
+    shortTitle: 'Gift a car',
+    metaTitle: 'How to Gift a Car in Kansas',
+    metaDescription:
+      'How to gift a car in Kansas: a real gift is not taxed, sales between immediate family are exempt with Form TR-215, and you still title it within 60 days and pay the $10 title fee.',
+    cardDescription: 'No tax on gifts, family sales, the forms, and fees.',
+    intro: [
+      'A real gift of a vehicle, given with nothing paid for it, is not taxed in Kansas. A sale between immediate family members is also exempt. You still title and register the vehicle within 60 days.',
+      'Here is how to transfer the title.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Kansas Department of Revenue',
+    steps: [
+      {
+        title: 'Have the giver assign the title',
+        body: [
+          'The giver completes the assignment of title. Where the title asks for the purchase price, write the word gift.'
+        ]
+      },
+      {
+        title: 'Complete the gift paperwork',
+        body: [
+          'Fill out the Vehicle Gift Certification on the Affidavit to a Fact (Form TR-12). If the giver is your parent, child, grandparent, or grandchild, you can attach an Affidavit of Relationship (Form TR-215) instead.'
+        ]
+      },
+      {
+        title: 'Check that the transfer qualifies',
+        body: [
+          'To be a tax-free gift, nothing can be given in return. KDOR presumes a gift between spouses, parents, siblings, children, grandparents, aunts, uncles, nieces, and nephews when no money changes hands. Taking on a loan you must pay off can make the transfer taxable.'
+        ]
+      },
+      {
+        title: 'Get a lien release or the lender’s consent',
+        body: [
+          'If a lien is recorded, you need a lien release, or a Lienholder’s Consent to Transfer Ownership (Form TR-128) if the loan is not being paid off.'
+        ]
+      },
+      {
+        title: 'Title and register within 60 days',
+        body: [
+          'At the county treasurer’s office, pay the $10 title fee, the registration with its $12.25 in fees and surcharges, and the property tax. The giver removes their license plate.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, assigned to you, with gift written as the price',
+      'Form TR-12 (Vehicle Gift Certification) or Form TR-215',
+      'A lien release or Form TR-128, if a lien is recorded',
+      'Current proof of insurance',
+      'An MVE-1 inspection receipt, if the title is from another state',
+      'Payment for the title fee, registration, and property tax'
+    ],
+    calculatorNote:
+      'Enter $0 as the price for a gift or an exempt family sale. The calculator then shows no sales tax, the $10 title, and the $42.25 registration ($30 plus $12.25 in fees and surcharges).',
+    faqs: [
+      {
+        question: 'Which family sales are exempt?',
+        answer: 'Sales between lineal relatives and their spouses, with Form TR-215: parents and children (including adopted and step), grandparents and grandchildren, and a son-in-law or daughter-in-law and a parent-in-law. Sales between brothers, sisters, aunts, uncles, nephews, nieces, and cousins are taxed.'
+      },
+      {
+        question: 'What if the owner has died?',
+        answer: 'Without a transfer-on-death designation, heirs can apply with a Decedent’s Title (Form TR-83a) or the Claim of Heir Affidavit (Form TR-83b) at the county treasurer’s office.'
+      },
+      {
+        question: 'Can a vehicle be titled to pass on death?',
+        answer: 'Yes. Kansas allows vehicles to be held and titled in transfer-on-death form (K.S.A. 8-135).'
+      }
+    ],
+    sources: [KS_SOURCES.faq, KS_SOURCES.pub1526, KS_SOURCES.used, KS_SOURCES.transfer]
+  },
+  {
+    slug: 'titling-a-car-in-kansas-after-moving-from-another-state',
+    stateKey: 'kansas',
+    title: 'Titling a Car in Kansas After Moving From Another State',
+    shortTitle: 'Title a car after moving to Kansas',
+    metaTitle: 'Titling Your Car After Moving to Kansas',
+    metaDescription:
+      'New to Kansas? Get a Highway Patrol inspection, then title and register at your county treasurer. Tax paid to another state is credited, and a car used out of state may owe none.',
+    cardDescription: 'The MVE-1, the use tax credit, and the fees.',
+    intro: [
+      'When you move to Kansas, you get a Kansas Highway Patrol inspection of your vehicle, then title and register it at the county treasurer’s office in the county where it is kept.',
+      'Here is what to bring and what you pay.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Kansas Department of Revenue',
+    steps: [
+      {
+        title: 'Know when to register',
+        body: [
+          'The Division of Vehicles requires a Kansas title and registration once a vehicle has been in Kansas for 90 days, counting weekend trips away.'
+        ]
+      },
+      {
+        title: 'Get the MVE-1 inspection',
+        body: [
+          'Take the vehicle and its title to a Kansas motor vehicle inspection station for a Motor Vehicle Examination (MVE-1). If your lender holds the title, the lender faxes the front and back to the county treasurer or the inspection station.'
+        ]
+      },
+      {
+        title: 'Check whether use tax is due',
+        body: [
+          'Kansas compensating use tax can apply to a vehicle bought outside Kansas. Tax you legally paid to another state is credited, up to the Kansas amount, and none is due if the vehicle’s first use was substantial and outside Kansas. KDOR’s example is more than six months of use in the other state.'
+        ]
+      },
+      {
+        title: 'Bring your documents to the county treasurer',
+        body: [
+          'Bring the title (or the lender’s faxed copies), the pink copy of the MVE-1, proof of insurance, and your current registration from your old state.'
+        ]
+      },
+      {
+        title: 'Pay the fees and property tax',
+        body: [
+          'You pay the $10 title fee, the registration ($30 at 4,500 lbs or less, $40 over, $165 for an all-electric car, $100 for a plug-in hybrid), $12.25 in fees and surcharges (a $5 county service fee, a $2 Highway Patrol surcharge, a $1.25 surcharge, and a $4 modernization surcharge), and the property tax on the vehicle.'
+        ]
+      }
+    ],
+    checklist: [
+      'Your out-of-state title, or your lender’s faxed copy of it',
+      'The pink copy of the MVE-1',
+      'Proof of insurance',
+      'Your current out-of-state registration',
+      'Proof of tax paid to another state, if you claim the credit',
+      'Payment for the title, registration, and property tax'
+    ],
+    calculatorNote:
+      'Enter $0 as the price if no Kansas use tax is due. The calculator then shows the $10 title and the $42.25 registration with its $12.25 in fees and surcharges, or $177.25 for an all-electric car; property tax and any local county fee are extra.',
+    faqs: [
+      {
+        question: 'Do I pay Kansas tax on a car I already own?',
+        answer: 'Often not. No use tax is due if the vehicle’s first use was substantial and outside Kansas, and tax paid to another state is credited up to the Kansas amount.'
+      },
+      {
+        question: 'My lender has the title. What do I do?',
+        answer: 'The lender faxes the front and back of the title to the county treasurer or the inspection station. If the other state holds the title electronically, your current registration serves as proof of ownership while the county asks for the title.'
+      },
+      {
+        question: 'Is the MVE-1 a safety or emissions inspection?',
+        answer: 'No. It is a vehicle examination before titling. Kansas has no safety or emissions inspection program.'
+      }
+    ],
+    sources: [KS_SOURCES.faq, KS_SOURCES.used, KS_SOURCES.pub1526, KS_SOURCES.transfer, KS_SOURCES.registrationFees]
+  },
+  {
+    slug: 'how-to-title-a-private-car-sale-in-mississippi',
+    stateKey: 'mississippi',
+    title: 'How to Title a Private Car Sale in Mississippi',
+    shortTitle: 'Title a private car sale',
+    metaTitle: 'Titling a Private Car Sale in Mississippi',
+    metaDescription:
+      'Step-by-step guide to titling a car bought from a private seller in Mississippi: 30 business days, the 5% casual sales tax on the state’s value, the $9 title, the tag, and ad valorem tax.',
+    cardDescription: '30 business days, the 5% tax, the title, and the tag.',
+    intro: [
+      'In Mississippi you title and register a car bought from a private seller at your county tax collector within 30 business days. You pay a 5% casual sales tax, figured on the Department of Revenue’s value for the vehicle rather than the price you paid, unless the vehicle is 10 or more years old.',
+      'Here is the order to do it in, what it costs, and what to bring.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Mississippi Department of Revenue',
+    steps: [
+      {
+        title: 'Get the signed title',
+        body: [
+          'The seller signs the title over to you and fills in the odometer reading. For a vehicle titled in another state, bring that state’s title and an odometer disclosure statement.'
+        ]
+      },
+      {
+        title: 'Get insurance',
+        body: [
+          'Mississippi requires liability insurance and an insurance card in the vehicle. It is not checked at registration, but you need it to drive.'
+        ]
+      },
+      {
+        title: 'Register within 30 business days',
+        body: [
+          'Go to the tax collector in the county where the vehicle is kept within 30 business days of the purchase. If you bought it outside your home county, you have 48 hours to bring it home and then the 30 business days. Registering late brings the standard penalties plus an additional $250 penalty.'
+        ]
+      },
+      {
+        title: 'Pay the casual sales tax',
+        body: [
+          'A private sale owes the 5% casual sales tax on the vehicle’s value from the Department of Revenue’s assessment schedule, not on the price you paid. No trade-in credit applies to a private sale.',
+          'A vehicle 10 or more years old owes no casual sales tax (35 Miss. Admin. Code Part IV, 3.02.104). The regulation counts from the date of manufacture; this site figures the age from the model year, counting the current model year as year 1.'
+        ]
+      },
+      {
+        title: 'Pay the title, tag, and ad valorem tax',
+        body: [
+          'The title is $9. The tag is $14 plus a $15 privilege tax for a car ($29), or $14 plus $8 for a motorcycle ($22). Ad valorem tax is set by your county’s millage on 30% of the vehicle’s original MSRP, reduced for age.',
+          'An electric vehicle also pays a yearly fee with a base of $150 and a hybrid $75. The law raises these amounts each July for inflation, so your county’s figure may be higher.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, signed over to you, with the odometer reading',
+      'An odometer disclosure statement, for a vehicle from another state',
+      'Your proof of insurance',
+      'Your driver’s license',
+      'Payment for the casual sales tax, title, tag, privilege tax, and ad valorem tax'
+    ],
+    calculatorNote:
+      'The calculator applies 5% to the price you enter, or no tax for a vehicle 10 or more model years old; use the state’s value for your vehicle if you know it. It adds the $9 title and the $29 car registration. Ad valorem tax is extra.',
+    faqs: [
+      {
+        question: 'Is the tax figured on what I paid?',
+        answer: 'No. The Department of Revenue says the casual sales tax is calculated from a set value for that kind of vehicle, and the purchase price is not used.'
+      },
+      {
+        question: 'Can I put my old tag on the car?',
+        answer: 'No. A Mississippi tag belongs to both the vehicle and the owner, so it cannot move to a new vehicle. You can turn in the old tag and use the unused registration as a credit.'
+      },
+      {
+        question: 'How long is a dealer drive-out tag good for?',
+        answer: 'Seven days from the purchase. In a private sale, plan to register within the 30 business days.'
+      }
+    ],
+    sources: [MS_SOURCES.registration, MS_SOURCES.faq, MS_SOURCES.businessFaq, MS_SOURCES.titles, MS_SOURCES.adValorem, MS_SOURCES.regulation]
+  },
+  {
+    slug: 'how-to-gift-a-car-in-mississippi',
+    stateKey: 'mississippi',
+    title: 'How to Gift a Car in Mississippi',
+    shortTitle: 'Gift a car',
+    metaTitle: 'How to Gift a Car in Mississippi',
+    metaDescription:
+      'How to gift a car in Mississippi: transfers between spouses, parents and children, grandparents and grandchildren, and siblings owe no casual sales tax; other gifts do.',
+    cardDescription: 'Which family gifts are tax-free, the title, and fees.',
+    intro: [
+      'Mississippi does not charge casual sales tax on a vehicle passed between a husband and wife, a parent and child, a grandparent and grandchild, or siblings. A gift from anyone else, including cousins, aunts, uncles, and in-laws, owes the 5% tax.',
+      'Here is how to transfer the title.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Mississippi Department of Revenue',
+    steps: [
+      {
+        title: 'Have the giver sign the title',
+        body: [
+          'The giver signs the title over to you, with the odometer reading filled in.'
+        ]
+      },
+      {
+        title: 'Check whether the relationship is exempt',
+        body: [
+          'The exempt transfers are between a husband and wife, a parent and child, a grandparent and grandchildren, and siblings, and a vehicle passed on under a will or by law when someone dies without one (35 Miss. Admin. Code Part IV, 3.02.104).'
+        ]
+      },
+      {
+        title: 'Know when the tax still applies',
+        body: [
+          'The Department of Revenue says casual sales tax is due even when a vehicle is given to you by a relative outside those relationships. It is figured on the state’s value for the vehicle. A vehicle 10 or more years old owes none, whoever gives it to you.'
+        ]
+      },
+      {
+        title: 'Do not use a dealer for the transfer',
+        body: [
+          'Running the transfer through a licensed dealer voids these exemptions, and the dealer collects the sales tax.'
+        ]
+      },
+      {
+        title: 'Register within 30 business days',
+        body: [
+          'At your county tax collector, pay the $9 title fee, the tag and privilege tax, and the ad valorem tax.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, signed over to you',
+      'Proof of the family relationship, if the county asks',
+      'Your proof of insurance',
+      'Your driver’s license',
+      'Payment for the title, tag, privilege tax, ad valorem tax, and any casual sales tax'
+    ],
+    calculatorNote:
+      'For an exempt family transfer, enter $0 as the price; the calculator then shows the $9 title and the $29 registration. For a taxable gift, enter the state’s value for the vehicle.',
+    faqs: [
+      {
+        question: 'Is a gift from my aunt taxed?',
+        answer: 'Yes. Transfers between cousins, aunts, uncles, and in-laws owe the casual sales tax, gift or not.'
+      },
+      {
+        question: 'What about a car I inherit?',
+        answer: 'A vehicle transferred under a will, or under the law that divides the property of someone who died without a will, owes no casual sales tax.'
+      },
+      {
+        question: 'What about a transfer to my trust or my LLC?',
+        answer: 'Transfers between a trustee and a beneficiary, and between an LLC or partnership and one of its owners, are exempt with a completed Affidavit of Motor Vehicle Title Transfer.'
+      }
+    ],
+    sources: [MS_SOURCES.regulation, MS_SOURCES.businessFaq, MS_SOURCES.registration, MS_SOURCES.titles]
+  },
+  {
+    slug: 'titling-a-car-in-mississippi-after-moving-from-another-state',
+    stateKey: 'mississippi',
+    title: 'Titling a Car in Mississippi After Moving From Another State',
+    shortTitle: 'Title a car after moving to Mississippi',
+    metaTitle: 'Titling Your Car After Moving to Mississippi',
+    metaDescription:
+      'New to Mississippi? Register your car within 30 days at your county tax collector. Bring your old title and an odometer statement, and pay the $9 title, the tag, and ad valorem tax.',
+    cardDescription: '30 days, the title, the tag, and ad valorem tax.',
+    intro: [
+      'As a new Mississippi resident with a current registration from your old state, you have 30 days to register your vehicle at your county tax collector.',
+      'Here is what to bring and what you pay.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Mississippi Department of Revenue',
+    steps: [
+      {
+        title: 'Plan for 30 days',
+        body: [
+          'The Department of Revenue gives new residents 30 days if the vehicle has a current registration and valid plate from the previous state. Registering late brings penalties, and a vehicle never registered in your old state does not get the Legislative Tag Credit.'
+        ]
+      },
+      {
+        title: 'Gather your documents',
+        body: [
+          'Bring the title from your old state and an odometer disclosure statement. If the vehicle was never titled, bring the Manufacturer’s Certificate of Origin.'
+        ]
+      },
+      {
+        title: 'Register in the right county',
+        body: [
+          'Register at the tax collector in the county where the vehicle is kept overnight.'
+        ]
+      },
+      {
+        title: 'Pay the title and tag',
+        body: [
+          'The title is $9. The tag is $14 plus a $15 privilege tax for a car, or $8 for a motorcycle.'
+        ]
+      },
+      {
+        title: 'Pay the ad valorem tax',
+        body: [
+          'The county figures ad valorem tax from 30% of the original MSRP, reduced for age, times the local millage, less the Legislative Tag Credit.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title from your old state',
+      'An odometer disclosure statement',
+      'Your current out-of-state registration',
+      'Your proof of insurance',
+      'Payment for the title, tag, privilege tax, and ad valorem tax'
+    ],
+    calculatorNote:
+      'Enter $0 as the price for a vehicle you already own. The calculator then shows the $9 title and the $29 car registration; ad valorem tax is extra.',
+    faqs: [
+      {
+        question: 'I bought the car out of state just before moving. Does tax paid there count?',
+        answer: 'The Department of Revenue says sales tax paid to another state is not credited toward Mississippi tax on a vehicle purchased in another state and registered here.'
+      },
+      {
+        question: 'I am in the military or a student. Do I have to register here?',
+        answer: 'Military members and full-time students who claim another state as home do not have to register in Mississippi.'
+      },
+      {
+        question: 'Can I transfer my old plates?',
+        answer: 'No. You get a Mississippi tag at registration.'
+      }
+    ],
+    sources: [MS_SOURCES.registration, MS_SOURCES.faq, MS_SOURCES.titles, MS_SOURCES.adValorem]
+  },
+  {
+    slug: 'how-to-title-a-private-car-sale-in-new-mexico',
+    stateKey: 'new-mexico',
+    title: 'How to Title a Private Car Sale in New Mexico',
+    shortTitle: 'Title a private car sale',
+    metaTitle: 'Titling a Private Car Sale in New Mexico',
+    metaDescription:
+      'Step-by-step guide to titling a car bought from a private seller in New Mexico: 30 days, the 4% excise tax and the 80% NADA rule, the trade-in deduction, the title, and registration.',
+    cardDescription: '30 days, the 4% excise tax, NADA, and registration.',
+    intro: [
+      'In New Mexico you apply for the title within 30 calendar days of buying a car from a private seller. You pay the 4% Motor Vehicle Excise Tax instead of sales tax, on the higher of your price or 80% of the NADA average trade-in value.',
+      'Here is the order to do it in, what it costs, and what to bring.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'New Mexico MVD',
+    steps: [
+      {
+        title: 'Get the signed title',
+        body: [
+          'The seller signs the title over to you and fills in your name, the purchase date, the selling price, and the odometer reading. Both of you sign the odometer statement. If the title has no room for the sale details, use a Bill of Sale (MVD Form 10009).'
+        ]
+      },
+      {
+        title: 'Get insurance',
+        body: [
+          'New Mexico requires at least $25,000 per person and $50,000 per accident for injury, and $10,000 for property damage. Bring proof to MVD.'
+        ]
+      },
+      {
+        title: 'Apply within 30 calendar days',
+        body: [
+          'Take the title, the Application for Title and Registration (MVD Form 10002), proof of insurance, one proof of identity, and two proofs of New Mexico residency to an MVD office. After 30 calendar days MVD adds a $20 late transfer fee, and after 90 days a 50% penalty on the excise tax.'
+        ]
+      },
+      {
+        title: 'Pay the 4% excise tax',
+        body: [
+          'MVD taxes the higher of your price or 80% of the NADA average trade-in value. A vehicle you trade toward the purchase reduces the price; bring a copy of its title or registration. If the vehicle is worth less, you can ask for a refund later with a Request for Refund (MVD-10208) and evidence such as a repair estimate.'
+        ]
+      },
+      {
+        title: 'Pay the title and registration',
+        body: [
+          'The title is $5. Registration depends on the vehicle’s weight and how many years it has been registered. For a vehicle over 3,000 lbs it is $76 a year for the first five years and $62.25 after, including the $2 administrative, $2 insurance enforcement, $0.50 beautification, and $1.50 tire recycling fees. A motorcycle is $23.50. In Bernalillo County you also need an emissions certificate. The seller keeps the plate.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, signed over to you, with the price, date, and odometer reading',
+      'Form MVD 10002, and Form MVD 10009 if the title has no room for the sale details',
+      'Proof of insurance',
+      'One proof of identity and two proofs of New Mexico residency',
+      'Proof of any trade-in, and an emissions certificate in Bernalillo County',
+      'Payment for the excise tax, title, and registration'
+    ],
+    calculatorNote:
+      'The calculator applies 4% to the price you enter less any trade-in; if 80% of the NADA average trade-in value is higher, enter that instead. It adds the $5 title and the registration for a vehicle over 3,000 lbs.',
+    faqs: [
+      {
+        question: 'Is there sales tax on a private car sale in New Mexico?',
+        answer: 'Not gross receipts tax. The 4% Motor Vehicle Excise Tax applies instead, paid when you apply for the title (NMSA 7-14-4 and 7-14-5).'
+      },
+      {
+        question: 'What if I paid less than the NADA value?',
+        answer: 'MVD still taxes 80% of the NADA average trade-in value. To be taxed on less, file a Request for Refund with evidence of the lower value; confirming the price paid is not enough.'
+      },
+      {
+        question: 'Will an electric car cost more to register?',
+        answer: 'Starting January 1, 2027, New Mexico adds a yearly fee of $70 for an electric vehicle and $35 for a plug-in hybrid. It does not apply before then.'
+      }
+    ],
+    sources: [NM_SOURCES.buying, NM_SOURCES.register, NM_SOURCES.manual, NM_SOURCES.titles, NM_SOURCES.feeManual]
+  },
+  {
+    slug: 'how-to-gift-a-car-in-new-mexico',
+    stateKey: 'new-mexico',
+    title: 'How to Gift a Car in New Mexico',
+    shortTitle: 'Gift a car',
+    metaTitle: 'How to Gift a Car in New Mexico',
+    metaDescription:
+      'How to gift a car in New Mexico: a real gift owes no excise tax with a notarized Affidavit of Gift (MVD-10018) signed by both people. Without it, MVD taxes the transfer as a sale.',
+    cardDescription: 'No tax with the notarized gift affidavit, plus fees.',
+    intro: [
+      'A real gift of a vehicle is not a sale in New Mexico, so no excise tax is due. MVD requires a notarized Affidavit of Gift of Motor Vehicle or Boat signed by both people.',
+      'Here is how to transfer the title.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'New Mexico MVD',
+    steps: [
+      {
+        title: 'Have the giver sign the title',
+        body: [
+          'The giver signs the title over to you and completes the odometer statement with you.'
+        ]
+      },
+      {
+        title: 'Complete the Affidavit of Gift',
+        body: [
+          'Both of you sign the Affidavit of Gift of Motor Vehicle or Boat (MVD Form 10018) in front of a notary. It states under penalty of perjury that the vehicle was a gift.'
+        ]
+      },
+      {
+        title: 'Know what happens without it',
+        body: [
+          'Without the affidavit, MVD treats the transfer as a sale and taxes the higher of the price or the vehicle’s reasonable value.'
+        ]
+      },
+      {
+        title: 'Apply within 30 calendar days',
+        body: [
+          'Bring the title, the affidavit, Form MVD 10002, proof of insurance, and your identity and residency documents to MVD. A $20 late transfer fee applies after 30 calendar days.'
+        ]
+      },
+      {
+        title: 'Pay the title and registration',
+        body: [
+          'You pay the $5 title fee and the registration. No excise tax is due on a real gift.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, signed over to you',
+      'The notarized Affidavit of Gift (MVD Form 10018), signed by both of you',
+      'Form MVD 10002',
+      'Proof of insurance',
+      'One proof of identity and two proofs of New Mexico residency',
+      'Payment for the title and registration'
+    ],
+    calculatorNote:
+      'Enter $0 as the price. The calculator then shows no excise tax, the $5 title, and the registration.',
+    faqs: [
+      {
+        question: 'Does a family sale count as a gift?',
+        answer: 'Only if nothing is paid. A sale between family members for a price owes the 4% excise tax like any other sale.'
+      },
+      {
+        question: 'Do both signatures really need a notary?',
+        answer: 'Yes. MVD requires the donor’s and the recipient’s signatures on the Affidavit of Gift to be notarized.'
+      },
+      {
+        question: 'Is there a penalty for titling late?',
+        answer: 'Yes. MVD adds a $20 late transfer fee if you apply more than 30 calendar days after the transfer.'
+      }
+    ],
+    sources: [NM_SOURCES.register, NM_SOURCES.manual, NM_SOURCES.buying]
+  },
+  {
+    slug: 'titling-a-car-in-new-mexico-after-moving-from-another-state',
+    stateKey: 'new-mexico',
+    title: 'Titling a Car in New Mexico After Moving From Another State',
+    shortTitle: 'Title a car after moving to New Mexico',
+    metaTitle: 'Titling Your Car After Moving to New Mexico',
+    metaDescription:
+      'New to New Mexico? Get a VIN inspection, then title and register at MVD. A car you bought out of state at least 30 days before moving owes no excise tax.',
+    cardDescription: 'The VIN inspection, the moving-in exemption, and fees.',
+    intro: [
+      'When you move to New Mexico, you title and register your vehicle at MVD after a VIN inspection. A vehicle you bought out of state for personal use at least 30 days before moving owes no excise tax.',
+      'Here is what to bring and what you pay.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'New Mexico MVD',
+    steps: [
+      {
+        title: 'Get a VIN inspection',
+        body: [
+          'A vehicle coming from another state needs a VIN inspection. MVD offices do them, though not every office and some only by appointment, and certified VIN inspectors at partner offices can do them too.'
+        ]
+      },
+      {
+        title: 'Check whether excise tax applies',
+        body: [
+          'A vehicle you acquired out of state for personal use at least 30 days before moving to New Mexico is exempt from the excise tax (NMSA 7-14-6). Otherwise the 4% tax applies.'
+        ]
+      },
+      {
+        title: 'Handle a loan',
+        body: [
+          'If there is a lien and the title is in another state, MVD orders the title from your lender. Give MVD the lender’s name and address.'
+        ]
+      },
+      {
+        title: 'Bring your documents',
+        body: [
+          'Bring your out-of-state title, Form MVD 10002, proof of New Mexico insurance, one proof of identity, and two proofs of New Mexico residency. In Bernalillo County, also bring an emissions certificate.'
+        ]
+      },
+      {
+        title: 'Pay the title and registration',
+        body: [
+          'You pay the $5 title fee and the registration, which depends on the vehicle’s weight and age.'
+        ]
+      }
+    ],
+    checklist: [
+      'Your out-of-state title, or your lender’s name and address',
+      'A completed VIN inspection',
+      'Form MVD 10002',
+      'Proof of insurance',
+      'One proof of identity and two proofs of New Mexico residency',
+      'An emissions certificate, in Bernalillo County'
+    ],
+    calculatorNote:
+      'Enter $0 as the price if your vehicle is exempt. The calculator then shows the $5 title and the registration for a vehicle over 3,000 lbs.',
+    faqs: [
+      {
+        question: 'Do I pay excise tax on the car I brought with me?',
+        answer: 'Not if you acquired it out of state for personal use at least 30 days before moving to New Mexico.'
+      },
+      {
+        question: 'Where do I get the VIN inspection?',
+        answer: 'At an MVD office that offers it, or from a certified VIN inspector at a participating partner office. Call ahead, since some offices need an appointment.'
+      },
+      {
+        question: 'Do I need an emissions test?',
+        answer: 'Only if you live in Bernalillo County.'
+      }
+    ],
+    sources: [NM_SOURCES.register, NM_SOURCES.titles, NM_SOURCES.manual]
+  },
+  {
+    slug: 'how-to-title-a-private-car-sale-in-nebraska',
+    stateKey: 'nebraska',
+    title: 'How to Title a Private Car Sale in Nebraska',
+    shortTitle: 'Title a private car sale',
+    metaTitle: 'Titling a Private Car Sale in Nebraska',
+    metaDescription:
+      'Step-by-step guide to titling a car bought from a private seller in Nebraska: 30 days, sales tax at your home rate, the $10 title, Form 6, and the yearly Motor Vehicle Tax and Fee.',
+    cardDescription: '30 days, your home tax rate, the title, and Form 6.',
+    intro: [
+      'In Nebraska you title a car bought from a private seller at the county treasurer within 30 days. You pay sales tax at the rate where you live: the 5.5% state rate plus 0% to 2.0% local.',
+      'Here is the order to do it in, what it costs, and what to bring.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Nebraska DMV and Department of Revenue',
+    steps: [
+      {
+        title: 'Get the signed title',
+        body: [
+          'Every owner named on the title signs it in the seller’s section, and the seller completes the odometer certification. Any lien must be released on the face of the title first.',
+          'Your name, address, and signature go in the purchaser’s section at the time of the sale. A title the seller signed without the buyer’s information is an open title, and the county treasurer will confiscate it.'
+        ]
+      },
+      {
+        title: 'Get a bill of sale or Form 6',
+        body: [
+          'The seller gives you a bill of sale or a completed Nebraska Sales/Use Tax and Tire Fee Statement (DOR Form 6).'
+        ]
+      },
+      {
+        title: 'Apply within 30 days',
+        body: [
+          'Apply for the title at your county treasurer within 30 days of the purchase. Sales tax paid within 30 days owes no penalty or interest.'
+        ]
+      },
+      {
+        title: 'Pay the sales tax and title fee',
+        body: [
+          'Sales tax is 5.5% plus your local rate of up to 2.0%. If you trade a motor vehicle, motorboat, or ATV/UTV to the seller at the time of the sale, its trade-in allowance comes off the taxable price. The title is $10, plus $7 to note a lien.'
+        ]
+      },
+      {
+        title: 'Register the vehicle',
+        body: [
+          'Registration is $28.70 for a car with new plates: the $15 fee, $5.50 in fees on every registration, and $8.20 for two plates. The county also collects the yearly Motor Vehicle Tax and Motor Vehicle Fee, based on the MSRP and the vehicle’s age. An electric vehicle adds a $150 alternative fuel fee and a plug-in hybrid $75.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, signed by every owner, with your purchaser section complete',
+      'A bill of sale or DOR Form 6',
+      'Proof of insurance',
+      'Your driver’s license',
+      'Payment for the sales tax, title, registration, and Motor Vehicle Tax and Fee'
+    ],
+    calculatorNote:
+      'The calculator shows the 5.5% state tax and a range for local tax, the $10 title, the registration, and a year of the Motor Vehicle Tax and Fee from the MSRP you enter.',
+    faqs: [
+      {
+        question: 'What sales tax rate do I pay?',
+        answer: 'The 5.5% state rate plus the local rate where you live: up to 2.0% in a city, 0.5% in Dakota County outside cities with a local tax, and none elsewhere.'
+      },
+      {
+        question: 'Can my spouse sign the title for me?',
+        answer: 'No. The DMV says spouses cannot sign as an agent for one another when transferring ownership.'
+      },
+      {
+        question: 'Can I name a beneficiary on the title?',
+        answer: 'Yes. You can list a Transfer on Death beneficiary, including a trust, on the title application.'
+      }
+    ],
+    sources: [NE_SOURCES.transfer, NE_SOURCES.treasurer, NE_SOURCES.rates, NE_SOURCES.fees, NE_SOURCES.fuelFee]
+  },
+  {
+    slug: 'how-to-gift-a-car-in-nebraska',
+    stateKey: 'nebraska',
+    title: 'How to Gift a Car in Nebraska',
+    shortTitle: 'Gift a car',
+    metaTitle: 'How to Gift a Car in Nebraska',
+    metaDescription:
+      'How to gift a car in Nebraska: a real gift is not taxed if the giver paid sales tax when they bought it. Paying off the giver’s debt counts as a sale. Title it within 30 days.',
+    cardDescription: 'When a gift is tax-free, the title, and fees.',
+    intro: [
+      'A vehicle received as a gift is not subject to Nebraska sales tax, as long as the person giving it paid the tax on their original purchase.',
+      'Here is how to transfer the title.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Nebraska DMV and Department of Revenue',
+    steps: [
+      {
+        title: 'Have the giver sign the title',
+        body: [
+          'Every owner named on the title signs it over, and any lien is released first. Fill in your purchaser section at the same time.'
+        ]
+      },
+      {
+        title: 'Make sure it is a real gift',
+        body: [
+          'The transfer must be unconditional, with nothing given in return. Consideration is not limited to money: paying off the giver’s debt in exchange for the title is a sale, taxed on the payoff amount.'
+        ]
+      },
+      {
+        title: 'Show the giver paid tax',
+        body: [
+          'The gift is tax-free when the giver paid sales tax on the original purchase. If you cannot show that, the county collects tax on the original purchase price.'
+        ]
+      },
+      {
+        title: 'Claim the gift on Form 6',
+        body: [
+          'Complete DOR Form 6, claiming the gift exemption and signing as the purchaser and the person claiming it. Claiming an exemption that does not apply carries a penalty.'
+        ]
+      },
+      {
+        title: 'Title and register within 30 days',
+        body: [
+          'At your county treasurer, pay the $10 title fee, the registration, and the Motor Vehicle Tax and Fee.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, signed over to you',
+      'DOR Form 6, claiming the gift exemption',
+      'Evidence the giver paid sales tax, if the county asks',
+      'Proof of insurance',
+      'Payment for the title, registration, and Motor Vehicle Tax and Fee'
+    ],
+    calculatorNote:
+      'Enter $0 as the price for a gift. The calculator then shows no sales tax, the $10 title, the registration, and the Motor Vehicle Tax and Fee.',
+    faqs: [
+      {
+        question: 'Is a sale to my son for a small price a gift?',
+        answer: 'No. Any payment makes it a sale, taxed on the price paid. Nebraska has no separate exemption for family sales.'
+      },
+      {
+        question: 'What about a transfer into my trust?',
+        answer: 'A transfer into or out of a revocable or irrevocable trust is treated as a gift and is not taxed, provided the tax was paid when the vehicle was bought.'
+      },
+      {
+        question: 'What about an inherited vehicle?',
+        answer: 'An inherited vehicle is treated like a gift: no tax, provided the person who died paid the tax on the original purchase. A Transfer on Death title or a small estate affidavit can move it without probate.'
+      }
+    ],
+    sources: [NE_SOURCES.treasurer, NE_SOURCES.transfer, NE_SOURCES.fees]
+  },
+  {
+    slug: 'titling-a-car-in-nebraska-after-moving-from-another-state',
+    stateKey: 'nebraska',
+    title: 'Titling a Car in Nebraska After Moving From Another State',
+    shortTitle: 'Title a car after moving to Nebraska',
+    metaTitle: 'Titling Your Car After Moving to Nebraska',
+    metaDescription:
+      'New to Nebraska? A car already licensed in another state owes no Nebraska sales tax. Get a sheriff’s inspection, then title it with the county treasurer for $10.',
+    cardDescription: 'No tax on a licensed car, the inspection, and fees.',
+    intro: [
+      'A vehicle coming into Nebraska that was licensed for the road in another state owes no Nebraska sales tax. You get a sheriff’s inspection and title it with your county treasurer.',
+      'Here is what to bring and what you pay.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Nebraska DMV and Department of Revenue',
+    steps: [
+      {
+        title: 'Know when to register',
+        body: [
+          'The DMV requires a vehicle to be registered in Nebraska once its owner has been in the state for 30 or more continuous days, unless Nebraska has reciprocity with the old state, in which case the plates are good until they expire. A new resident also needs a Nebraska driver’s license within 30 days.'
+        ]
+      },
+      {
+        title: 'Get a sheriff’s inspection',
+        body: [
+          'Every vehicle brought into Nebraska from another state needs a sheriff’s inspection, including one that only had a registration there. Ask your county treasurer where the inspection station is.'
+        ]
+      },
+      {
+        title: 'Bring your out-of-state title',
+        body: [
+          'Surrender the title from your old state to the county treasurer. If your old state does not issue titles, bring the last registration and a bill of sale.'
+        ]
+      },
+      {
+        title: 'Check whether sales tax applies',
+        body: [
+          'No sales tax is due on a vehicle licensed for the road in another state before it came to Nebraska. If you just bought it out of state, tax you properly paid there is credited toward the Nebraska and local tax.'
+        ]
+      },
+      {
+        title: 'Pay the title and registration',
+        body: [
+          'You pay the $10 title fee, the registration, and the yearly Motor Vehicle Tax and Fee.'
+        ]
+      }
+    ],
+    checklist: [
+      'Your out-of-state title, or the last registration and a bill of sale',
+      'The sheriff’s inspection',
+      'Proof of insurance',
+      'Your driver’s license',
+      'Proof of tax paid to another state, if you bought the vehicle recently',
+      'Payment for the title, registration, and Motor Vehicle Tax and Fee'
+    ],
+    calculatorNote:
+      'Enter $0 as the price for a vehicle you already had licensed in another state. The calculator then shows the $10 title, the registration, and the Motor Vehicle Tax and Fee from the MSRP you enter.',
+    faqs: [
+      {
+        question: 'Do I pay Nebraska sales tax on the car I moved with?',
+        answer: 'Not if it was licensed for operation on the highways of another state, even a state with no sales tax.'
+      },
+      {
+        question: 'I am a student. Do I have to register here?',
+        answer: 'Not if you attend school full time in Nebraska and your vehicle is registered in your home state.'
+      },
+      {
+        question: 'I am in the military. Do I owe Nebraska tax?',
+        answer: 'Nonresident military members who registered the vehicle in their home state do not owe Nebraska sales or use tax.'
+      }
+    ],
+    sources: [NE_SOURCES.outOfState, NE_SOURCES.nonResident, NE_SOURCES.treasurer, NE_SOURCES.fees]
+  },
+  {
+    slug: 'how-to-title-a-private-car-sale-in-idaho',
+    stateKey: 'idaho',
+    title: 'How to Title a Private Car Sale in Idaho',
+    shortTitle: 'Title a private car sale',
+    metaTitle: 'Titling a Private Car Sale in Idaho',
+    metaDescription:
+      'Step-by-step guide to titling a car bought from a private seller in Idaho: 30 days, the 6% sales tax on the full price, the $14 title plus county fees, and registration by age.',
+    cardDescription: '30 days, 6% on the full price, the title, and fees.',
+    intro: [
+      'In Idaho you title a car bought from a private seller at a county assessor’s motor vehicle office within 30 days. You pay 6% sales tax on the full price; private sales get no trade-in allowance.',
+      'Here is the order to do it in, what it costs, and what to bring.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Idaho Transportation Department and State Tax Commission',
+    steps: [
+      {
+        title: 'Get the signed title and a bill of sale',
+        body: [
+          'The seller signs the title over to you, releasing any lien. The seller writes the total price on a bill of sale, and both of you sign it; you need the original as proof of the price.'
+        ]
+      },
+      {
+        title: 'Complete the odometer disclosure',
+        body: [
+          'A vehicle newer than 2010 and under 16,000 lbs needs an odometer disclosure. A vehicle coming from another state, or never titled in Idaho, also needs a VIN inspection by an officer, a DMV employee, or a licensed Idaho dealer.'
+        ]
+      },
+      {
+        title: 'File within 30 days',
+        body: [
+          'Take the documents to a county assessor’s motor vehicle office within 30 days of the transfer. After that, ITD adds a $20 late-filing penalty.'
+        ]
+      },
+      {
+        title: 'Pay the sales tax and title fee',
+        body: [
+          'The county collects 6% sales tax on the total price when you apply for the title. The state title fee is $14, and most counties add a title administration fee, for totals from $14 to $40.'
+        ]
+      },
+      {
+        title: 'Register the vehicle',
+        body: [
+          'Passenger registration is $69 for a vehicle one or two years old, $57 for three to six years, and $45 for seven or more, plus a $1.25 EMS fee, a $3 State Police fee, $3.75 for each new plate, and your county’s administrative fee. An electric vehicle adds $140 a year and a plug-in hybrid $75.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, signed over to you, with any lien released',
+      'The original bill of sale, signed by both of you, showing the price',
+      'An odometer disclosure, if required',
+      'A VIN inspection, for a vehicle from another state',
+      'Payment for the sales tax, title, and registration'
+    ],
+    calculatorNote:
+      'The calculator shows 6% of the price, the $14 state title fee, and the registration for the vehicle’s age with the EMS, State Police, and plate fees: $77, $65, or $53. Your county’s administrative fee ($3 to $14) and title fee ($0 to $26) are extra.',
+    faqs: [
+      {
+        question: 'Can I deduct a trade-in on a private sale?',
+        answer: 'No. The Tax Commission says there are no trade-in allowances in private party sales; a trade-in only counts when a retailer or dealer takes it for resale.'
+      },
+      {
+        question: 'Why does my county’s title fee differ?',
+        answer: 'Counties add their own title administration fee to the $14 state fee, from nothing up to $26.'
+      },
+      {
+        question: 'What if the seller cannot give me a released title?',
+        answer: 'A bill of sale can be used, but it takes extra steps through the Conditional Title Statement of Facts process.'
+      }
+    ],
+    sources: [ID_SOURCES.titles, ID_SOURCES.privateSales, ID_SOURCES.factSheet, ID_SOURCES.registrations]
+  },
+  {
+    slug: 'how-to-gift-a-car-in-idaho',
+    stateKey: 'idaho',
+    title: 'How to Gift a Car in Idaho',
+    shortTitle: 'Gift a car',
+    metaTitle: 'How to Gift a Car in Idaho',
+    metaDescription:
+      'How to gift a car in Idaho: a gift is tax-free with Form ST-133GT when nothing is given back and no loan is owed, and family sales between close relatives are exempt with Form ST-133.',
+    cardDescription: 'The gift and family exemptions, forms, and fees.',
+    intro: [
+      'A gift of a vehicle is exempt from Idaho sales and use tax when nothing is given in return and no debt or loan comes with it. A sale between close relatives can also be exempt.',
+      'Here is how to transfer the title.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Idaho Transportation Department and State Tax Commission',
+    steps: [
+      {
+        title: 'Have the giver sign the title',
+        body: [
+          'The giver signs the title over to you. Any loan on the vehicle must be paid off; a gift does not qualify if either of you owes money on it.'
+        ]
+      },
+      {
+        title: 'Check that it is an exempt gift',
+        body: [
+          'The giver must receive nothing of value for it, your relationship must support a gift, and you must not take over any of the giver’s debts. Taking over payments makes it a sale.'
+        ]
+      },
+      {
+        title: 'Complete Form ST-133GT',
+        body: [
+          'Both of you sign the Use Tax Exemption Certificate, Gift Transfer Affidavit (Form ST-133GT). Bring it when you title the vehicle.'
+        ]
+      },
+      {
+        title: 'For a family sale, use Form ST-133',
+        body: [
+          'A sale is exempt only between a parent and child, a grandparent and grandchild, or siblings, and only if the family member paid sales or use tax when they bought the vehicle. Cousins, aunts, uncles, and foster children do not qualify.'
+        ]
+      },
+      {
+        title: 'Title within 30 days',
+        body: [
+          'At a county assessor’s motor vehicle office, pay the $14 title fee plus any county title fee, and the registration. A $20 penalty applies after 30 days.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, signed over to you',
+      'Form ST-133GT for a gift, or Form ST-133 for a family sale',
+      'An odometer disclosure, if required',
+      'Proof of insurance',
+      'Payment for the title and registration'
+    ],
+    calculatorNote:
+      'Enter $0 as the price for an exempt gift or family sale. The calculator then shows no tax, the $14 state title fee, and the registration.',
+    faqs: [
+      {
+        question: 'Is a gift from my aunt tax-free?',
+        answer: 'It can be, if it meets the gift conditions and you file Form ST-133GT. The family sale exemption does not cover aunts, but a true gift does not depend on the relationship being parent, child, grandparent, or sibling.'
+      },
+      {
+        question: 'Does the giver have to have paid tax?',
+        answer: 'For a family sale, yes. For a gift, the Tax Commission says the giver must have paid sales or use tax when they bought the vehicle; buying a vehicle to give it away does not avoid the tax.'
+      },
+      {
+        question: 'What if I take over the loan?',
+        answer: 'Then it is not a gift. Tax is due on the amount of the debt you take over.'
+      }
+    ],
+    sources: [ID_SOURCES.privateSales, ID_SOURCES.titles, ID_SOURCES.factSheet]
+  },
+  {
+    slug: 'titling-a-car-in-idaho-after-moving-from-another-state',
+    stateKey: 'idaho',
+    title: 'Titling a Car in Idaho After Moving From Another State',
+    shortTitle: 'Title a car after moving to Idaho',
+    metaTitle: 'Titling Your Car After Moving to Idaho',
+    metaDescription:
+      'New to Idaho? Title and register your car within 90 days. A car you owned more than 90 days before moving owes no use tax. Bring your title and get a VIN inspection.',
+    cardDescription: '90 days, the use tax exemption, and the fees.',
+    intro: [
+      'As a new Idaho resident, you title and register your vehicle within 90 days of moving. A vehicle you owned more than 90 days before moving owes no Idaho use tax.',
+      'Here is what to bring and what you pay.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Idaho Transportation Department and State Tax Commission',
+    steps: [
+      {
+        title: 'Plan for 90 days',
+        body: [
+          'ITD gives new residents 90 days from moving to title and register. You become a resident after 90 continuous days, or sooner if you declare it.'
+        ]
+      },
+      {
+        title: 'Check whether use tax applies',
+        body: [
+          'A vehicle you owned more than 90 days before moving is exempt; bring the Use Tax Exemption Certificate for new residents. A vehicle owned less than 90 days is presumed bought for use in Idaho, and tax properly paid to the other state counts against the Idaho tax.'
+        ]
+      },
+      {
+        title: 'Get a VIN inspection',
+        body: [
+          'A vehicle coming from another state needs a VIN inspection by a law officer, a DMV employee, a military police officer, or a licensed Idaho dealer.'
+        ]
+      },
+      {
+        title: 'Title the vehicle',
+        body: [
+          'Bring your out-of-state title to a county assessor’s motor vehicle office. The vehicle must be titled in Idaho before it can be registered. The title is $14 plus any county title fee.'
+        ]
+      },
+      {
+        title: 'Register the vehicle',
+        body: [
+          'Registration is $69, $57, or $45 by age, plus the $1.25 EMS fee, the $3 State Police fee, $3.75 for a new plate, and your county’s administrative fee of $3 to $14. Some Ada County vehicles also pay a highway district fee.'
+        ]
+      }
+    ],
+    checklist: [
+      'Your out-of-state title',
+      'The Use Tax Exemption Certificate for new residents, if eligible',
+      'A VIN inspection',
+      'An odometer disclosure, if required',
+      'Payment for the title and registration'
+    ],
+    calculatorNote:
+      'Enter $0 as the price if the vehicle is exempt from use tax. The calculator then shows the $14 state title fee and the registration for the vehicle’s age with the statewide fees; county fees are extra.',
+    faqs: [
+      {
+        question: 'Do I pay use tax on the car I moved with?',
+        answer: 'Not if you owned it more than 90 days before moving to Idaho.'
+      },
+      {
+        question: 'I am in the military. Do I owe use tax?',
+        answer: 'Not if you owned the vehicle before receiving orders to Idaho, or for three months before moving here.'
+      },
+      {
+        question: 'Can I title by mail if I am temporarily out of state?',
+        answer: 'Idaho residents temporarily in another state, such as students or military members, may request titles and registrations by mail.'
+      }
+    ],
+    sources: [ID_SOURCES.factSheet, ID_SOURCES.privateSales, ID_SOURCES.titles]
+  },
+  {
+    slug: 'how-to-title-a-private-car-sale-in-west-virginia',
+    stateKey: 'west-virginia',
+    title: 'How to Title a Private Car Sale in West Virginia',
+    shortTitle: 'Title a private car sale',
+    metaTitle: 'Titling a Private Car Sale in West Virginia',
+    metaDescription:
+      'Step-by-step guide to titling a car bought from a private seller in West Virginia: the 6% sales tax, the NADA book value rules, the $15 title, registration, and the 10-day inspection.',
+    cardDescription: 'The 6% tax, book value rules, title, and inspection.',
+    intro: [
+      'West Virginia charges 6% sales tax when you title a car bought from a private seller, or $30 if the price is under $500. The DMV may tax a low price or a newer car on its NADA book value instead.',
+      'Here is the order to do it in, what it costs, and what to bring.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'West Virginia DMV',
+    steps: [
+      {
+        title: 'Check the title before you pay',
+        body: [
+          'Buy only from a seller whose name is printed on the title and who can hand it to you at the sale. Make sure the VIN on the vehicle matches the title and the odometer reads no less than the title shows.'
+        ]
+      },
+      {
+        title: 'Have both of you sign the title',
+        body: [
+          'Both the seller and the buyer sign the back of a West Virginia title. The seller records the exact mileage in the assignment section.'
+        ]
+      },
+      {
+        title: 'Know how the tax is figured',
+        body: [
+          'The tax is 6% of the price (W. Va. Code 11-15-3c), or $30 if the price is under $500. If you paid less than 50% of the NADA Clean Loan value, bring a notarized bill of sale signed by both of you, with copies of both driver’s licenses, or the DMV taxes the book value. A vehicle two years old or newer is taxed on its book value whatever you paid.',
+          'A vehicle you trade toward the purchase reduces the taxable price if it is titled in West Virginia in your name and the titling tax was paid on it (W. Va. Code 11-15-3c).'
+        ]
+      },
+      {
+        title: 'Apply for the title',
+        body: [
+          'Submit the signed title with the Application for Certificate of Title (DMV-1-TR) by mail, at a DMV Regional Office, or through a private license service. Pay the $15 title fee and $10 if a lien is recorded.'
+        ]
+      },
+      {
+        title: 'Register and inspect',
+        body: [
+          'A car registers for $51.50 a year and a motorcycle $16; an electric vehicle adds $200 and a hybrid $100. A vehicle without a valid inspection sticker must be inspected within 10 days.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, signed by you and the seller, with the mileage',
+      'Form DMV-1-TR',
+      'A notarized bill of sale and copies of both licenses, if the price is below half the book value',
+      'Your proof of insurance',
+      'Payment for the tax, title, lien fee if any, and registration'
+    ],
+    calculatorNote:
+      'The calculator applies 6% to the price you enter less any qualifying trade-in, with the $30 minimum, and adds the $15 title and the $51.50 registration. If the DMV will use the book value, enter that instead.',
+    faqs: [
+      {
+        question: 'Is the tax 5% or 6%?',
+        answer: '6%. West Virginia raised the sales tax on vehicle purchases from 5% to 6% on July 1, 2017, and it applies to sales between individuals (W. Va. Code 11-15-3c).'
+      },
+      {
+        question: 'Do I need a personal property tax receipt?',
+        answer: 'The DMV asks for one when you renew or transfer a registration. The county assessor sets the tax and the sheriff collects it.'
+      },
+      {
+        question: 'Can I drive it home without a sticker?',
+        answer: 'A vehicle bought in West Virginia without a valid inspection sticker must be inspected within 10 days.'
+      }
+    ],
+    sources: [WV_SOURCES.titles, WV_SOURCES.salesTax, WV_SOURCES.registrations, WV_SOURCES.feeBrochure]
+  },
+  {
+    slug: 'how-to-gift-a-car-in-west-virginia',
+    stateKey: 'west-virginia',
+    title: 'How to Gift a Car in West Virginia',
+    shortTitle: 'Gift a car',
+    metaTitle: 'How to Gift a Car in West Virginia',
+    metaDescription:
+      'How to gift a car in West Virginia: both people sign the no-consideration affidavit (DMV-5-TR), except between parents and children or spouses. A lien on the new title is taxed at 6%.',
+    cardDescription: 'The gift affidavit, the family exception, and liens.',
+    intro: [
+      'When a vehicle changes hands in West Virginia with nothing paid, both people sign an Affidavit of Transfer of Ownership Without Consideration. Without it, the DMV taxes the full book value.',
+      'Here is how to transfer the title.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'West Virginia DMV',
+    steps: [
+      {
+        title: 'Have the giver sign the title',
+        body: [
+          'The giver signs the title over to you and records the mileage. Do not write a price on the title.'
+        ]
+      },
+      {
+        title: 'Sign the gift affidavit',
+        body: [
+          'Both of you sign the Affidavit of Transfer of Ownership Without Consideration (Form DMV-5-TR) and submit it with the title. A title that shows a price and also comes with a gift affidavit is rejected.'
+        ]
+      },
+      {
+        title: 'Know the family exception',
+        body: [
+          'No affidavit is needed for a vehicle titled in West Virginia that passes between a parent and child or between spouses (W. Va. Code 17A-3-4).'
+        ]
+      },
+      {
+        title: 'Watch for a lien',
+        body: [
+          'If a lien will be recorded on your new title, the transfer is taxed at 6% of the lien amount.'
+        ]
+      },
+      {
+        title: 'Title and register',
+        body: [
+          'Pay the $15 title fee and the registration. The DMV can revoke licenses and registrations for false gift claims.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, signed over to you, with no price written in',
+      'Form DMV-5-TR, signed by both of you (not needed between parent and child or spouses)',
+      'Form DMV-1-TR',
+      'Your proof of insurance',
+      'Payment for the title and registration'
+    ],
+    calculatorNote:
+      'Enter $0 as the price for a gift with the affidavit or a parent, child, or spouse transfer. The calculator then shows no tax, the $15 title, and the $51.50 registration.',
+    faqs: [
+      {
+        question: 'Do I need the affidavit for a gift from my brother?',
+        answer: 'Yes. The exception covers only parents and children and spouses. Other relatives need the affidavit, or the DMV taxes the book value.'
+      },
+      {
+        question: 'What if the owner has died?',
+        answer: 'With no will or administrator, a legal heir can sign for the owner with a Legal Heir Affidavit (DMV-185-TR) and a certified death certificate. With a will, attach the court’s letters of appointment.'
+      },
+      {
+        question: 'Can I put a price and an affidavit on the same title?',
+        answer: 'No. The DMV rejects applications that show a purchase price and a conflicting gift affidavit.'
+      }
+    ],
+    sources: [WV_SOURCES.titles, WV_SOURCES.titleTax, WV_SOURCES.registrations]
+  },
+  {
+    slug: 'titling-a-car-in-west-virginia-after-moving-from-another-state',
+    stateKey: 'west-virginia',
+    title: 'Titling a Car in West Virginia After Moving From Another State',
+    shortTitle: 'Title a car after moving to West Virginia',
+    metaTitle: 'Titling Your Car After Moving to West Virginia',
+    metaDescription:
+      'New to West Virginia? Title and register your car within 30 days. A car already titled in your name in another state owes no 6% tax. Inspect it within 10 days.',
+    cardDescription: '30 days, no tax on your titled car, and inspection.',
+    intro: [
+      'As a new West Virginia resident, you title and register your vehicle within 30 days of establishing residency. A vehicle already titled in your name in another state owes no titling tax.',
+      'Here is what to bring and what you pay.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'West Virginia DMV',
+    steps: [
+      {
+        title: 'Plan for 30 days',
+        body: [
+          'New residents must title and register their vehicles within 30 days of establishing residency.'
+        ]
+      },
+      {
+        title: 'Check the tax exemption',
+        body: [
+          'The 6% tax does not apply if you were not a West Virginia resident when you got the vehicle and it is titled in your name in another state. Your out-of-state title with an out-of-state address is the proof, however long you have had it.'
+        ]
+      },
+      {
+        title: 'Bring your documents',
+        body: [
+          'Bring your out-of-state title, the Application for Certificate of Title (DMV-1-TR), and an odometer disclosure. If a lender holds the title, bring a letter from the lender with the vehicle details and its mailing address.'
+        ]
+      },
+      {
+        title: 'Pay the title and registration',
+        body: [
+          'The title is $15, $10 more for a lien, and registration is $51.50 for a car.'
+        ]
+      },
+      {
+        title: 'Get a West Virginia inspection',
+        body: [
+          'You have 10 days from titling to get a West Virginia inspection. A sticker from a reciprocal state, such as New York or Texas, is valid until it expires.'
+        ]
+      }
+    ],
+    checklist: [
+      'Your out-of-state title in your name, or your lender’s letter',
+      'Form DMV-1-TR',
+      'An odometer disclosure',
+      'Your proof of insurance',
+      'Payment for the title and registration'
+    ],
+    calculatorNote:
+      'Enter $0 as the price for a vehicle already titled in your name. The calculator then shows no tax, the $15 title, and the $51.50 registration.',
+    faqs: [
+      {
+        question: 'Do I pay the 6% tax on the car I moved with?',
+        answer: 'No, if it is titled in your name in another state and you were not a West Virginia resident when you got it.'
+      },
+      {
+        question: 'Does the exemption cover a leased vehicle?',
+        answer: 'No. Leased vehicles are taxed differently.'
+      },
+      {
+        question: 'I bought a car out of state right before moving. Does tax paid there count?',
+        answer: 'The DMV says West Virginia does not give credit for sales tax paid to another state. If the vehicle is titled in your name before you move, the new resident exemption may apply instead.'
+      }
+    ],
+    sources: [WV_SOURCES.newResidents, WV_SOURCES.titles, WV_SOURCES.registrations]
+  },
+  {
+    slug: 'how-to-title-a-private-car-sale-in-hawaii',
+    stateKey: 'hawaii',
+    title: 'How to Title a Private Car Sale in Hawaii',
+    shortTitle: 'Title a private car sale',
+    metaTitle: 'Titling a Private Car Sale in Hawaii',
+    metaDescription:
+      'Step-by-step guide to transferring a car bought from a private seller in Hawaii: no tax on a casual sale, 30 days, the $10 transfer fee, the safety check, and county registration.',
+    cardDescription: 'No tax, 30 days, the transfer fee, and county fees.',
+    intro: [
+      'Hawaii charges no sales tax or General Excise Tax on a car bought from a private individual. You transfer it at your county within 30 days and pay the transfer fee and the registration, which depends on weight and county.',
+      'Here is the order to do it in, what it costs, and what to bring.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Hawaii counties and Department of Taxation',
+    steps: [
+      {
+        title: 'Get the signed title and registration',
+        body: [
+          'The seller signs the certificate of title over to you. The seller must also send the county a Notice of Transfer within 10 days of signing.'
+        ]
+      },
+      {
+        title: 'Get a current safety inspection',
+        body: [
+          'The county needs a current Hawaii safety inspection certificate to complete the transfer. If its records show an expired inspection, you must show a current one.'
+        ]
+      },
+      {
+        title: 'Transfer within 30 days',
+        body: [
+          'In Honolulu the transfer fee is $10 if you complete it within 30 days of the seller’s transfer date, and a $50 penalty is added after that. If the registration expires within 45 days, you renew it at the same time.'
+        ]
+      },
+      {
+        title: 'Pay the registration',
+        body: [
+          'The state fee is $46 and the state weight tax is 1.75¢ a pound up to 4,000 lbs (HRS 249-33), about $61 for a 3,500 lb car. Your county adds its own registration fee and weight tax; Honolulu’s county fee is $20 and its beautification fee $10.'
+        ]
+      },
+      {
+        title: 'Keep proof of insurance',
+        body: [
+          'Bring your Hawaii insurance identification card for the safety inspection and the transfer.'
+        ]
+      }
+    ],
+    checklist: [
+      'The certificate of title, signed over to you',
+      'The current certificate of registration',
+      'A current Hawaii safety inspection certificate',
+      'Your Hawaii insurance identification card',
+      'Payment for the transfer fee and registration'
+    ],
+    calculatorNote:
+      'There is no tax to calculate. The calculator shows the $10 transfer fee and $107.25 registration: the $46 state fee plus the state weight tax on an assumed 3,500 lbs. Add your county’s registration fee and weight tax, which vary by county ($20 county fee in Honolulu).',
+    faqs: [
+      {
+        question: 'Is there tax on a private car sale in Hawaii?',
+        answer: 'No. A casual sale between individuals is not subject to the General Excise Tax or use tax.'
+      },
+      {
+        question: 'Why does registration differ by island?',
+        answer: 'Each county sets its own registration fee and weight tax rate and collects them with the state fee and state weight tax.'
+      },
+      {
+        question: 'What does the seller have to do?',
+        answer: 'File a Notice of Transfer with the county within 10 days of signing the title over. Honolulu can fine a seller who does not.'
+      }
+    ],
+    sources: [HI_SOURCES.stateFee, HI_SOURCES.weightTax, HI_SOURCES.honoluluFees, HI_SOURCES.honoluluDealer, HI_SOURCES.useTax]
+  },
+  {
+    slug: 'how-to-gift-a-car-in-hawaii',
+    stateKey: 'hawaii',
+    title: 'How to Gift a Car in Hawaii',
+    shortTitle: 'Gift a car',
+    metaTitle: 'How to Gift a Car in Hawaii',
+    metaDescription:
+      'How to gift a car in Hawaii: there is no tax on a private transfer, so you pay only the transfer fee and registration. Bring a current safety inspection and transfer within 30 days.',
+    cardDescription: 'No tax, the transfer, the safety check, and fees.',
+    intro: [
+      'Hawaii has no sales tax on a private vehicle transfer, so a gift owes only the transfer fee and registration.',
+      'Here is how to transfer the title.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Hawaii counties and Department of Taxation',
+    steps: [
+      {
+        title: 'Have the giver sign the title',
+        body: [
+          'The giver signs the certificate of title over to you and files a Notice of Transfer with the county within 10 days.'
+        ]
+      },
+      {
+        title: 'Get a current safety inspection',
+        body: [
+          'The transfer needs a current Hawaii safety inspection certificate.'
+        ]
+      },
+      {
+        title: 'Transfer within 30 days',
+        body: [
+          'In Honolulu the transfer fee is $10 within 30 days of the transfer date, plus a $50 penalty after that.'
+        ]
+      },
+      {
+        title: 'Pay the registration',
+        body: [
+          'Registration includes the $46 state fee, the state weight tax, and your county’s registration fee and weight tax.'
+        ]
+      },
+      {
+        title: 'Keep your records',
+        body: [
+          'Keep the validated registration and your insurance card in the vehicle.'
+        ]
+      }
+    ],
+    checklist: [
+      'The certificate of title, signed over to you',
+      'The current certificate of registration',
+      'A current Hawaii safety inspection certificate',
+      'Your Hawaii insurance identification card',
+      'Payment for the transfer fee and registration'
+    ],
+    calculatorNote:
+      'Enter $0 as the price. The calculator shows the $10 transfer fee and the $107.25 state registration and weight tax for an assumed 3,500 lbs; county fees and weight taxes are extra.',
+    faqs: [
+      {
+        question: 'Is a gifted car taxed in Hawaii?',
+        answer: 'No. Hawaii does not tax private vehicle transfers.'
+      },
+      {
+        question: 'Is there a penalty for transferring late?',
+        answer: 'In Honolulu, yes: $50 on top of the $10 fee after 30 days.'
+      },
+      {
+        question: 'Do I need a new safety check?',
+        answer: 'You need a current one. If the county’s records show it has expired, bring proof of a current inspection.'
+      }
+    ],
+    sources: [HI_SOURCES.honoluluFees, HI_SOURCES.stateFee, HI_SOURCES.weightTax]
+  },
+  {
+    slug: 'titling-a-car-in-hawaii-after-moving-from-another-state',
+    stateKey: 'hawaii',
+    title: 'Titling a Car in Hawaii After Moving From Another State',
+    shortTitle: 'Title a car after moving to Hawaii',
+    metaTitle: 'Titling Your Car After Moving to Hawaii',
+    metaDescription:
+      'Moving to Hawaii with your car? A car you used out of state owes no use tax, but newer models need Form G-27. Get a safety check, then register with your county.',
+    cardDescription: 'Use tax, Form G-27, the safety check, and county fees.',
+    intro: [
+      'A car you bought and used outside Hawaii before moving usually owes no Hawaii use tax. You get a safety inspection and register it with your county.',
+      'Here is what to bring and what you pay.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Hawaii counties and Department of Taxation',
+    steps: [
+      {
+        title: 'Check whether use tax applies',
+        body: [
+          'A personal car you acquired outside Hawaii while not a resident, and actually used outside Hawaii, is exempt. A car acquired less than three months before you shipped it is presumed bought for use in Hawaii.',
+          'A car bought from an out-of-state dealer for use here owes 4.5% use tax on its landed value, less sales tax paid to the other state. A used car bought from an individual owes none.'
+        ]
+      },
+      {
+        title: 'File Form G-27 if your county asks',
+        body: [
+          'For a car of the current, previous, or next model year, the county needs a Form G-27 from the Department of Taxation showing use tax was paid or is not due.'
+        ]
+      },
+      {
+        title: 'Get a safety inspection',
+        body: [
+          'When the car arrives, take it and your Hawaii insurance card to an official safety inspection station. Defects other than registration must be fixed.'
+        ]
+      },
+      {
+        title: 'Gather your documents',
+        body: [
+          'Bring your out-of-state title or registration, the county’s application for registration, the shipping receipt or bill of lading, and a certified weight if the county does not have one.'
+        ]
+      },
+      {
+        title: 'Pay the registration',
+        body: [
+          'You pay the $46 state fee, the state weight tax, and your county’s registration fee and weight tax.'
+        ]
+      }
+    ],
+    checklist: [
+      'Your out-of-state title or registration',
+      'The county’s application for registration',
+      'The shipping receipt or bill of lading',
+      'A Hawaii safety inspection certificate and insurance card',
+      'Form G-27, for a newer model year'
+    ],
+    calculatorNote:
+      'Enter $0 as the price if no use tax is due. The calculator shows the $10 transfer fee and the $107.25 state registration and weight tax for an assumed 3,500 lbs; county fees and weight taxes are extra.',
+    faqs: [
+      {
+        question: 'Do I owe use tax on the car I shipped?',
+        answer: 'Not if you got it outside Hawaii while not a resident and used it there first. A car acquired less than three months before shipping is presumed bought for use in Hawaii.'
+      },
+      {
+        question: 'What is the use tax rate on a car from a dealer?',
+        answer: '4.5% of the landed value, with credit for sales tax paid to the other state up to 4.5%.'
+      },
+      {
+        question: 'Why do I need the shipping receipt?',
+        answer: 'Counties use it to show when the car arrived in Hawaii.'
+      }
+    ],
+    sources: [HI_SOURCES.useTax, HI_SOURCES.hawaiiCounty, HI_SOURCES.stateFee, HI_SOURCES.weightTax]
+  },
+  {
+    slug: 'how-to-title-a-private-car-sale-in-new-hampshire',
+    stateKey: 'new-hampshire',
+    title: 'How to Title a Private Car Sale in New Hampshire',
+    shortTitle: 'Title a private car sale',
+    metaTitle: 'Titling a Private Car Sale in New Hampshire',
+    metaDescription:
+      'Step-by-step guide to titling a car bought from a private seller in New Hampshire: no sales tax, the town permit fee by list price and age, the $35 title, state registration, and plates.',
+    cardDescription: 'No sales tax, the town permit fee, the title, and plates.',
+    intro: [
+      'New Hampshire has no sales tax on vehicles. You register a car bought from a private seller in two parts: the town or city permit fee first, then the state title and registration.',
+      'Here is the order to do it in, what it costs, and what to bring.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'New Hampshire DMV',
+    steps: [
+      {
+        title: 'Get the assigned title',
+        body: [
+          'The seller signs the title over to you. A vehicle of model year 1999 or older is not titled in New Hampshire, so for one of those you need a bill of sale and proof of the VIN instead.'
+        ]
+      },
+      {
+        title: 'Start at your town or city clerk',
+        body: [
+          'Every registration begins at the clerk where you live, who confirms your residency and collects the municipal permit fee. Many clerks can also do the state part for a small extra fee.'
+        ]
+      },
+      {
+        title: 'Pay the municipal permit fee',
+        body: [
+          'The fee is 18 mills on each dollar of the maker’s list price for a current model year vehicle, then 15, 12, 9, and 6 mills, and 3 mills from the fifth preceding model year on, with a $5 minimum and rounded to the dollar (RSA 261:153).'
+        ]
+      },
+      {
+        title: 'Pay the title and state registration',
+        body: [
+          'The title is $35 (RSA 261:20), plus $20 to file a security interest if you finance. State registration is $42 up to 3,000 lbs, $48 from 3,001 to 5,000 lbs, and $66 from 5,001 to 8,000 lbs, plus an $8 plate fee the first time you order plates. A battery electric vehicle adds $100 a year and a plug-in hybrid $50.'
+        ]
+      },
+      {
+        title: 'Drive legally in the meantime',
+        body: [
+          'To drive before you register, get a 20-day temporary plate from the DMV for $20 (RSA 261:57), with a copy of the signed title or bill of sale and your license. The state inspection program has been suspended since February 2026; you are still responsible for a safe vehicle.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, signed over to you (or a bill of sale for model year 1999 or older)',
+      'Proof of residency for your town or city clerk',
+      'Your driver’s license',
+      'Payment for the municipal permit fee, title, registration, and plates',
+      'The temporary plate application, if you need to drive first'
+    ],
+    calculatorNote:
+      'There is no sales tax. The calculator shows the $35 title (none for model year 1999 or older), $20 more if financed, the $48 registration and $8 plate fee, and a year of the town permit fee from the list price you enter.',
+    faqs: [
+      {
+        question: 'Is there sales tax on a used car in New Hampshire?',
+        answer: 'No. New Hampshire has no sales tax on vehicles bought from anyone.'
+      },
+      {
+        question: 'Why does my town charge so much the first year?',
+        answer: 'The permit fee is figured on the maker’s list price at 18 mills for a current model year vehicle and drops each year to 3 mills from the fifth preceding model year on.'
+      },
+      {
+        question: 'Can I move my old plates to the new car?',
+        answer: 'Yes, with your current registration. Transfer credit applies only if the primary owner’s name stays the same on both registrations.'
+      }
+    ],
+    sources: [NH_SOURCES.registrations, NH_SOURCES.permitFee, NH_SOURCES.titleFees, NH_SOURCES.registrationFees, NH_SOURCES.temporaryPlates, NH_SOURCES.exempt, NH_SOURCES.inspections]
+  },
+  {
+    slug: 'how-to-gift-a-car-in-new-hampshire',
+    stateKey: 'new-hampshire',
+    title: 'How to Gift a Car in New Hampshire',
+    shortTitle: 'Gift a car',
+    metaTitle: 'How to Gift a Car in New Hampshire',
+    metaDescription:
+      'How to gift a car in New Hampshire: there is no sales tax on any transfer, so the new owner pays the town permit fee, the $35 title, and the state registration.',
+    cardDescription: 'No tax, the town permit fee, the title, and plates.',
+    intro: [
+      'New Hampshire has no sales tax on vehicles, so a gift costs the same as any transfer: the town or city permit fee, the title, and the state registration.',
+      'Here is how to transfer the title.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'New Hampshire DMV',
+    steps: [
+      {
+        title: 'Have the giver sign the title',
+        body: [
+          'The giver signs the title over to you. For a vehicle of model year 1999 or older, which is not titled, use a bill of sale and proof of the VIN.'
+        ]
+      },
+      {
+        title: 'Go to your town or city clerk',
+        body: [
+          'The clerk confirms your residency and collects the municipal permit fee, figured from the maker’s list price and the model year.'
+        ]
+      },
+      {
+        title: 'Pay the title fee',
+        body: [
+          'The title for a vehicle of model year 2000 or newer is $35.'
+        ]
+      },
+      {
+        title: 'Register with the state',
+        body: [
+          'Pay the state registration by weight, plus $8 if you need new plates. The clerk may handle this for a small fee.'
+        ]
+      },
+      {
+        title: 'Keep it safe on the road',
+        body: [
+          'The state inspection program is suspended, but you are responsible for keeping the vehicle safe to drive.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, signed over to you',
+      'Proof of residency',
+      'Your driver’s license',
+      'Payment for the permit fee, title, and registration',
+      'A bill of sale and proof of the VIN, for a vehicle of model year 1999 or older'
+    ],
+    calculatorNote:
+      'Enter $0 as the price. The calculator shows the $35 title, the registration and plate fee, and the town permit fee from the list price you enter.',
+    faqs: [
+      {
+        question: 'Is a gifted car taxed in New Hampshire?',
+        answer: 'No. New Hampshire has no sales tax on any vehicle transfer.'
+      },
+      {
+        question: 'Does the town permit fee still apply?',
+        answer: 'Yes. Every registration pays the municipal permit fee, whether the vehicle was bought or given.'
+      },
+      {
+        question: 'What if my spouse died and the car was in both names?',
+        answer: 'Bring the title or lienholder information and a copy of the death certificate to your town or city clerk to transfer the registration.'
+      }
+    ],
+    sources: [NH_SOURCES.registrations, NH_SOURCES.permitFee, NH_SOURCES.titleFees]
+  },
+  {
+    slug: 'titling-a-car-in-new-hampshire-after-moving-from-another-state',
+    stateKey: 'new-hampshire',
+    title: 'Titling a Car in New Hampshire After Moving From Another State',
+    shortTitle: 'Title a car after moving to New Hampshire',
+    metaTitle: 'Titling Your Car After Moving to New Hampshire',
+    metaDescription:
+      'New to New Hampshire? Register your car within 60 days of establishing residency, starting at your town or city clerk. No sales tax; you pay the permit fee, title, and registration.',
+    cardDescription: '60 days, the town clerk, and the fees.',
+    intro: [
+      'As a new New Hampshire resident, you register your vehicle within 60 days of establishing residency (RSA 261:45). There is no sales tax.',
+      'Here is what to bring and what you pay.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'New Hampshire DMV',
+    steps: [
+      {
+        title: 'Plan for 60 days',
+        body: [
+          'You have 60 days from establishing residency to register any vehicle you own and use in New Hampshire, and 60 days to get a New Hampshire license if you drive here.'
+        ]
+      },
+      {
+        title: 'Start at your town or city clerk',
+        body: [
+          'Bring proof of residency and your out-of-state title. If a lender holds the title or the vehicle is leased, see the DMV’s temporary plate page for the 60-day plate process.'
+        ]
+      },
+      {
+        title: 'Pay the municipal permit fee',
+        body: [
+          'The town or city figures it from the maker’s list price and the model year, from 18 mills down to 3 mills.'
+        ]
+      },
+      {
+        title: 'Pay the title and registration',
+        body: [
+          'The title is $35 for a vehicle of model year 2000 or newer. Registration goes by weight, from $42 to $66, plus $8 for your first New Hampshire plates.'
+        ]
+      },
+      {
+        title: 'Know the inspection status',
+        body: [
+          'The state inspection program has been suspended since February 2026, so no inspection sticker is required for now.'
+        ]
+      }
+    ],
+    checklist: [
+      'Your out-of-state title, or your lender’s information',
+      'Proof of New Hampshire residency',
+      'Your driver’s license',
+      'Payment for the permit fee, title, registration, and plates',
+      'Your current out-of-state registration'
+    ],
+    calculatorNote:
+      'Enter $0 as the price. The calculator shows the $35 title, the registration and plate fee, and the town permit fee from the list price you enter.',
+    faqs: [
+      {
+        question: 'Do I pay tax on the car I moved with?',
+        answer: 'No sales tax. You pay the town permit fee, the title, and the registration like any New Hampshire owner.'
+      },
+      {
+        question: 'What counts as establishing residency?',
+        answer: 'Making a New Hampshire town your principal place of physical presence, shown by things like buying or leasing a home, registering to vote, or enrolling children in school.'
+      },
+      {
+        question: 'Do I need a New Hampshire license too?',
+        answer: 'Yes, within 60 days if you drive in New Hampshire.'
+      }
+    ],
+    sources: [NH_SOURCES.newResident, NH_SOURCES.registrations, NH_SOURCES.permitFee, NH_SOURCES.inspections]
+  },
+  {
+    slug: 'how-to-title-a-private-car-sale-in-maine',
+    stateKey: 'maine',
+    title: 'How to Title a Private Car Sale in Maine',
+    shortTitle: 'Title a private car sale',
+    metaTitle: 'Titling a Private Car Sale in Maine',
+    metaDescription:
+      'Step-by-step guide to titling a car bought from a private seller in Maine: the town excise tax, 5.5% sales tax with a trade-in credit, the $33 title, and the $35 registration.',
+    cardDescription: 'The excise tax, 5.5% sales tax, the title, and fees.',
+    intro: [
+      'In Maine you pay the excise tax at your town office first, then register the car there or at a BMV branch. A private sale also owes 5.5% sales tax on the price.',
+      'Here is the order to do it in, what it costs, and what to bring.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Maine Bureau of Motor Vehicles',
+    steps: [
+      {
+        title: 'Get the signed title and bill of sale',
+        body: [
+          'For a vehicle model 25 years old or newer, the seller signs the title over to you. Get a signed bill of sale for any vehicle.'
+        ]
+      },
+      {
+        title: 'Pay the excise tax at your town office',
+        body: [
+          'The excise tax is 24 mills on each dollar of the maker’s list price for the current model year, then 17½, 13½, 10, and 6½ mills, and 4 mills from the sixth year on, with a $5 minimum (36 M.R.S. 1482).'
+        ]
+      },
+      {
+        title: 'Pay the 5.5% sales tax',
+        body: [
+          'A private sale owes Maine’s 5.5% sales tax on the purchase price when you register (36 M.R.S. 1764). If you traded a vehicle toward the purchase, tax is only on the difference (36 M.R.S. 1765).'
+        ]
+      },
+      {
+        title: 'Pay the title and registration',
+        body: [
+          'The title application is $33 for vehicle models 25 years old and newer. Registration is $35 a year for a car or pickup, and $21 for a motorcycle.'
+        ]
+      },
+      {
+        title: 'Register at the town or a BMV branch',
+        body: [
+          'If your town does not issue registrations, take your excise tax receipt and the white and yellow copies of your registration application to a BMV branch.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, signed over to you, for a model 25 years old or newer',
+      'A signed bill of sale',
+      'Proof of insurance',
+      'Your excise tax receipt and the white and yellow copies of the registration application',
+      'Payment for the sales tax, title, and registration'
+    ],
+    calculatorNote:
+      'The calculator shows 5.5% of the price less any trade-in, the $33 title (none for a vehicle over 25 model years old), the $35 registration, and a year of the town excise tax from the list price you enter.',
+    faqs: [
+      {
+        question: 'Do I pay both excise tax and sales tax?',
+        answer: 'Yes. The excise tax goes to your town every year you register; the 5.5% sales tax is paid once on the purchase.'
+      },
+      {
+        question: 'Does a trade-in lower the sales tax?',
+        answer: 'Yes. When a vehicle is traded toward another, Maine taxes only the difference between the price and the trade-in allowance.'
+      },
+      {
+        question: 'Can I get vanity plates?',
+        answer: 'Yes, at a BMV branch for an extra $25.'
+      }
+    ],
+    sources: [ME_SOURCES.register, ME_SOURCES.excise, ME_SOURCES.useTax, ME_SOURCES.tradeIn, ME_SOURCES.fees]
+  },
+  {
+    slug: 'how-to-gift-a-car-in-maine',
+    stateKey: 'maine',
+    title: 'How to Gift a Car in Maine',
+    shortTitle: 'Gift a car',
+    metaTitle: 'How to Gift a Car in Maine',
+    metaDescription:
+      'How to gift a car in Maine: a true gift with nothing paid is not subject to sales tax, but taking over the loan counts as payment. The town excise tax and registration still apply.',
+    cardDescription: 'When a gift is tax-free, the excise tax, and fees.',
+    intro: [
+      'A true gift of a vehicle, with nothing paid for it, is not subject to Maine sales tax. You still pay the town excise tax and the registration.',
+      'Here is how to transfer the title.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Maine Bureau of Motor Vehicles',
+    steps: [
+      {
+        title: 'Have the giver sign the title',
+        body: [
+          'For a vehicle model 25 years old or newer, the giver signs the title over to you.'
+        ]
+      },
+      {
+        title: 'Make sure it is a true gift',
+        body: [
+          'Maine Revenue Services says a true gift requires no payment in cash, property, or services. If you take over the loan balance, that is payment, and the transfer is a taxable sale. A transfer between family members or spouses for any payment is also taxable.'
+        ]
+      },
+      {
+        title: 'Pay the excise tax',
+        body: [
+          'Pay the excise tax at your town office, figured from the maker’s list price and the model year.'
+        ]
+      },
+      {
+        title: 'Pay the title and registration',
+        body: [
+          'The title application is $33 for a model 25 years old or newer, and registration is $35 a year.'
+        ]
+      },
+      {
+        title: 'Register',
+        body: [
+          'Register at your town office or, if it does not issue registrations, at a BMV branch.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, signed over to you',
+      'Proof of insurance',
+      'Your excise tax receipt',
+      'The registration application copies',
+      'Payment for the title and registration'
+    ],
+    calculatorNote:
+      'Enter $0 as the price for a true gift. The calculator then shows no sales tax, the $33 title, the $35 registration, and the town excise tax.',
+    faqs: [
+      {
+        question: 'Is a car from my father a gift?',
+        answer: 'Yes, if you pay nothing for it. If you take over his loan, the loan balance counts as the price.'
+      },
+      {
+        question: 'Is a sale between spouses taxed?',
+        answer: 'Yes, if anything is paid. Maine Revenue Services says being family members or spouses does not change a taxable sale.'
+      },
+      {
+        question: 'Do I still owe excise tax?',
+        answer: 'Yes. The town excise tax is due every year you register, however you got the vehicle.'
+      }
+    ],
+    sources: [ME_SOURCES.register, ME_SOURCES.useTax, ME_SOURCES.excise]
+  },
+  {
+    slug: 'titling-a-car-in-maine-after-moving-from-another-state',
+    stateKey: 'maine',
+    title: 'Titling a Car in Maine After Moving From Another State',
+    shortTitle: 'Title a car after moving to Maine',
+    metaTitle: 'Titling Your Car After Moving to Maine',
+    metaDescription:
+      'New to Maine? Convert your registration and title within 30 days. Pay the town excise tax, then show your out-of-state registration with a Maine use tax form to skip sales tax.',
+    cardDescription: '30 days, the excise tax, and the use tax form.',
+    intro: [
+      'As a new Maine resident, you have 30 days after establishing residency to convert your registration and title. You pay the town excise tax, but a vehicle you already registered in another state does not owe Maine sales tax.',
+      'Here is what to bring and what you pay.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Maine Bureau of Motor Vehicles',
+    steps: [
+      {
+        title: 'Plan for 30 days',
+        body: [
+          'The BMV gives new residents 30 days after establishing residency to convert their registrations and titles.'
+        ]
+      },
+      {
+        title: 'Pay the excise tax at your town office',
+        body: [
+          'Your town figures the excise tax from the maker’s list price and the model year.'
+        ]
+      },
+      {
+        title: 'Prove the sales tax exemption',
+        body: [
+          'Bring your out-of-state registration and a Maine use tax form to show the vehicle is exempt from sales tax.'
+        ]
+      },
+      {
+        title: 'Bring your title and lien details',
+        body: [
+          'Bring your out-of-state title for a model 25 years old or newer, and the name and address of any lienholder.'
+        ]
+      },
+      {
+        title: 'Pay the title and registration',
+        body: [
+          'The title application is $33, and registration is $35 a year for a car or pickup.'
+        ]
+      }
+    ],
+    checklist: [
+      'Your out-of-state title and registration',
+      'Lienholder name and address, if any',
+      'A Maine use tax form',
+      'Proof of insurance',
+      'Your excise tax receipt and registration application copies'
+    ],
+    calculatorNote:
+      'Enter $0 as the price for a vehicle you already registered out of state. The calculator then shows the $33 title, the $35 registration, and the town excise tax.',
+    faqs: [
+      {
+        question: 'Do I pay Maine sales tax on the car I moved with?',
+        answer: 'Not if you show its out-of-state registration with a Maine use tax form.'
+      },
+      {
+        question: 'Do I pay excise tax right away?',
+        answer: 'Yes. The excise tax is paid at your town office before you register.'
+      },
+      {
+        question: 'What if my town does not do registrations?',
+        answer: 'Pay the excise tax at the town office, then register at a BMV branch.'
+      }
+    ],
+    sources: [ME_SOURCES.register, ME_SOURCES.excise, ME_SOURCES.fees]
+  },
+  {
+    slug: 'how-to-title-a-private-car-sale-in-rhode-island',
+    stateKey: 'rhode-island',
+    title: 'How to Title a Private Car Sale in Rhode Island',
+    shortTitle: 'Title a private car sale',
+    metaTitle: 'Titling a Private Car Sale in Rhode Island',
+    metaDescription:
+      'Step-by-step guide to titling a car bought from a private seller in Rhode Island: 7% sales tax on the NADA value or price, due by the 20th of the next month, the $53.50 title, and registration.',
+    cardDescription: '7% on NADA or price, the due date, title, and fees.',
+    intro: [
+      'Rhode Island charges 7% sales tax on a car bought from a private seller. For a vehicle 7 years old or less, the DMV taxes the NADA Clean Retail book value or the sale price, whichever is greater.',
+      'Here is the order to do it in, what it costs, and what to bring.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Rhode Island DMV and Division of Taxation',
+    steps: [
+      {
+        title: 'Get the signed title and a bill of sale',
+        body: [
+          'For a vehicle of model year 2001 or newer, the seller signs the back of the title. Get a bill of sale for every sale.'
+        ]
+      },
+      {
+        title: 'Know how the tax is figured',
+        body: [
+          'A vehicle 7 years old or less is taxed at 7% of the NADA Clean Retail book value or the sale price, whichever is greater. A vehicle 8 to 29 years old is taxed on the sale price unless it is on the Cars of Particular Interest list. A private sale gets no trade-in deduction.'
+        ]
+      },
+      {
+        title: 'Pay the tax by the 20th of next month',
+        body: [
+          'Sales tax is due by the 20th of the month after the sale, even if the vehicle is not registered yet, or interest and penalties are added. You can pay at the DMV when you register or earlier at the Division of Taxation. You have 30 days after paying to dispute the value (Form C-REF-SU).'
+        ]
+      },
+      {
+        title: 'Complete the registration paperwork',
+        body: [
+          'Bring the Application for Registration (TR-1), the Sales Tax Form (T-334), Rhode Island insurance, the vehicle’s gross vehicle weight rating, and your license. A title or registration from another state needs a VIN check first.'
+        ]
+      },
+      {
+        title: 'Pay the title and registration',
+        body: [
+          'The title is $53.50, and a lien adds a $53.50 security lien statement. A passenger vehicle to 4,000 lbs registers for two years at $103.50. A battery electric vehicle adds $200 a year, a plug-in hybrid $100, and another hybrid $50.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, signed by the seller (model year 2001 or newer)',
+      'A bill of sale',
+      'Forms TR-1 and T-334',
+      'Rhode Island insurance and your license',
+      'Payment for the sales tax, title, and registration'
+    ],
+    calculatorNote:
+      'The calculator applies 7% to the price you enter; for a vehicle 7 years old or less, enter the NADA Clean Retail value if it is higher. It adds the $53.50 title and the $103.50 two-year registration.',
+    faqs: [
+      {
+        question: 'What if the NADA value is too high for my car?',
+        answer: 'You have 30 days from paying the tax to ask the Division of Taxation for a redetermination of the value on Form C-REF-SU.'
+      },
+      {
+        question: 'Can I deduct a trade-in on a private sale?',
+        answer: 'No. The DMV lists the trade-in allowance only for dealer sales.'
+      },
+      {
+        question: 'Why is my registration more than the weight fee?',
+        answer: 'Every registration adds a $3.50 surcharge and a $20 a year DOT surcharge to the weight fee.'
+      }
+    ],
+    sources: [RI_SOURCES.salesTax, RI_SOURCES.casualSales, RI_SOURCES.newRegistration, RI_SOURCES.fees, RI_SOURCES.weightTable]
+  },
+  {
+    slug: 'how-to-gift-a-car-in-rhode-island',
+    stateKey: 'rhode-island',
+    title: 'How to Gift a Car in Rhode Island',
+    shortTitle: 'Gift a car',
+    metaTitle: 'How to Gift a Car in Rhode Island',
+    metaDescription:
+      'How to gift a car in Rhode Island: no sales tax with a signed gift letter from immediate family, or a notarized letter and gift affidavit from anyone else. Then pay the title and registration.',
+    cardDescription: 'Gift letters, the affidavit, and fees.',
+    intro: [
+      'A gifted vehicle owes no Rhode Island sales tax, unless taxes are already outstanding on it. What you need depends on whether the giver is immediate family.',
+      'Here is how to transfer the title.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Rhode Island DMV and Division of Taxation',
+    steps: [
+      {
+        title: 'Have the giver sign the title',
+        body: [
+          'The person giving the vehicle signs the back of the title.'
+        ]
+      },
+      {
+        title: 'Get a gift letter from immediate family',
+        body: [
+          'From a parent, step-parent, sibling, step-sibling, spouse, child, or step-child, a signed letter of gift is enough.'
+        ]
+      },
+      {
+        title: 'From anyone else, notarize and add the affidavit',
+        body: [
+          'From anyone else, the gift letter must be notarized and you must also sign the Affidavit of Gift of Motor Vehicle (SU 87-65). The affidavit alone is not a gift letter.'
+        ]
+      },
+      {
+        title: 'Complete the registration paperwork',
+        body: [
+          'Bring the title, Rhode Island insurance, the gross vehicle weight rating, your license, and the gift letter. A title from another state needs a VIN check.'
+        ]
+      },
+      {
+        title: 'Pay the title and registration',
+        body: [
+          'The title is $53.50, and two years of registration for a passenger vehicle to 4,000 lbs is $103.50.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, signed by the giver',
+      'A gift letter (notarized, with the SU 87-65 affidavit, if not immediate family)',
+      'Rhode Island insurance',
+      'Your license',
+      'Payment for the title and registration'
+    ],
+    calculatorNote:
+      'Enter $0 as the price. The calculator then shows no sales tax, the $53.50 title, and the $103.50 two-year registration.',
+    faqs: [
+      {
+        question: 'Is a gift from my aunt taxed?',
+        answer: 'No, but you need a notarized gift letter and the Affidavit of Gift of Motor Vehicle, since an aunt is not immediate family.'
+      },
+      {
+        question: 'Who counts as immediate family?',
+        answer: 'A parent, step-parent, sibling, step-sibling, spouse, child, or step-child.'
+      },
+      {
+        question: 'Can I take the giver’s plates?',
+        answer: 'The DMV has a separate plate gift letter for a plate transfer.'
+      }
+    ],
+    sources: [RI_SOURCES.salesTax, RI_SOURCES.newRegistration, RI_SOURCES.fees]
+  },
+  {
+    slug: 'titling-a-car-in-rhode-island-after-moving-from-another-state',
+    stateKey: 'rhode-island',
+    title: 'Titling a Car in Rhode Island After Moving From Another State',
+    shortTitle: 'Title a car after moving to Rhode Island',
+    metaTitle: 'Titling Your Car After Moving to Rhode Island',
+    metaDescription:
+      'New to Rhode Island? Title and register your car within 30 days of moving, with a VIN check and the sales tax exemption forms, then get it inspected within five days.',
+    cardDescription: '30 days, the VIN check, exemption forms, and inspection.',
+    intro: [
+      'As a new Rhode Island resident, you must get a new title and registration within 30 days of moving. You sign sales tax exemption forms for a vehicle you already own.',
+      'Here is what to bring and what you pay.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Rhode Island DMV and Division of Taxation',
+    steps: [
+      {
+        title: 'Plan for 30 days',
+        body: [
+          'Within 30 days of moving to Rhode Island you must obtain a new title and registration.'
+        ]
+      },
+      {
+        title: 'Get a VIN check',
+        body: [
+          'A vehicle titled or registered in another state needs a VIN check at a police station before you register. Ask which forms of payment they accept.'
+        ]
+      },
+      {
+        title: 'Sign the exemption forms',
+        body: [
+          'Complete the Tax Exempt Certificate (T-333-1) and the Transferring In From Out-of-State affidavit (SU-NR-1).'
+        ]
+      },
+      {
+        title: 'Register and pay',
+        body: [
+          'Bring your title (required for model year 2001 or newer), the Application for Registration (TR-1), and Rhode Island insurance. The title is $53.50 and two years of registration for a passenger vehicle to 4,000 lbs is $103.50.'
+        ]
+      },
+      {
+        title: 'Get inspected within five days',
+        body: [
+          'New residents must have their vehicles inspected within five days of registering.'
+        ]
+      }
+    ],
+    checklist: [
+      'Your out-of-state title (model year 2001 or newer)',
+      'Forms TR-1, T-333-1, and SU-NR-1',
+      'A completed VIN check',
+      'Rhode Island insurance',
+      'Payment for the title and registration'
+    ],
+    calculatorNote:
+      'Enter $0 as the price for a vehicle you already own. The calculator then shows the $53.50 title and the $103.50 two-year registration.',
+    faqs: [
+      {
+        question: 'Do I pay sales tax on the car I moved with?',
+        answer: 'You sign the Tax Exempt Certificate and the out-of-state transfer affidavit to claim the exemption.'
+      },
+      {
+        question: 'What if my lender has the title?',
+        answer: 'Use the DMV’s Title Request for Lienholder or Leasing Company form. If the lender sent the title to the DMV, pick it up from the Research Office at the Cranston DMV first.'
+      },
+      {
+        question: 'How soon do I need an inspection?',
+        answer: 'Within five days of registering.'
+      }
+    ],
+    sources: [RI_SOURCES.moving, RI_SOURCES.newRegistration, RI_SOURCES.fees]
+  },
+  {
+    slug: 'how-to-title-a-private-car-sale-in-montana',
+    stateKey: 'montana',
+    title: 'How to Title a Private Car Sale in Montana',
+    shortTitle: 'Title a private car sale',
+    metaTitle: 'Titling a Private Car Sale in Montana',
+    metaDescription:
+      'Step-by-step guide to titling a car bought from a private seller in Montana: no sales tax, 40 days to transfer, the $12 title, new plates, and registration by vehicle age.',
+    cardDescription: 'No sales tax, 40 days, new plates, and fees by age.',
+    intro: [
+      'Montana has no sales tax, so a car bought from a private seller owes no state tax. You pay the title fee and registration fees that depend on the vehicle’s age.',
+      'Here is the order to do it in, what it costs, and what to bring.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Montana Motor Vehicle Division',
+    steps: [
+      {
+        title: 'Get the signed title and a record of the sale',
+        body: [
+          'The seller signs the title over to you. If the title shows a lien, get a Release of Security Interest or Lien (MV37A) from the seller. Keep a record of the sale; the MVD Bill of Sale (MV24) works.'
+        ]
+      },
+      {
+        title: 'Leave the plates with the seller',
+        body: [
+          'The seller removes the license plates, and you buy new plates when you register. If you need to drive before then, a county treasurer can issue a 40-day temporary registration permit.'
+        ]
+      },
+      {
+        title: 'Transfer within 40 days',
+        body: [
+          'You have 40 days from the sale date to transfer ownership. Title and register at the County Treasurer’s office in the county where you live, and ask whether you need an appointment.'
+        ]
+      },
+      {
+        title: 'Pay the title fee',
+        body: [
+          'Montana charges no sales or use tax on the sale. The title is $12, and filing a lien is $8, plus the 3% administrative fee on each.'
+        ]
+      },
+      {
+        title: 'Pay the registration by age',
+        body: [
+          'The rate is $217 for a vehicle 4 years old or less, $87 for 5 through 10 years, and $28 for 11 years or more, with age figured as the registration year minus the model year. Add the $10 Highway Patrol fee, $12 for new plates, any county option tax, and a 3% administrative fee. An electric vehicle adds $130 a year and a plug-in hybrid $70 (under 6,000 lbs), also plus 3%.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, signed over by the seller',
+      'A lien release (MV37A), if the title shows a lien',
+      'A bill of sale or other record of the sale',
+      'Proof of insurance',
+      'Payment for the title and registration fees'
+    ],
+    calculatorNote:
+      'The calculator shows no tax, the $12.36 title, the $8.24 lien fee if you finance, and the registration by age with the $10 Highway Patrol and $12 plate fees, all with the 3% administrative fee ($246.17, $112.27, or $51.50). An electric vehicle adds $133.90 and a plug-in hybrid $72.10. It leaves out the county option tax; the MVD does not publish how it rounds the 3%, so its total may differ by a few cents.',
+    faqs: [
+      {
+        question: 'Can I keep the seller’s plates?',
+        answer: 'No. The seller removes the plates, and you buy new ones at the County Treasurer’s office.'
+      },
+      {
+        question: 'What if the seller had permanently registered the car?',
+        answer: 'A permanent registration ends when the vehicle is sold, so you register it again (MCA 61-3-562). If it is 11 years old or older, you can choose permanent registration yourself.'
+      },
+      {
+        question: 'What is the county option tax?',
+        answer: 'A county can add a tax of up to 0.7% of the vehicle’s depreciated value, or a flat fee, if its voters approved it. It is paid with the registration.'
+      }
+    ],
+    sources: [MT_SOURCES.newVehicle, MT_SOURCES.buying, MT_SOURCES.lightFees, MT_SOURCES.fees]
+  },
+  {
+    slug: 'how-to-gift-a-car-in-montana',
+    stateKey: 'montana',
+    title: 'How to Gift a Car in Montana',
+    shortTitle: 'Gift a car',
+    metaTitle: 'How to Gift a Car in Montana',
+    metaDescription:
+      'How to gift a car in Montana: no sales tax on any gift, 40 days to transfer the title, the $12 title fee, and registration fees by the vehicle’s age.',
+    cardDescription: 'No tax, the title transfer, and fees by age.',
+    intro: [
+      'Montana has no sales tax, so a gifted vehicle owes no tax, whoever gives it. You pay the same title and registration fees as on a sale.',
+      'Here is how to transfer the title.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Montana Motor Vehicle Division',
+    steps: [
+      {
+        title: 'Have the giver sign the title',
+        body: [
+          'The giver signs the title over to you, the same way a seller would.'
+        ]
+      },
+      {
+        title: 'Clear any lien',
+        body: [
+          'If the title shows a lien, the giver needs a Release of Security Interest or Lien (MV37A) before the transfer.'
+        ]
+      },
+      {
+        title: 'Transfer within 40 days',
+        body: [
+          'Title and register at the County Treasurer’s office in the county where you live within 40 days.'
+        ]
+      },
+      {
+        title: 'Pay the title fee',
+        body: [
+          'The title is $12. No tax is due on a gift.'
+        ]
+      },
+      {
+        title: 'Pay the registration by age',
+        body: [
+          'The rate is $217 for a vehicle 4 years old or less, $87 for 5 through 10 years, and $28 for 11 years or more, plus the $10 Highway Patrol fee, $12 for new plates, any county option tax, and a 3% administrative fee.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, signed over by the giver',
+      'A lien release, if the title shows a lien',
+      'Proof of insurance',
+      'Your identification',
+      'Payment for the title and registration fees'
+    ],
+    calculatorNote:
+      'Enter $0 as the price. The calculator then shows no tax, the $12.36 title, and the registration by age with the $10 Highway Patrol and $12 plate fees, all including the 3% administrative fee.',
+    faqs: [
+      {
+        question: 'Is a gift from a friend taxed?',
+        answer: 'No. Montana has no sales tax on any vehicle transfer, so it does not matter who gives the vehicle.'
+      },
+      {
+        question: 'Does the giver’s permanent registration carry over?',
+        answer: 'No. A permanent registration ends when ownership changes, so you register the vehicle again (MCA 61-3-562).'
+      },
+      {
+        question: 'Do I pay the luxury fee?',
+        answer: 'Only for a light vehicle 10 years old or less with a manufacturer’s suggested retail price over $150,000: $825 a year (MCA 61-3-321).'
+      }
+    ],
+    sources: [MT_SOURCES.newVehicle, MT_SOURCES.lightFees, MT_SOURCES.permanent]
+  },
+  {
+    slug: 'titling-a-car-in-montana-after-moving-from-another-state',
+    stateKey: 'montana',
+    title: 'Titling a Car in Montana After Moving From Another State',
+    shortTitle: 'Title a car after moving to Montana',
+    metaTitle: 'Titling Your Car After Moving to Montana',
+    metaDescription:
+      'New to Montana? Title and register your car within 60 days of establishing residency. No sales or use tax applies; you pay the title fee and registration by age.',
+    cardDescription: '60 days, no tax, and registration by age.',
+    intro: [
+      'New Montana residents must title and register their vehicles within 60 days of establishing residency. No sales or use tax is due on a vehicle you bring with you.',
+      'Here is what to bring and what you pay.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Montana Motor Vehicle Division',
+    steps: [
+      {
+        title: 'Plan for 60 days',
+        body: [
+          'Apply for a Montana title and register your vehicle within 60 days of establishing residency.'
+        ]
+      },
+      {
+        title: 'Gather your title',
+        body: [
+          'Bring your out-of-state title. If a lender holds it, ask your County Treasurer’s office how to have it sent.'
+        ]
+      },
+      {
+        title: 'Visit your County Treasurer',
+        body: [
+          'Register in the county where you live. Check whether the office takes appointments.'
+        ]
+      },
+      {
+        title: 'Pay the title and registration',
+        body: [
+          'The title is $12. Registration is $217 for a vehicle 4 years old or less, $87 for 5 through 10 years, or $28 for 11 years or more, plus the $10 Highway Patrol fee, $12 for Montana plates, any county option tax, and a 3% administrative fee.'
+        ]
+      },
+      {
+        title: 'Consider permanent registration',
+        body: [
+          'A light vehicle 11 years old or older can be permanently registered for $87.50 plus five times the county option tax and other fees, with no renewals while you own it (MCA 61-3-562).'
+        ]
+      }
+    ],
+    checklist: [
+      'Your out-of-state title',
+      'Lender information, if the title is held by a lender',
+      'Proof of Montana insurance',
+      'Your identification',
+      'Payment for the title and registration fees'
+    ],
+    calculatorNote:
+      'Enter $0 as the price for a vehicle you already own. The calculator then shows no tax, the $12.36 title, and the registration by age with the $10 Highway Patrol and $12 plate fees, all including the 3% administrative fee.',
+    faqs: [
+      {
+        question: 'Do I pay tax on the car I moved with?',
+        answer: 'No. Montana has no sales or use tax.'
+      },
+      {
+        question: 'I work in Montana but live elsewhere. Do I register here?',
+        answer: 'A nonresident who is gainfully employed in Montana presents the current out-of-state registration at the County Treasurer’s office and pays the Montana fees (MCA 61-3-701 through 704).'
+      },
+      {
+        question: 'Is the military treated differently?',
+        answer: 'Nonresident military personnel stationed in Montana may keep their home registration unless they are gainfully employed in Montana outside their military duties.'
+      }
+    ],
+    sources: [MT_SOURCES.registration, MT_SOURCES.lightFees, MT_SOURCES.permanent]
+  },
+  {
+    slug: 'how-to-title-a-private-car-sale-in-delaware',
+    stateKey: 'delaware',
+    title: 'How to Title a Private Car Sale in Delaware',
+    shortTitle: 'Title a private car sale',
+    metaTitle: 'Titling a Private Car Sale in Delaware',
+    metaDescription:
+      'Step-by-step guide to titling a car bought from a private seller in Delaware: the 5.25% document fee on the price or NADA value, 30 days to transfer, the $35 title, and registration.',
+    cardDescription: '5.25% on price or NADA, 30 days, title, and fees.',
+    intro: [
+      'Delaware has no sales tax, but it charges a 5.25% document fee when you title a car. The fee is figured on the sale price or the NADA average trade-in value, whichever is higher.',
+      'Here is the order to do it in, what it costs, and what to bring.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Delaware DMV',
+    steps: [
+      {
+        title: 'Have the seller assign the title',
+        body: [
+          'The seller completes the assignment on the back of the title: your name and address, the date of sale, the price, and the odometer reading. If owners are joined by "AND", all must sign; with "AND/OR", one can. You sign too. Delaware titles do not need a notary.'
+        ]
+      },
+      {
+        title: 'Complete the purchaser’s application',
+        body: [
+          'Fill in the Purchaser’s Application on the back of the title exactly as you want the new title to read, with your license number and date of birth. If you financed the car, complete the lien section. The seller sends the DMV a Seller’s Report of Sale.'
+        ]
+      },
+      {
+        title: 'Title within 30 days',
+        body: [
+          'Transfer the title within 30 days of the purchase, or pay a $35 late fee. The car may not be driven until the new title is in your name. Bring proof of Delaware liability insurance and a Delaware license or two proofs of residency.'
+        ]
+      },
+      {
+        title: 'Know how the document fee is figured',
+        body: [
+          'The fee is 5.25% of the sale price or the current NADA average trade-in value, whichever is higher, with an $8 minimum. You may submit an appraisal from a licensed Delaware dealer. A Delaware-titled trade-in, or a car you sold privately within 60 days (Form MV347), reduces the price.'
+        ]
+      },
+      {
+        title: 'Pay the title and registration',
+        body: [
+          'The title is $35, or $55 with a lien. Registration is $40 a year. An electric vehicle adds $110 a year, a plug-in hybrid $85, and a non-plug-in hybrid $60 (6,000 lbs or less).'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, assigned by the seller',
+      'The purchaser’s application, completed on the title',
+      'Proof of Delaware liability insurance',
+      'A Delaware license or two proofs of residency',
+      'Form MV347, if claiming credit for a car you sold',
+      'Payment for the document fee, title, and registration'
+    ],
+    calculatorNote:
+      'The calculator applies 5.25% to the price you enter, less any trade-in (minimum $8); enter the NADA average trade-in value if it is higher. It adds the $35 title and the registration.',
+    faqs: [
+      {
+        question: 'What if the title shows no price?',
+        answer: 'Without a bill of sale or a price on the title, the DMV figures the fee on the current NADA average trade-in value. You may submit a licensed Delaware dealer’s appraisal instead.'
+      },
+      {
+        question: 'Does any trade-in count?',
+        answer: 'Only a vehicle titled in Delaware, with two exceptions: one you registered in Delaware before and paid the fee on, or one taxed in another state within 90 days before you register here. The credit cannot exceed the document fee paid on the traded vehicle (2 Del. Admin. Code 2266).'
+      },
+      {
+        question: 'When must I claim credit for a car I sold?',
+        answer: 'If you sell it before titling the new car, file Form MV347 with the title work. If you sell it within 60 days after, the DMV must receive the form within 30 days of that sale.'
+      }
+    ],
+    sources: [DE_SOURCES.transfer, DE_SOURCES.fees, DE_SOURCES.credit, DE_SOURCES.documentFee]
+  },
+  {
+    slug: 'how-to-gift-a-car-in-delaware',
+    stateKey: 'delaware',
+    title: 'How to Gift a Car in Delaware',
+    shortTitle: 'Gift a car',
+    metaTitle: 'How to Gift a Car in Delaware',
+    metaDescription:
+      'How to gift a car in Delaware: no document fee on a gift from immediate family when a Delaware title is transferred; other gifts pay 5.25% of the NADA value. Then the title and registration.',
+    cardDescription: 'The family exemption, NADA value, and fees.',
+    intro: [
+      'A gift from immediate family owes no Delaware document fee when a Delaware title is transferred. Any other gift pays 5.25% of the NADA average trade-in value.',
+      'Here is how to transfer the title.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Delaware DMV',
+    steps: [
+      {
+        title: 'Check who is giving the car',
+        body: [
+          'Immediate family is a spouse, parent, child, sibling, or grandparent, including step and in-law relations (2 Del. Admin. Code 2266). The exemption applies only to the transfer of a Delaware title.'
+        ]
+      },
+      {
+        title: 'Complete the title',
+        body: [
+          'The giver completes the assignment on the back of the title, and you complete the Purchaser’s Application, the same as for a sale.'
+        ]
+      },
+      {
+        title: 'For other gifts, expect the NADA value',
+        body: [
+          'A gift that does not qualify pays 5.25% of the current NADA average trade-in value. You may submit an appraisal from a licensed Delaware dealer instead.'
+        ]
+      },
+      {
+        title: 'Title within 30 days',
+        body: [
+          'Transfer the title within 30 days, with proof of Delaware liability insurance and a Delaware license or two proofs of residency, or pay a $35 late fee.'
+        ]
+      },
+      {
+        title: 'Pay the title and registration',
+        body: [
+          'The title is $35, or $55 with a lien. Registration is $40 a year.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, assigned by the giver',
+      'The purchaser’s application, completed on the title',
+      'Proof of Delaware liability insurance',
+      'A Delaware license or two proofs of residency',
+      'Payment for the title, registration, and any document fee'
+    ],
+    calculatorNote:
+      'For a gift from immediate family, enter $0 as the price; the calculator then shows no document fee, the $35 title, and the registration. For any other gift, enter the NADA average trade-in value.',
+    faqs: [
+      {
+        question: 'Is a gift from my aunt exempt?',
+        answer: 'No. An aunt is not on the list of immediate family, so the fee is 5.25% of the NADA average trade-in value, or of a Delaware dealer’s appraisal.'
+      },
+      {
+        question: 'Does the exemption cover a car titled in another state?',
+        answer: 'No. It applies only to the transfer of a Delaware title.'
+      },
+      {
+        question: 'Is an inherited car taxed?',
+        answer: 'A transfer by inheritance or bequest owes no document fee. Buying a car from an estate does (2 Del. Admin. Code 2266).'
+      }
+    ],
+    sources: [DE_SOURCES.regulation, DE_SOURCES.transfer, DE_SOURCES.fees]
+  },
+  {
+    slug: 'titling-a-car-in-delaware-after-moving-from-another-state',
+    stateKey: 'delaware',
+    title: 'Titling a Car in Delaware After Moving From Another State',
+    shortTitle: 'Title a car after moving to Delaware',
+    metaTitle: 'Titling Your Car After Moving to Delaware',
+    metaDescription:
+      'New to Delaware? Register within 60 days. The 5.25% document fee applies on the NADA value unless you paid tax in another state within the last 90 days. Then the title and registration.',
+    cardDescription: '60 days, the 90-day rule, and fees.',
+    intro: [
+      'New Delaware residents must register their vehicles within 60 days of moving. The 5.25% document fee is charged on the vehicle’s value unless you paid tax on it in another state within the last 90 days.',
+      'Here is what to bring and what you pay.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Delaware DMV',
+    steps: [
+      {
+        title: 'Plan for 60 days',
+        body: [
+          'Register your vehicle within 60 days of taking up residence in Delaware (21 Del. C. 2102).'
+        ]
+      },
+      {
+        title: 'Check the 90-day rule',
+        body: [
+          'If you paid sales tax, a transfer tax, or a similar levy to another state on the vehicle within 90 days before registering in Delaware, no document fee is due. Otherwise the fee is 5.25% of the current NADA average trade-in value, or of a licensed Delaware dealer’s appraisal.'
+        ]
+      },
+      {
+        title: 'Get the VIN verified or inspected',
+        body: [
+          'For a vehicle coming from another state, the DMV verifies the VIN of one seven model years old or newer at a DMV inspection lane, and inspects older ones at a lane, before it issues a Delaware title.'
+        ]
+      },
+      {
+        title: 'Bring your documents',
+        body: [
+          'Bring the out-of-state title, proof of Delaware liability insurance, and your Delaware license or another accepted proof of residency. All owners sign the Delaware application.'
+        ]
+      },
+      {
+        title: 'Pay the title and registration',
+        body: [
+          'The title is $35, or $55 with a lien. Registration is $40 a year. An electric vehicle adds $110 a year and a plug-in hybrid $85.'
+        ]
+      }
+    ],
+    checklist: [
+      'Your out-of-state title',
+      'Proof of tax paid in the last 90 days, if any',
+      'Proof of Delaware liability insurance',
+      'Your Delaware license or other proof of residency',
+      'Payment for the title, registration, and any document fee'
+    ],
+    calculatorNote:
+      'If you paid tax in another state within 90 days, enter $0 as the price. Otherwise enter the NADA average trade-in value, and the calculator applies 5.25% and adds the $35 title and the registration.',
+    faqs: [
+      {
+        question: 'I bought my car years ago. Do I pay the document fee?',
+        answer: 'Yes, unless tax was paid on it in another state within 90 days before you register in Delaware. The fee is figured on the current NADA average trade-in value.'
+      },
+      {
+        question: 'I am in the military. Do I register here?',
+        answer: 'Military members and their families whose vehicles are registered in their home state do not have to register in Delaware. A member stationed here who registers can skip the document fee by showing orders within 90 days of relocating.'
+      },
+      {
+        question: 'What if my out-of-state registration has expired?',
+        answer: 'The DMV issues a 5-day temporary tag for $20 so you can drive the vehicle to Delaware.'
+      }
+    ],
+    sources: [DE_SOURCES.outOfState, DE_SOURCES.fees, DE_SOURCES.documentFee]
+  },
+  {
+    slug: 'how-to-title-a-private-car-sale-in-south-dakota',
+    stateKey: 'south-dakota',
+    title: 'How to Title a Private Car Sale in South Dakota',
+    shortTitle: 'Title a private car sale',
+    metaTitle: 'Titling a Private Car Sale in South Dakota',
+    metaDescription:
+      'Step-by-step guide to titling a car bought from a private seller in South Dakota: the 4% excise tax with trade-in credit, 45 days to title, the $10 title, and registration by weight.',
+    cardDescription: '4% excise, 45 days, title, and weight fees.',
+    intro: [
+      'South Dakota charges a 4% motor vehicle excise tax on a car bought from a private seller, in place of sales tax. A trade-in comes off the price.',
+      'Here is the order to do it in, what it costs, and what to bring.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'South Dakota Department of Revenue',
+    steps: [
+      {
+        title: 'Get the signed title and the state bill of sale',
+        body: [
+          'The seller signs the title over to you. The buyer and seller submit the state-approved bill of sale to the county treasurer; without it, the tax is figured on the retail value in a dealer guide (SDCL 32-5B-4).'
+        ]
+      },
+      {
+        title: 'Title within 45 days',
+        body: [
+          'Apply at the county treasurer’s office in the county where you live within 45 days of the purchase date. Fees run from the purchase date. After 45 days, interest of 1% a month (at least $5 for the first month) is added; after 60 days, a 10% penalty (at least $10) applies; and the late title fee is $1 a week, up to $50.'
+        ]
+      },
+      {
+        title: 'Pay the 4% excise tax',
+        body: [
+          'The tax is 4% of the price less any trade-in. A vehicle that is both 11 or more model years old and sold for $2,500 or less before trade-in owes none (SDCL 32-5B-2(12)).'
+        ]
+      },
+      {
+        title: 'Pay the title fee',
+        body: [
+          'The title is $10, and noting a lien is $10. DOR adds a $2 technology fee, a $1 solid waste fee, and a $1 Highway Patrol fee to the registration.'
+        ]
+      },
+      {
+        title: 'Register by weight',
+        body: [
+          'A car, pickup, or van registers by shipping weight: $72 a year from 2,001 to 4,000 lbs and $108 from 4,001 to 6,000 lbs, or 70% of that for a vehicle 10 model years old or more. The first registration is prorated to your renewal month, set by the first letter of your last name. An electric vehicle adds $100 a year.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, signed by the seller',
+      'The state bill of sale, signed by both of you',
+      'A South Dakota driver license or ID',
+      'Lien information, if you financed the car',
+      'Payment for the tax, title, and registration'
+    ],
+    calculatorNote:
+      'The calculator applies 4% to the price less any trade-in, or no tax for a vehicle 11 or more model years old sold for $2,500 or less. It adds the $10 title and the registration by weight ($72 or $108, or 70% of that at 10 or more model years old) plus the $4 in DOR fees.',
+    faqs: [
+      {
+        question: 'Can I deduct a trade-in on a private sale?',
+        answer: 'Yes. The trade-in value comes off the price whether the seller is a dealer or a private party (SDCL 32-5B-4).'
+      },
+      {
+        question: 'What if I have no South Dakota license or address?',
+        answer: 'Without a South Dakota driver license or ID, or a physical South Dakota address, you pay a $100 administrative fee on top of the title fee.'
+      },
+      {
+        question: 'When do I renew?',
+        answer: 'Each year in the month set by the first letter of your last name; for example, A and B renew in January.'
+      }
+    ],
+    sources: [SD_SOURCES.titleFees, SD_SOURCES.licenseFees, SD_SOURCES.excise, SD_SOURCES.purchasePrice]
+  },
+  {
+    slug: 'how-to-gift-a-car-in-south-dakota',
+    stateKey: 'south-dakota',
+    title: 'How to Gift a Car in South Dakota',
+    shortTitle: 'Gift a car',
+    metaTitle: 'How to Gift a Car in South Dakota',
+    metaDescription:
+      'How to gift a car in South Dakota: no excise tax between spouses, a parent and child, or siblings when nothing is paid. Other gifts are taxed at 4% of the retail value.',
+    cardDescription: 'Family exemptions, retail value, and fees.',
+    intro: [
+      'A vehicle given without payment between spouses, between a parent and child, or between siblings owes no South Dakota excise tax. Any other gift is taxed on the vehicle’s retail value.',
+      'Here is how to transfer the title.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'South Dakota Department of Revenue',
+    steps: [
+      {
+        title: 'Check who is giving the car',
+        body: [
+          'The exemption covers transfers without payment between spouses, between a parent and child, and between siblings, including brothers and sisters by blood, marriage, or adoption (SDCL 32-5B-2(4) and 32-5B-18).'
+        ]
+      },
+      {
+        title: 'Have the giver sign the title',
+        body: [
+          'The giver signs the title over to you.'
+        ]
+      },
+      {
+        title: 'For other gifts, expect the retail value',
+        body: [
+          'A gift outside the family exemption is taxed at 4% of the retail value in a dealer guide approved by the Secretary of Revenue (SDCL 32-5B-4(4)).'
+        ]
+      },
+      {
+        title: 'Title within 45 days',
+        body: [
+          'Apply at the county treasurer’s office in the county where you live within 45 days, or interest and penalties are added.'
+        ]
+      },
+      {
+        title: 'Pay the title and registration',
+        body: [
+          'The title is $10. A car, pickup, or van registers by shipping weight: $72 a year from 2,001 to 4,000 lbs and $108 from 4,001 to 6,000 lbs, or 70% of that for a vehicle 10 model years old or more.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, signed by the giver',
+      'The motor vehicle purchaser’s certificate',
+      'A South Dakota driver license or ID',
+      'The title and registration application (Form 1001)',
+      'Payment for the title, registration, and any tax'
+    ],
+    calculatorNote:
+      'For an exempt family gift, enter $0 as the price; the calculator shows no tax, the $10 title, and the registration. For any other gift, enter the retail value.',
+    faqs: [
+      {
+        question: 'Is a gift from my aunt taxed?',
+        answer: 'Yes. An aunt is not in the exemption, so the tax is 4% of the retail value.'
+      },
+      {
+        question: 'Is an inherited vehicle taxed?',
+        answer: 'No. A vehicle acquired by inheritance or bequest is exempt (SDCL 32-5B-2(2)).'
+      },
+      {
+        question: 'Can I take a co-owner off the title?',
+        answer: 'Yes, without tax, if the vehicle was titled jointly and is transferred without payment to one or more of the owners (SDCL 32-5B-2(3)).'
+      }
+    ],
+    sources: [SD_SOURCES.exempt, SD_SOURCES.purchasePrice, SD_SOURCES.titleFees]
+  },
+  {
+    slug: 'titling-a-car-in-south-dakota-after-moving-from-another-state',
+    stateKey: 'south-dakota',
+    title: 'Titling a Car in South Dakota After Moving From Another State',
+    shortTitle: 'Title a car after moving to South Dakota',
+    metaTitle: 'Titling Your Car After Moving to South Dakota',
+    metaDescription:
+      'New to South Dakota? No excise tax is owed on a car you already paid sales, use, or excise tax on in another state, with proof. Then pay the title and registration.',
+    cardDescription: 'Credit for tax paid, proof, and fees.',
+    intro: [
+      'New South Dakota residents owe no excise tax on a vehicle they already paid sales, use, or excise tax on in another state, if the tax paid was at least South Dakota’s amount (SDCL 32-5B-11).',
+      'Here is what to bring and what you pay.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'South Dakota Department of Revenue',
+    steps: [
+      {
+        title: 'Bring proof of tax paid',
+        body: [
+          'The county treasurer asks for an affidavit of a licensed dealer, a bill of sale, a receipt, or other evidence that you paid the tax. Without proof, the 4% tax is figured on the retail value on the day the vehicle entered the state.'
+        ]
+      },
+      {
+        title: 'Get your South Dakota license or address set',
+        body: [
+          'Without a South Dakota driver license or ID, or a physical South Dakota address, you pay a $100 administrative fee on top of the title fee.'
+        ]
+      },
+      {
+        title: 'Visit your county treasurer',
+        body: [
+          'Title and register at the county treasurer’s office in the county where you live.'
+        ]
+      },
+      {
+        title: 'Pay the title fee',
+        body: [
+          'The title is $10, and noting a lien is $10. DOR adds a $2 technology fee, a $1 solid waste fee, and a $1 Highway Patrol fee to the registration.'
+        ]
+      },
+      {
+        title: 'Register by weight and renewal month',
+        body: [
+          'A car, pickup, or van registers by shipping weight: $72 a year from 2,001 to 4,000 lbs and $108 from 4,001 to 6,000 lbs, or 70% of that for a vehicle 10 model years old or more, prorated to the month set by the first letter of your last name.'
+        ]
+      }
+    ],
+    checklist: [
+      'Your out-of-state title',
+      'Proof of sales, use, or excise tax paid',
+      'A South Dakota driver license or ID',
+      'Lien information, if a lender holds the title',
+      'Payment for the title and registration'
+    ],
+    calculatorNote:
+      'With proof of tax paid, enter $0 as the price; the calculator shows no tax, the $10 title, and the registration. Without proof, enter the retail value.',
+    faqs: [
+      {
+        question: 'Do I pay tax on a car I bought years ago?',
+        answer: 'Not if you can show you paid sales, use, or excise tax on it to another state in at least the amount South Dakota would charge (SDCL 32-5B-11).'
+      },
+      {
+        question: 'What counts as proof?',
+        answer: 'An affidavit of a licensed dealer, a bill of sale, a receipt, or other tangible evidence that you paid the tax.'
+      },
+      {
+        question: 'I moved back to South Dakota. Do I pay again?',
+        answer: 'No, if you paid South Dakota excise tax on the vehicle before and the department’s records or other proof show it (SDCL 32-5B-2(14)).'
+      }
+    ],
+    sources: [SD_SOURCES.credit, SD_SOURCES.titleFees, SD_SOURCES.exempt]
+  },
+  {
+    slug: 'how-to-title-a-private-car-sale-in-north-dakota',
+    stateKey: 'north-dakota',
+    title: 'How to Title a Private Car Sale in North Dakota',
+    shortTitle: 'Title a private car sale',
+    metaTitle: 'Titling a Private Car Sale in North Dakota',
+    metaDescription:
+      'Step-by-step guide to titling a car bought from a private seller in North Dakota: the 5% excise tax, 30 days to apply, the $5 title, and registration by weight and year first registered.',
+    cardDescription: '5% excise, 30 days, $5 title, and registration.',
+    intro: [
+      'North Dakota charges a 5% motor vehicle excise tax on a car bought from a private seller, paid when you apply for the title.',
+      'Here is the order to do it in, what it costs, and what to bring.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'North Dakota Department of Transportation',
+    steps: [
+      {
+        title: 'Get the title and the seller’s disclosures',
+        body: [
+          'The seller signs the title over to you and completes the odometer disclosure (2011 and newer vehicles). For a vehicle less than nine model years old, the seller also completes the Damage Disclosure (SFN 18609).'
+        ]
+      },
+      {
+        title: 'Apply within 30 days',
+        body: [
+          'The seller must give you the signed title within 30 days of the sale. Take it to the Motor Vehicle Division with the $5 transfer fee within 30 days of receiving it, or your registration can be suspended or revoked (N.D.C.C. 39-05-17).'
+        ]
+      },
+      {
+        title: 'Pay the 5% excise tax',
+        body: [
+          'The tax is 5% of the purchase price less any trade-in allowance, on a private sale as well as a dealer sale; identify the traded vehicle by year, make, and VIN (N.D.C.C. 57-40.3-01 and 57-40.3-02). A gift is taxed on the average NADA value unless it is between a husband and wife, parent and child, grandparent and grandchild, or brothers and sisters.'
+        ]
+      },
+      {
+        title: 'Pay the title fee',
+        body: [
+          'The title is $5. Bring a current photo ID; the Motor Vehicle Division takes cash, checks, and major cards.'
+        ]
+      },
+      {
+        title: 'Register by weight and year first registered',
+        body: [
+          'Passenger registration depends on weight and the year the vehicle was first registered. From 3,200 to 4,499 lbs it is $93 a year in years 1 to 6, $81 in years 7 to 9, $69 in years 10 to 12, and $57 after that. An electric vehicle adds $120 a year and a plug-in hybrid $50. A first registration partway through the year is prorated by month.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, signed over by the seller',
+      'The odometer disclosure (2011 and newer vehicles)',
+      'The Damage Disclosure (SFN 18609), if under nine model years old',
+      'A current photo ID',
+      'Payment for the tax, title, and registration'
+    ],
+    calculatorNote:
+      'The calculator applies 5% to the price less any trade-in and adds the $5 title and the registration for 3,200 to 4,499 lbs by year first registered ($93, $81, $69, or $57), counting the model year as the first year.',
+    faqs: [
+      {
+        question: 'What if my car weighs under 3,200 lbs?',
+        answer: 'Registration is $73 in years 1 to 6, $65 in years 7 to 9, $57 in years 10 to 12, and $49 after that. Heavier classes pay more.'
+      },
+      {
+        question: 'What does a motorcycle cost to register?',
+        answer: '$25 a year, which includes the $10 motorcycle safety education fee. An electric motorcycle adds a $20 road use fee.'
+      },
+      {
+        question: 'My old car was totaled. Does the insurance payment help?',
+        answer: 'Yes. The insurance settlement plus your deductible counts as a trade-in credit on replacement vehicles. Submit a notarized statement from the insurer with the title application, within three years (N.D.C.C. 57-40.3-01).'
+      }
+    ],
+    sources: [ND_SOURCES.whatToBring, ND_SOURCES.manual, ND_SOURCES.feeSchedule, ND_SOURCES.excise, ND_SOURCES.title]
+  },
+  {
+    slug: 'how-to-gift-a-car-in-north-dakota',
+    stateKey: 'north-dakota',
+    title: 'How to Gift a Car in North Dakota',
+    shortTitle: 'Gift a car',
+    metaTitle: 'How to Gift a Car in North Dakota',
+    metaDescription:
+      'How to gift a car in North Dakota: no excise tax between spouses, parent and child, grandparent and grandchild, or siblings. Other gifts pay 5% of the NADA value.',
+    cardDescription: 'Family exemptions, NADA value, and fees.',
+    intro: [
+      'A gift between a husband and wife, parent and child, grandparent and grandchild, or brothers and sisters owes no North Dakota excise tax. Other gifts are taxed at 5% of the average value in the NADA used car guide.',
+      'Here is how to transfer the title.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'North Dakota Department of Transportation',
+    steps: [
+      {
+        title: 'Check who is giving the car',
+        body: [
+          'The exemption covers a gift between a husband and wife, parent and child, grandparent and grandchild, or brothers and sisters, including a transfer into a trust between those relatives (N.D.C.C. 57-40.3-04).'
+        ]
+      },
+      {
+        title: 'Have the giver sign the title',
+        body: [
+          'The giver signs the title over to you and completes the odometer disclosure, and the Damage Disclosure (SFN 18609) for a vehicle under nine model years old.'
+        ]
+      },
+      {
+        title: 'For other gifts, expect the NADA value',
+        body: [
+          'A gift outside the family exemption is taxed at 5% of the average value of similar vehicles in the NADA used car guide.'
+        ]
+      },
+      {
+        title: 'Apply within 30 days',
+        body: [
+          'Take the title to the Motor Vehicle Division with the $5 transfer fee within 30 days of receiving it.'
+        ]
+      },
+      {
+        title: 'Pay the registration',
+        body: [
+          'Passenger registration depends on weight and the year first registered: $93, $81, $69, or $57 a year for 3,200 to 4,499 lbs.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, signed over by the giver',
+      'The odometer disclosure (2011 and newer vehicles)',
+      'The Damage Disclosure, if under nine model years old',
+      'A current photo ID',
+      'Payment for the title, registration, and any tax'
+    ],
+    calculatorNote:
+      'For an exempt family gift, enter $0 as the price; the calculator then shows no tax, the $5 title, and the registration. For any other gift, enter the NADA average value.',
+    faqs: [
+      {
+        question: 'Is a gift from my cousin taxed?',
+        answer: 'Yes. A cousin is not in the exemption, so the tax is 5% of the NADA average value.'
+      },
+      {
+        question: 'Is an inherited car taxed?',
+        answer: 'No. A vehicle acquired by inheritance or bequest is exempt. Buying a car from an estate is taxed.'
+      },
+      {
+        question: 'Can I take a co-owner off the title without tax?',
+        answer: 'Yes, if the vehicle was titled in joint names and is transferred without payment to one or more of the joint owners (N.D.C.C. 57-40.3-04).'
+      }
+    ],
+    sources: [ND_SOURCES.excise, ND_SOURCES.manual, ND_SOURCES.whatToBring]
+  },
+  {
+    slug: 'titling-a-car-in-north-dakota-after-moving-from-another-state',
+    stateKey: 'north-dakota',
+    title: 'Titling a Car in North Dakota After Moving From Another State',
+    shortTitle: 'Title a car after moving to North Dakota',
+    metaTitle: 'Titling Your Car After Moving to North Dakota',
+    metaDescription:
+      'New to North Dakota? Title and register your car once you are a resident. Tax paid to another state is credited; first-time titles add a $1.50 fee.',
+    cardDescription: 'Residency, tax credit, and fees.',
+    intro: [
+      'Once you are a North Dakota resident, your vehicle needs North Dakota plates. Sales or excise tax you paid on it in another state is credited against the 5% tax.',
+      'Here is what to bring and what you pay.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'North Dakota Department of Transportation',
+    steps: [
+      {
+        title: 'Know when you are a resident',
+        body: [
+          'For registration, you are a resident if you work in North Dakota and live here for that job, or if you stay in the state for 90 consecutive days. Students and some daily commuters are not counted (N.D.C.C. 39-04-18).'
+        ]
+      },
+      {
+        title: 'Bring your out-of-state title',
+        body: [
+          'Complete the Application for Certificate of Title and Registration (SFN 2872) and submit it with your out-of-state title. A lien on the title carries over to the North Dakota title unless ownership changes.'
+        ]
+      },
+      {
+        title: 'Show the tax you paid',
+        body: [
+          'The 5% excise tax applies to a vehicle bought for use in North Dakota; one titled here within 30 days of purchase is presumed to be. Tax paid to another state is credited, and none is due if it was 5% or more, if that state gives a similar credit. Bring proof of the tax paid.'
+        ]
+      },
+      {
+        title: 'Pay the title fees',
+        body: [
+          'The title is $5, plus a $1.50 abandoned motor vehicle disposal fee on a first North Dakota title (not motorcycles).'
+        ]
+      },
+      {
+        title: 'Register by weight and year first registered',
+        body: [
+          'From 3,200 to 4,499 lbs registration is $93, $81, $69, or $57 a year depending on the year first registered, prorated by month for a first registration.'
+        ]
+      }
+    ],
+    checklist: [
+      'Your out-of-state title',
+      'Application for Certificate of Title and Registration (SFN 2872)',
+      'Proof of tax paid in another state, if any',
+      'A current photo ID',
+      'Payment for the title and registration'
+    ],
+    calculatorNote:
+      'Enter $0 as the price if you owe no tax on a vehicle you already own. The calculator then shows the $5 title and the registration by year first registered; the $1.50 first-title fee is not included.',
+    faqs: [
+      {
+        question: 'I moved from Montana. Is tax I paid there credited?',
+        answer: 'The NDDOT lists no reciprocity for Alaska, Delaware, Georgia, Montana, New Hampshire, and Oregon, so no credit is given for those states.'
+      },
+      {
+        question: 'Do I need a damage disclosure?',
+        answer: 'Not for moving a title into North Dakota with no change of owner.'
+      },
+      {
+        question: 'I am in the military and lease my car. Do I pay the tax?',
+        answer: 'A vehicle leased and registered in another state by a nonresident member of the armed services stationed in North Dakota is exempt; you pay only the registration fees (N.D.C.C. 57-40.3-07).'
+      }
+    ],
+    sources: [ND_SOURCES.manual, ND_SOURCES.excise, ND_SOURCES.whatToBring]
+  },
+  {
+    slug: 'how-to-title-a-private-car-sale-in-alaska',
+    stateKey: 'alaska',
+    title: 'How to Title a Private Car Sale in Alaska',
+    shortTitle: 'Title a private car sale',
+    metaTitle: 'Titling a Private Car Sale in Alaska',
+    metaDescription:
+      'Step-by-step guide to titling a car bought from a private seller in Alaska: no state sales tax, 30 days to title, the $15 title, the two-year registration, and local registration taxes.',
+    cardDescription: 'No state tax, 30 days, $15 title, and registration.',
+    intro: [
+      'Alaska has no state sales tax. You pay the $15 title fee and the two-year registration, and some cities and boroughs add a registration tax collected with it.',
+      'Here is the order to do it in, what it costs, and what to bring.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Alaska DMV',
+    steps: [
+      {
+        title: 'Get the title signed over',
+        body: [
+          'The seller signs and assigns the title to you. With "AND" between owners’ names, all must sign; with "OR", one can. The odometer reading goes on the title for a vehicle under 12,000 lbs and less than 20 years old.'
+        ]
+      },
+      {
+        title: 'Keep a bill of sale',
+        body: [
+          'A bill of sale does not transfer ownership in Alaska, but it records the date and price. The seller reports the sale to the DMV.'
+        ]
+      },
+      {
+        title: 'Title within 30 days',
+        body: [
+          'Apply for a title in your name within 30 days of the purchase, at a DMV or partner office or by mail to DMV headquarters in Anchorage, with the Vehicle Transaction Application (Form V1).'
+        ]
+      },
+      {
+        title: 'Pay the title fee',
+        body: [
+          'The title is $15, and recording a lien is $15.'
+        ]
+      },
+      {
+        title: 'Pay the registration',
+        body: [
+          'Registration is $100 for two years ($60 for a motorcycle). A vehicle keeps its expiration month after a sale; if its registration expired less than a year ago, you pay the full two-year fee from the original expiration month. Where a city or borough levies a registration tax, it is added ($16 to $300 on the 2026 chart), and registering in person adds $10.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, signed and assigned by the seller',
+      'Vehicle Transaction Application (Form V1)',
+      'A lien release, if the title shows a satisfied lien',
+      'Your lender’s name and address, if you financed',
+      'Payment for the title and registration'
+    ],
+    calculatorNote:
+      'The calculator shows no tax, the $15 title, and the $100 two-year registration. It leaves out any local registration tax ($16 to $300 where levied) and the $10 in-person fee, and a vehicle that keeps its current registration may owe a different amount at transfer.',
+    faqs: [
+      {
+        question: 'Do the plates come with the car?',
+        answer: 'Usually. A seller with personalized or specialty plates removes them, and you get a new set at no extra charge.'
+      },
+      {
+        question: 'The seller is 65 and paid no registration. Does that carry over?',
+        answer: 'No. When a senior-exempt vehicle is sold, the new owner pays the full registration fees.'
+      },
+      {
+        question: 'What if the title is lost?',
+        answer: 'The owner shown on the DMV records must get a duplicate title before ownership can be transferred. For a title from another state, the owner applies to that state.'
+      }
+    ],
+    sources: [AK_SOURCES.newVehicle, AK_SOURCES.selling, AK_SOURCES.registration, AK_SOURCES.mvrt]
+  },
+  {
+    slug: 'how-to-gift-a-car-in-alaska',
+    stateKey: 'alaska',
+    title: 'How to Gift a Car in Alaska',
+    shortTitle: 'Gift a car',
+    metaTitle: 'How to Gift a Car in Alaska',
+    metaDescription:
+      'How to gift a car in Alaska: no state sales tax on any gift. Transfer the title within 30 days for $15 and pay the registration, plus any local registration tax.',
+    cardDescription: 'No state tax, the title transfer, and fees.',
+    intro: [
+      'Alaska has no state sales tax, so a gifted vehicle owes no state tax. You transfer the title the same way as a sale.',
+      'Here is how to transfer the title.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Alaska DMV',
+    steps: [
+      {
+        title: 'Have the giver sign the title',
+        body: [
+          'The giver signs and assigns the title to you, with every owner signing if the names are joined by "AND".'
+        ]
+      },
+      {
+        title: 'Record the odometer reading',
+        body: [
+          'For a vehicle under 12,000 lbs and less than 20 years old, the odometer reading at the transfer goes on the title.'
+        ]
+      },
+      {
+        title: 'Title within 30 days',
+        body: [
+          'Apply for a title in your name within 30 days with the Vehicle Transaction Application (Form V1).'
+        ]
+      },
+      {
+        title: 'Pay the title fee',
+        body: [
+          'The title is $15. No state tax is due on a gift.'
+        ]
+      },
+      {
+        title: 'Pay the registration',
+        body: [
+          'Registration is $100 for two years ($60 for a motorcycle), plus any city or borough registration tax where you live.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, signed by the giver',
+      'Vehicle Transaction Application (Form V1)',
+      'A lien release, if the title shows a satisfied lien',
+      'Proof of insurance',
+      'Payment for the title and registration'
+    ],
+    calculatorNote:
+      'Enter $0 as the price. The calculator then shows no tax, the $15 title, and the $100 two-year registration.',
+    faqs: [
+      {
+        question: 'Is a gift from a friend taxed?',
+        answer: 'No state tax applies to any vehicle transfer in Alaska.'
+      },
+      {
+        question: 'Does the giver’s senior exemption carry over?',
+        answer: 'No. The new owner pays the full registration fees.'
+      },
+      {
+        question: 'Is the local registration tax charged again?',
+        answer: 'Not during the current registration period. It is collected when a registration is issued or renewed, not when the owner changes.'
+      }
+    ],
+    sources: [AK_SOURCES.newVehicle, AK_SOURCES.seniors, AK_SOURCES.mvrt]
+  },
+  {
+    slug: 'titling-a-car-in-alaska-after-moving-from-another-state',
+    stateKey: 'alaska',
+    title: 'Titling a Car in Alaska After Moving From Another State',
+    shortTitle: 'Title a car after moving to Alaska',
+    metaTitle: 'Titling Your Car After Moving to Alaska',
+    metaDescription:
+      'New to Alaska? Register within 10 days of starting work or establishing residency. Bring your out-of-state title and Form V1; the title is $15 and registration $100 for two years.',
+    cardDescription: '10 days, Form V1, and fees.',
+    intro: [
+      'If you start working in Alaska or take steps to become a resident, you must register your vehicle within 10 days. A nonresident visitor may drive on a valid out-of-state registration for up to 60 days.',
+      'Here is what to bring and what you pay.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Alaska DMV',
+    steps: [
+      {
+        title: 'Plan for 10 days',
+        body: [
+          'Register within 10 days of starting work or taking action to establish residency in Alaska (AS 28.10.121).'
+        ]
+      },
+      {
+        title: 'Bring your out-of-state title',
+        body: [
+          'If the title is already in your name, you do not need to sign it. If a lender holds the title out of state, the DMV issues a registration only and waives the title and lien fees.'
+        ]
+      },
+      {
+        title: 'Complete Form V1',
+        body: [
+          'The Vehicle Transaction Application (Form V1) covers both the title and the registration.'
+        ]
+      },
+      {
+        title: 'Pay the title fees',
+        body: [
+          'The title is $15, and recording a lien for the first time is $15.'
+        ]
+      },
+      {
+        title: 'Pay the registration',
+        body: [
+          'Registration is $100 for two years ($60 for a motorcycle), plus any city or borough registration tax where you live; registering in person adds $10.'
+        ]
+      }
+    ],
+    checklist: [
+      'Your out-of-state title, or current registration if a lender holds the title',
+      'Vehicle Transaction Application (Form V1)',
+      'Lender information, if any',
+      'Proof of insurance',
+      'Payment for the title and registration'
+    ],
+    calculatorNote:
+      'Enter $0 as the price for a vehicle you already own. The calculator then shows the $15 title and the $100 two-year registration.',
+    faqs: [
+      {
+        question: 'Do I pay tax on the car I brought?',
+        answer: 'No state tax. Alaska has no statewide sales or use tax.'
+      },
+      {
+        question: 'Can I apply by mail?',
+        answer: 'Yes. Mail the documents and fees to DMV headquarters in Anchorage, payable to the State of Alaska; do not send cash.'
+      },
+      {
+        question: 'What insurance do I need?',
+        answer: 'At least $50,000 per person and $100,000 per accident for bodily injury and $25,000 for property damage.'
+      }
+    ],
+    sources: [AK_SOURCES.transfer, AK_SOURCES.registration, AK_SOURCES.mvrt]
+  },
+  {
+    slug: 'how-to-title-a-private-car-sale-in-district-of-columbia',
+    stateKey: 'district-of-columbia',
+    title: 'How to Title a Private Car Sale in the District of Columbia',
+    shortTitle: 'Title a private car sale',
+    metaTitle: 'Titling a Private Car Sale in DC',
+    metaDescription:
+      'Step-by-step guide to titling a car bought from a private seller in DC: excise tax on the NADA fair market value by weight and MPG, the $30 title, inspection, and registration.',
+    cardDescription: 'Excise on NADA value, title, inspection, and fees.',
+    intro: [
+      'DC charges an excise tax on the vehicle’s fair market value when you title it, at a rate set by weight and city fuel economy. The value comes from the NADA Business Guide for the Eastern Region.',
+      'Here is the order to do it in, what it costs, and what to bring.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'DC DMV',
+    steps: [
+      {
+        title: 'Get the title and a bill of sale',
+        body: [
+          'The seller signs the title over to you with the odometer certification on the back. Get a bill of sale.'
+        ]
+      },
+      {
+        title: 'Have your DC credential and insurance',
+        body: [
+          'The primary owner must be a DC resident with a DC driver license or ID card, and you need proof of DC insurance showing your name, the VIN, and your DC address.'
+        ]
+      },
+      {
+        title: 'Know how the excise tax is figured',
+        body: [
+          'The DMV multiplies the NADA Eastern Region fair market value by a rate set by weight and EPA city MPG: for 3,499 lbs or less, 9.0% at 20 MPG or less, 5.0% at 21 to 25, 3.1% at 26 to 30, 2.2% at 31 to 39, 1.5% at 40 or more, and 1.0% for an electric vehicle. Heavier classes pay one or two points more. A trade-in does not reduce it.'
+        ]
+      },
+      {
+        title: 'Pass DC inspection',
+        body: [
+          'The vehicle must pass DC inspection before it is fully registered. If you need to drive it to inspection, the DMV issues a 45-day temporary registration once you pay the title fees and excise tax.'
+        ]
+      },
+      {
+        title: 'Pay the title and registration',
+        body: [
+          'The title is $30, plus $20 to record a lien. Registration is $70 a year for 3,499 lbs or less, $175 for 3,500 to 4,999 lbs, and $300 for 5,000 to 5,999 lbs. The $35 two-year inspection fee is collected with registration, and card payments add 2.5%.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, signed over with the odometer certification',
+      'A bill of sale',
+      'Certificate of Title/Temporary Tag Application',
+      'Proof of DC insurance',
+      'Your DC driver license or ID card',
+      'The lien contract, if financed'
+    ],
+    calculatorNote:
+      'The calculator applies 5.0% (3,499 lbs or less, 21 to 25 city MPG) to the fair market value you enter and adds the $30 title and the registration for the weight class you pick ($70 or $175 a year).',
+    faqs: [
+      {
+        question: 'My car gets 35 MPG in the city. What rate applies?',
+        answer: '2.2% of the fair market value if it weighs 3,499 lbs or less, 3.2% from 3,500 to 4,999 lbs, and 4.2% at 5,000 lbs or more.'
+      },
+      {
+        question: 'Are electric vehicles taxed?',
+        answer: 'Yes, since February 17, 2025: 1.0%, 2.0%, or 3.0% by weight. A brand new battery electric vehicle under 5,000 lbs registers for $40 for its first two years.'
+      },
+      {
+        question: 'Does a trade-in lower the excise tax?',
+        answer: 'No. The tax is on the full fair market value.'
+      }
+    ],
+    sources: [DC_SOURCES.fees, DC_SOURCES.registrationFees, DC_SOURCES.titles, DC_SOURCES.register]
+  },
+  {
+    slug: 'how-to-gift-a-car-in-district-of-columbia',
+    stateKey: 'district-of-columbia',
+    title: 'How to Gift a Car in the District of Columbia',
+    shortTitle: 'Gift a car',
+    metaTitle: 'How to Gift a Car in DC',
+    metaDescription:
+      'How to gift a car in DC: no excise tax between spouses, domestic partners, or parent and child, but only for a vehicle already titled in DC. Other gifts pay excise on fair market value.',
+    cardDescription: 'Family exemptions, DC title rule, and fees.',
+    intro: [
+      'A gift between spouses, domestic partners, or a parent and child owes no DC excise tax, but only if the vehicle already has a DC title. Other gifts pay the excise tax on fair market value.',
+      'Here is how to transfer the title.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'DC DMV',
+    steps: [
+      {
+        title: 'Check who is giving the car',
+        body: [
+          'The exemption covers gifts between spouses, between domestic partners, and between a parent and child (D.C. Code 50-2201.03(j)(1)).'
+        ]
+      },
+      {
+        title: 'Check the title',
+        body: [
+          'The exemption applies only if the vehicle already has a DC title. A vehicle titled in another state pays the excise tax when it is titled in DC.'
+        ]
+      },
+      {
+        title: 'Prove a domestic partnership',
+        body: [
+          'Bring a Certificate of Domestic Partnership from the Department of Health, or show a relationship recognized under D.C. Code 32-702(i).'
+        ]
+      },
+      {
+        title: 'Sign the title over',
+        body: [
+          'The giver signs the back of the title as seller and you sign as buyer, with the odometer certification.'
+        ]
+      },
+      {
+        title: 'Pay the title and registration',
+        body: [
+          'The title is $30. Registration is $70 a year for 3,499 lbs or less or $175 for 3,500 to 4,999 lbs.'
+        ]
+      }
+    ],
+    checklist: [
+      'The DC title, signed by the giver',
+      'Proof of the relationship',
+      'Certificate of Title/Temporary Tag Application',
+      'Proof of DC insurance',
+      'Your DC driver license or ID card'
+    ],
+    calculatorNote:
+      'For an exempt family gift, enter $0 as the value; the calculator then shows no excise tax, the $30 title, and the registration. For any other gift, enter the fair market value.',
+    faqs: [
+      {
+        question: 'Is a gift from my grandparent exempt?',
+        answer: 'No. Only spouses, domestic partners, and parent and child are listed, so the excise tax is due on the fair market value.'
+      },
+      {
+        question: 'Is a car I receive in a divorce taxed?',
+        answer: 'No, if the new ownership is set by a divorce or separation decree, court order, or a written agreement signed by both people.'
+      },
+      {
+        question: 'What if a co-owner dies?',
+        answer: 'No excise tax is due when the title is issued to the surviving owner.'
+      }
+    ],
+    sources: [DC_SOURCES.exemptions, DC_SOURCES.fees, DC_SOURCES.titles]
+  },
+  {
+    slug: 'titling-a-car-in-district-of-columbia-after-moving-from-another-state',
+    stateKey: 'district-of-columbia',
+    title: 'Titling a Car in the District of Columbia After Moving From Another State',
+    shortTitle: 'Title a car after moving to DC',
+    metaTitle: 'Titling Your Car After Moving to DC',
+    metaDescription:
+      'New to DC? Register within 60 days, after getting a DC license. A vehicle you titled elsewhere before moving owes no excise tax. Then inspection, the $30 title, and registration.',
+    cardDescription: '60 days, no excise on your car, and inspection.',
+    intro: [
+      'New DC residents have 60 calendar days from the day they begin living in DC to register their vehicles. A vehicle you registered or titled in another state before moving owes no excise tax.',
+      'Here is what to bring and what you pay.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'DC DMV',
+    steps: [
+      {
+        title: 'Get your DC license first',
+        body: [
+          'Convert your out-of-state driver license to a DC license or ID card before you register.'
+        ]
+      },
+      {
+        title: 'Get your title to the DMV',
+        body: [
+          'DC DMV must receive the title. If a lender holds it, send the lienholder the DMV’s out-of-state title request form.'
+        ]
+      },
+      {
+        title: 'Pass DC inspection',
+        body: [
+          'All vehicles registered in DC need a DC inspection sticker. You can drive to inspection on your current out-of-state tags; with expired tags, get a temporary DC registration first.'
+        ]
+      },
+      {
+        title: 'Have DC insurance',
+        body: [
+          'Your proof of insurance must show your name, coverage dates, the VIN, and your DC address.'
+        ]
+      },
+      {
+        title: 'Pay the title and registration',
+        body: [
+          'No excise tax is due on a vehicle you owned before moving. The title is $30, and registration is $70 a year for 3,499 lbs or less or $175 for 3,500 to 4,999 lbs.'
+        ]
+      }
+    ],
+    checklist: [
+      'Your DC driver license or ID card',
+      'Your out-of-state title, or the lienholder’s copy sent to DC DMV',
+      'A passed DC inspection',
+      'Proof of DC insurance',
+      'Payment for the title and registration'
+    ],
+    calculatorNote:
+      'Enter $0 as the value for a vehicle you owned before moving. The calculator then shows no excise tax, the $30 title, and the registration for the weight class you pick.',
+    faqs: [
+      {
+        question: 'I am a student. Do I have to register here?',
+        answer: 'Students, diplomats, active military members, part-time residents, members of Congress, and presidential appointees who keep their home registration apply for a reciprocity permit instead.'
+      },
+      {
+        question: 'If the car is not in my name yet, is it still exempt?',
+        answer: 'No. If the title is not already in your name, excise tax is due because it is a change of ownership.'
+      },
+      {
+        question: 'How much is the inspection?',
+        answer: 'The $35 two-year inspection fee for a private vehicle is collected with registration, not at the inspection station.'
+      }
+    ],
+    sources: [DC_SOURCES.register, DC_SOURCES.newResident, DC_SOURCES.exemptions]
+  },
+  {
+    slug: 'how-to-title-a-private-car-sale-in-wyoming',
+    stateKey: 'wyoming',
+    title: 'How to Title a Private Car Sale in Wyoming',
+    shortTitle: 'Title a private car sale',
+    metaTitle: 'Titling a Private Car Sale in Wyoming',
+    metaDescription:
+      'Step-by-step guide to titling a car bought from a private seller in Wyoming: 4% to 7% sales tax by county, 45 days to register, the $15 title, and the county fee based on factory price.',
+    cardDescription: 'Sales tax by county, 45 days, title, and fees.',
+    intro: [
+      'Wyoming collects sales tax on a car bought from a private seller when you register it: the 4% state rate plus your county’s option tax, 4% to 7% in all. You also pay a yearly county registration fee based on the vehicle’s factory price and age.',
+      'Here is the order to do it in, what it costs, and what to bring.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Wyoming county clerks and treasurers',
+    steps: [
+      {
+        title: 'Get the signed title',
+        body: [
+          'The seller signs the title over to you. The sale ends the seller’s registration, and the seller removes the license plates (W.S. 31-2-214).'
+        ]
+      },
+      {
+        title: 'Title it at the county clerk',
+        body: [
+          'Title the vehicle at the county clerk in your county seat: $15, plus $20 to file a lien. The clerk sets the vehicle’s factory price on the title from a national price guide.'
+        ]
+      },
+      {
+        title: 'Register within 45 days',
+        body: [
+          'Register at the county treasurer within 45 days of the purchase. You may drive the vehicle during those 45 days with the title properly signed over to you (W.S. 31-2-201(a)(ii)(D)).'
+        ]
+      },
+      {
+        title: 'Pay the sales tax',
+        body: [
+          'The county treasurer collects the tax before the first registration, at the rate of the county where you live, on the price you declare on the Department of Revenue affidavit. On the October 1, 2026 rate chart that is 4% in Park and Sublette counties, 5% in most counties, and up to 7% in Teton County. A trade-in made in the same transaction comes off the price, on a private sale as well as a dealer sale (W.S. 39-15-105(a)(ix)(A)).'
+        ]
+      },
+      {
+        title: 'Pay the registration fees',
+        body: [
+          'The county fee is 3% of 60% of the factory price in the first year of service, then 50%, 40%, 30%, 20%, and 15% from the sixth year on, at least $5. The state fee is $30 for a car and $25 for a motorcycle. An all-electric vehicle adds a $100 decal and a plug-in hybrid $50.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, signed over by the seller',
+      'The Title Application and VIN Inspection Form',
+      'The Department of Revenue sales price affidavit',
+      'Your driver’s license or other ID showing your county of residence',
+      'Payment for the tax, title, and registration'
+    ],
+    calculatorNote:
+      'The calculator applies 4% plus the county range (0% to 3%) to the price less any trade-in and adds the $15 title, the state fee ($30 for a car, $25 for a motorcycle), and the county registration fee from the MSRP you enter ($30,000 if blank).',
+    faqs: [
+      {
+        question: 'How much is the county fee on an older car?',
+        answer: 'From the sixth year of service on, it is 3% of 15% of the factory price: $135 a year for a car that listed at $30,000 new, and never less than $5.'
+      },
+      {
+        question: 'I am buying from my brother. Does that change anything?',
+        answer: 'A sale between immediate family members owes no sales tax if your brother paid sales or use tax when he got the vehicle (W.S. 39-15-105(a)(xi)). A transfer to a spouse, child, brother, sister, or parent can also be re-registered for $4 for the rest of the registration year, keeping the plates.'
+      },
+      {
+        question: 'Does a motorcycle pay the county fee?',
+        answer: 'Yes. The county fee applies to every vehicle, and the state fee for a motorcycle is $25. The calculator includes the county fee for a motorcycle too, from the MSRP you enter.'
+      }
+    ],
+    sources: [WY_SOURCES.clerk, WY_SOURCES.treasurer, WY_SOURCES.rates, WY_SOURCES.title31, WY_SOURCES.title39]
+  },
+  {
+    slug: 'how-to-gift-a-car-in-wyoming',
+    stateKey: 'wyoming',
+    title: 'How to Gift a Car in Wyoming',
+    shortTitle: 'Gift a car',
+    metaTitle: 'How to Gift a Car in Wyoming',
+    metaDescription:
+      'How to gift a car in Wyoming: no sales tax between immediate family if the giver paid tax on the vehicle. Other gifts are taxed on fair market value before the first registration.',
+    cardDescription: 'Family exemption, fair market value, and fees.',
+    intro: [
+      'A gift between immediate family members owes no Wyoming sales tax if the giver paid sales or use tax on the vehicle. Any other gift is taxed on its fair market value, collected from you before the first registration.',
+      'Here is how to transfer the title.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Wyoming county clerks and treasurers',
+    steps: [
+      {
+        title: 'Check who is giving the car',
+        body: [
+          'Immediate family is a parent, child, spouse, sibling, stepparent, stepchild, stepsibling, grandparent, or grandchild (W.S. 39-15-105(a)(xi)).'
+        ]
+      },
+      {
+        title: 'Check that the giver paid tax',
+        body: [
+          'The family exemption applies only if the giver paid sales or use tax when they bought or received the vehicle.'
+        ]
+      },
+      {
+        title: 'For other gifts, expect fair market value',
+        body: [
+          'A gift outside the exemption is taxed on the vehicle’s fair market value at the time of the gift, at your county’s rate, before the first registration (W.S. 39-15-107(b)).'
+        ]
+      },
+      {
+        title: 'Title it at the county clerk',
+        body: [
+          'The giver signs the title over to you, and you title it at the county clerk for $15.'
+        ]
+      },
+      {
+        title: 'Register at the county treasurer',
+        body: [
+          'A transfer to a spouse, child, brother, sister, or parent can be re-registered for $4 for the rest of the registration year, keeping the plates. Otherwise you pay the county fee and the $30 state fee.'
+        ]
+      }
+    ],
+    checklist: [
+      'The title, signed over by the giver',
+      'The Title Application and VIN Inspection Form',
+      'Proof the giver paid sales or use tax, for a family gift',
+      'Your driver’s license or other ID showing your county of residence',
+      'Payment for the title, registration, and any tax'
+    ],
+    calculatorNote:
+      'For an exempt family gift, enter $0 as the price. The calculator still shows a full year of registration; a transfer to a spouse, child, brother, sister, or parent re-registers for $4 for the rest of the year.',
+    faqs: [
+      {
+        question: 'Is a gift from my grandparent taxed?',
+        answer: 'No, if your grandparent paid sales or use tax on the vehicle. The $4 re-registration does not cover grandparents, so you pay the regular registration fees.'
+      },
+      {
+        question: 'What value is taxed on a gift from a friend?',
+        answer: 'The vehicle’s fair market value at the time of the gift.'
+      },
+      {
+        question: 'My parent bought the car in a state with no sales tax. Is my gift exempt?',
+        answer: 'Only if your parent paid sales or use tax on it; otherwise the gift is taxed on its fair market value.'
+      }
+    ],
+    sources: [WY_SOURCES.title39, WY_SOURCES.title31, WY_SOURCES.clerk]
+  },
+  {
+    slug: 'titling-a-car-in-wyoming-after-moving-from-another-state',
+    stateKey: 'wyoming',
+    title: 'Titling a Car in Wyoming After Moving From Another State',
+    shortTitle: 'Title a car after moving to Wyoming',
+    metaTitle: 'Titling Your Car After Moving to Wyoming',
+    metaDescription:
+      'New to Wyoming? Register when you become a resident. A vehicle you registered in another state owes no Wyoming sales tax. You pay the title, a VIN inspection, and registration.',
+    cardDescription: 'Residency, no tax, VIN inspection, and fees.',
+    intro: [
+      'New residents register their vehicles when they become Wyoming residents. A vehicle you registered in another state before moving owes no Wyoming sales tax.',
+      'Here is what to bring and what you pay.'
+    ],
+    lastVerified: 'November 2026',
+    agency: 'Wyoming county clerks and treasurers',
+    steps: [
+      {
+        title: 'Know when to register',
+        body: [
+          'Register upon becoming a resident. If you work in Wyoming but live elsewhere, register right away, or buy a temporary worker permit at $50 a month for up to 180 days (W.S. 31-2-201).'
+        ]
+      },
+      {
+        title: 'Title it at the county clerk',
+        body: [
+          'Bring your out-of-state title and the Title Application and VIN Inspection Form to the county clerk. The title is $15 and the VIN inspection $10.'
+        ]
+      },
+      {
+        title: 'Skip the sales tax on your own vehicle',
+        body: [
+          'No sales tax is collected on a vehicle you registered in another state before moving (W.S. 39-15-107(b)). A vehicle you bought without registering it elsewhere is taxed, with credit for sales tax you paid to another state.'
+        ]
+      },
+      {
+        title: 'Pay the registration fees',
+        body: [
+          'Register at the county treasurer: the county fee, based on the factory price and year of service, and the $30 state fee ($25 for a motorcycle). The first year’s fees are reduced for the part of the year before the vehicle first ran in Wyoming.'
+        ]
+      },
+      {
+        title: 'Add the electric vehicle decal',
+        body: [
+          'An all-electric vehicle adds a $100 decal each year and a plug-in hybrid $50. Motorcycles do not pay it.'
+        ]
+      }
+    ],
+    checklist: [
+      'Your out-of-state title',
+      'The Title Application and VIN Inspection Form',
+      'Proof of the out-of-state registration',
+      'Your driver’s license or other ID showing your county of residence',
+      'Payment for the title, inspection, and registration'
+    ],
+    calculatorNote:
+      'Enter $0 as the price for a vehicle you registered before moving. The calculator then shows the $15 title, the $30 state fee, and the county registration fee from the MSRP you enter; the $10 VIN inspection is not included.',
+    faqs: [
+      {
+        question: 'Which county’s rate applies?',
+        answer: 'The county of your principal residence, as shown on your driver’s license or other government ID.'
+      },
+      {
+        question: 'Where do I go?',
+        answer: 'The county clerk handles the title and the county treasurer the registration, both in your county seat.'
+      },
+      {
+        question: 'I bought the car just before moving. Is it taxed?',
+        answer: 'If you did not register it in another state first, yes, but sales tax you legally paid to another state is credited, up to the Wyoming tax.'
+      }
+    ],
+    sources: [WY_SOURCES.titles, WY_SOURCES.treasurer, WY_SOURCES.clerk, WY_SOURCES.title31]
   }
 ];
 

@@ -9,6 +9,7 @@ import { getVisibleSources } from '@/lib/sources';
 import { buildShareSearchParams } from '@/lib/shareParams';
 import { ratePercent } from '@/lib/formatters';
 import { EmailEstimate } from './EmailEstimate';
+import { usePulseOnChange } from '@/lib/usePulseOnChange';
 
 interface CostSummaryCardProps {
   breakdown: CostBreakdown;
@@ -53,6 +54,7 @@ export function CostSummaryCard({
     (breakdown.localTaxMax ?? 0) > 0
       ? `${formatCurrency(breakdown.totalFirstYearCostMin)} – ${formatCurrency(breakdown.totalFirstYearCostMax)}`
       : formatCurrency(breakdown.totalFirstYearCost);
+  const totalPulse = usePulseOnChange(totalFormatted);
 
   const handleShare = async () => {
     if (typeof window === 'undefined') return;
@@ -93,7 +95,7 @@ export function CostSummaryCard({
   };
 
   return (
-    <div id="calculator-results" className="space-y-6 lg:sticky lg:top-8">
+    <div id="calculator-results" className="space-y-6 lg:sticky lg:top-8 print:static">
       {/* Primary Card */}
       <div className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white/95 p-6 shadow-xl backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/90 sm:p-8">
         {/* Subtle decorative glow */}
@@ -106,12 +108,12 @@ export function CostSummaryCard({
             <span className="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
               Estimated taxes &amp; fees
             </span>
-            <h2 className="mt-1 text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+            <h2 id="calculator-results-heading" tabIndex={-1} className="mt-1 text-lg font-bold tracking-tight text-slate-900 focus:outline-none dark:text-white">
               Estimated taxes &amp; fees
             </h2>
           </div>
           <div className="text-right">
-            <span className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
+            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
               Jurisdiction
             </span>
             <p className="text-sm font-bold text-slate-800 dark:text-slate-200">
@@ -122,13 +124,19 @@ export function CostSummaryCard({
 
         {/* Hero Number Display / Summary Card */}
         <div className="my-6 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 p-5 sm:p-6 text-white shadow-lg shadow-indigo-950/20 dark:from-slate-950 dark:via-slate-900 dark:to-indigo-950">
-          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
-            <div>
-              <span className="text-xs font-medium uppercase tracking-wider text-indigo-300">
+          {/* The row wraps: when the total and the Save / Share button don't fit side by side (the lg two-column layout), the button drops under the total instead of overflowing the card */}
+          <div id="results-hero-row" className="flex flex-col sm:flex-row sm:flex-wrap sm:items-start sm:justify-between gap-3">
+            <div className="min-w-0">
+              <span className="text-xs font-medium text-indigo-300">
                 Estimated taxes &amp; fees
               </span>
               <div className="mt-1 flex items-baseline gap-2">
-                <span className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+                {/* Brief highlight when an input changes the total; none under prefers-reduced-motion (globals.css) */}
+                <span
+                  key={totalPulse}
+                  id="results-total"
+                  className={`-mx-1 rounded-lg px-1 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl ${totalPulse > 0 ? 'total-pulse' : ''}`}
+                >
                   {totalFormatted}
                 </span>
               </div>
@@ -138,38 +146,38 @@ export function CostSummaryCard({
             <button
               type="button"
               onClick={handleShare}
-              className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-indigo-300/30 bg-white/10 px-3.5 py-2.5 text-xs font-bold text-white shadow-xs backdrop-blur-sm transition-all hover:bg-white/20 active:scale-95 focus:outline-none focus:ring-2 focus:ring-indigo-300 cursor-pointer"
+              className="print:hidden inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-indigo-300/30 bg-white/10 px-3.5 py-2.5 text-xs font-bold text-white shadow-xs backdrop-blur-sm transition-all hover:bg-white/20 active:scale-95 focus:outline-none focus:ring-2 focus:ring-indigo-300 cursor-pointer"
             >
               {copied ? (
                 <>
                   <svg className="h-4 w-4 text-emerald-400" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
                   </svg>
-                  <span className="text-emerald-300">Link Copied!</span>
+                  <span className="text-emerald-300">Link copied!</span>
                 </>
               ) : (
                 <>
                   <svg className="h-4 w-4 text-indigo-200" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M7.217 10.907a2.25 2.25 0 1 0 0 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186 9.566-5.314m-9.566 7.5 9.566 5.314m0 0a2.25 2.25 0 1 0 3.935 2.186 2.25 2.25 0 0 0-3.935-2.186Zm0-12.814a2.25 2.25 0 1 0 3.933-2.185 2.25 2.25 0 0 0-3.933 2.185Z" />
                   </svg>
-                  <span>Save / Share Result</span>
+                  <span>Save / share result</span>
                 </>
               )}
             </button>
           </div>
           <p className="mt-2 text-xs text-slate-300">
-            {rule.label === 'Delaware' ? 'Document Fee' : rule.taxLineName ?? 'Sales/Excise Tax'}
-            {breakdown.hasLocalTax ? ' (State + Local Range)' : ''} + Title Certificate + Tags &amp; Registration {breakdown.lienFilingFee > 0 ? '+ Lien Fee' : ''}
-            {(breakdown.initialRegistrationFee ?? 0) > 0 ? ' + Initial Registration' : ''}
-            {(breakdown.newPlateFee ?? 0) > 0 ? ' + Plate Fee' : ''}
+            {rule.label === 'Delaware' ? 'Document fee' : rule.taxLineName ?? 'Sales/excise tax'}
+            {breakdown.hasLocalTax ? ' (state + local range)' : ''} + title certificate + tags &amp; registration {breakdown.lienFilingFee > 0 ? '+ lien fee' : ''}
+            {(breakdown.initialRegistrationFee ?? 0) > 0 ? ' + initial registration' : ''}
+            {(breakdown.newPlateFee ?? 0) > 0 ? ' + plate fee' : ''}
           </p>
         </div>
 
         {/* Itemized Breakdown List - Exact §3 Order */}
         <div className="space-y-4">
-          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-400">
-            <span>Itemized Line Item</span>
-            <span>Estimated Fee</span>
+          <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <span>Itemized line item</span>
+            <span>Estimated fee</span>
           </div>
 
           <div className="divide-y divide-slate-100 text-sm dark:divide-slate-800/80">
@@ -177,11 +185,11 @@ export function CostSummaryCard({
             <div className="flex items-center justify-between py-3">
               <div className="pr-4">
                 <div className="flex items-center gap-1.5">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-slate-100 text-[11px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-slate-100 text-xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                     1
                   </span>
                   <span className="font-semibold text-slate-800 dark:text-slate-200">
-                    {breakdown.itemizedList[0]?.label || (rule.label === 'Delaware' ? `Document Fee (${rateLabel})` : `Vehicle ${rule.taxLineName ?? 'Sales / Excise Tax'} (${rateLabel})`)}
+                    {breakdown.itemizedList[0]?.label || (rule.label === 'Delaware' ? `Document fee (${rateLabel})` : `Vehicle ${(rule.taxLineName ?? 'sales / excise tax').replace(/^./, (c) => c.toLowerCase())} (${rateLabel})`)}
                   </span>
                 </div>
                 <p className="mt-0.5 pl-6.5 text-xs text-slate-500 dark:text-slate-400">
@@ -202,11 +210,11 @@ export function CostSummaryCard({
             <div className="flex items-center justify-between py-3">
               <div className="pr-4">
                 <div className="flex items-center gap-1.5">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-slate-100 text-[11px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-slate-100 text-xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                     2
                   </span>
                   <span className="font-semibold text-slate-800 dark:text-slate-200">
-                    Certificate of Title Fee
+                    Certificate of title fee
                   </span>
                 </div>
                 <p className="mt-0.5 pl-6.5 text-xs text-slate-500 dark:text-slate-400">
@@ -222,17 +230,17 @@ export function CostSummaryCard({
             <div className="flex items-center justify-between py-3">
               <div className="pr-4">
                 <div className="flex items-center gap-1.5">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-slate-100 text-[11px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-slate-100 text-xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                     3
                   </span>
                   <span className="font-semibold text-slate-800 dark:text-slate-200">
-                    Lien / Security Filing Fee
+                    Lien / security filing fee
                   </span>
                 </div>
                 <p className="mt-0.5 pl-6.5 text-xs text-slate-500 dark:text-slate-400">
                   {breakdown.lienFilingFee > 0
                     ? 'Lien recording fee for financed purchase'
-                    : 'Unfinanced / cash purchase (waived $0.00)'}
+                    : 'No lien: paid in cash'}
                 </p>
               </div>
               <span className={`flex-shrink-0 font-bold ${breakdown.lienFilingFee > 0 ? 'text-slate-900 dark:text-white' : 'text-slate-500 dark:text-slate-400'}`}>
@@ -244,11 +252,11 @@ export function CostSummaryCard({
             <div className="flex items-center justify-between py-3">
               <div className="pr-4">
                 <div className="flex items-center gap-1.5">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-slate-100 text-[11px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-slate-100 text-xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                     4
                   </span>
                   <span className="font-semibold text-slate-800 dark:text-slate-200">
-                    Registration &amp; Tag Fee
+                    Registration &amp; tag fee
                   </span>
                 </div>
                 <p className="mt-0.5 pl-6.5 text-xs text-slate-500 dark:text-slate-400">
@@ -275,10 +283,10 @@ export function CostSummaryCard({
               <div id="initial-registration-fee" className="flex items-center justify-between py-3">
                 <div className="pr-4">
                   <div className="flex items-center gap-1.5">
-                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-slate-100 text-[11px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-slate-100 text-xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                       5
                     </span>
-                    <span className="font-semibold text-slate-800 dark:text-slate-200">Initial Registration Fee</span>
+                    <span className="font-semibold text-slate-800 dark:text-slate-200">Initial registration fee</span>
                   </div>
                   <p className="mt-0.5 pl-6.5 text-xs text-slate-500 dark:text-slate-400">
                     One-time fee when you have no plate of your own to transfer
@@ -293,11 +301,11 @@ export function CostSummaryCard({
               <div id="new-plate-fee" className="flex items-center justify-between py-3">
                 <div className="pr-4">
                   <div className="flex items-center gap-1.5">
-                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-slate-100 text-[11px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-slate-100 text-xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                       {(breakdown.initialRegistrationFee ?? 0) > 0 ? 6 : 5}
                     </span>
                     <span className="font-semibold text-slate-800 dark:text-slate-200">
-                      {breakdown.plateTransferred ? 'Plate Transfer Fee' : 'New License Plate'}
+                      {breakdown.plateTransferred ? 'Plate transfer fee' : 'New license plate'}
                     </span>
                   </div>
                   <p className="mt-0.5 pl-6.5 text-xs text-slate-500 dark:text-slate-400">
@@ -316,11 +324,13 @@ export function CostSummaryCard({
 
         {/* Email me this estimate (only when Resend is configured on the server) */}
         {emailEnabled && (
+          <div className="print:hidden">
           <EmailEstimate
             rule={rule}
             purchasePrice={purchasePrice}
             inputs={inputs}
           />
+          </div>
         )}
 
         {/* Informational VEIP Section (Maryland only if veipFee > 0) */}
@@ -328,8 +338,8 @@ export function CostSummaryCard({
           <div className="mt-6 rounded-2xl border border-slate-200/60 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <span className="inline-flex items-center rounded-md bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
-                  Informational Only
+                <span className="inline-flex items-center rounded-md bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
+                  Informational only
                 </span>
                 <h3 className="mt-1 text-xs font-bold text-slate-900 dark:text-white">
                   VEIP Vehicle Emissions Inspection
@@ -387,10 +397,10 @@ export function CostSummaryCard({
                 </svg>
                 <span>
                   {rule.bookValueAssessment
-                    ? `Book Value Assessment Rule (Under ${rule.bookValueAssessment.maxVehicleAge} Years Old)`
+                    ? `Book value assessment rule (under ${rule.bookValueAssessment.maxVehicleAge} years old)`
                     : rule.bookValueNotice
                       ? rule.bookValueNotice.heading
-                      : 'Book Value Assessment Rule (≤ 7 Years Old)'}
+                      : 'Book value assessment rule (≤ 7 years old)'}
                 </span>
               </div>
               {rule.bookValueAssessment ? (
@@ -401,7 +411,7 @@ export function CostSummaryCard({
                 <p className="mt-1 leading-relaxed">{rule.bookValueNotice.text}</p>
               ) : (
                 <p className="mt-1 leading-relaxed">
-                  Because this vehicle is 7 years old or newer ({breakdown.vehicleAge} years old), {rule.label} DMV may assess the {rateLabel} tax on book value instead of your purchase price unless accompanied by a verified or notarized bill of sale.
+                  Because this vehicle is 7 years old or newer{breakdown.vehicleAge !== 7 ? ` (${breakdown.vehicleAge} ${breakdown.vehicleAge === 1 ? 'year' : 'years'} old)` : ''}, {rule.label} DMV may assess the {rateLabel} tax on book value instead of your purchase price unless accompanied by a verified or notarized bill of sale.
                 </p>
               )}
             </div>
@@ -409,20 +419,20 @@ export function CostSummaryCard({
 
           {breakdown.tradeInIgnored && (
             <div className="rounded-xl border border-indigo-200/90 bg-indigo-50/90 p-3.5 text-xs text-indigo-900 dark:border-indigo-900/50 dark:bg-indigo-950/40 dark:text-indigo-200">
-              <span className="font-bold">Trade-in Note:</span> {rule.label} does not permit trade-in deductions on private-party sales. Your tax is calculated on the full agreed vehicle price.
+              <span className="font-bold">Trade-in note:</span> {rule.label} does not permit trade-in deductions on private-party sales. Your tax is calculated on the full agreed vehicle price.
             </div>
           )}
 
           {rule.tradeInDeductible && breakdown.tradeInDeducted > 0 && (
             <div className="rounded-xl border border-emerald-200/90 bg-emerald-50/90 p-3.5 text-xs text-emerald-900 dark:border-emerald-900/50 dark:bg-emerald-950/40 dark:text-emerald-200">
-              <span className="font-bold">{rule.soldVehicleCredit ? 'Trade-in or Sold Vehicle Credit Applied:' : 'Trade-in Credit Applied:'}</span> {rule.label} permits {rule.soldVehicleCredit ? 'trade-in and sold vehicle' : 'trade-in'} credits on private sales. {formatCurrency(breakdown.tradeInDeducted)} was deducted from your taxable base.
+              <span className="font-bold">{rule.soldVehicleCredit ? 'Trade-in or sold vehicle credit applied:' : 'Trade-in credit applied:'}</span> {rule.label} permits {rule.soldVehicleCredit ? 'trade-in and sold vehicle' : 'trade-in'} credits on private sales. {formatCurrency(breakdown.tradeInDeducted)} was deducted from your taxable base.
             </div>
           )}
         </div>
 
         {/* Last Verified Date + Official Sources (known-dead links hidden) */}
         <div id="state-sources" className="mt-6 border-t border-slate-100 pt-4 text-xs dark:border-slate-800">
-          <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+          <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
             {rule.label} rates last verified: {rule.lastVerified ?? LAST_VERIFIED_DATE}
           </span>
           {visibleSources.length > 0 ? (
@@ -433,7 +443,7 @@ export function CostSummaryCard({
                     href={source.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[32px] items-center gap-1.5 text-xs font-semibold text-indigo-600 underline underline-offset-2 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-indigo-600 underline underline-offset-2 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
                   >
                     <span className="break-all">{source.label}</span>
                     <svg className="h-3.5 w-3.5 shrink-0" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" aria-hidden="true">
@@ -444,7 +454,7 @@ export function CostSummaryCard({
               ))}
             </ul>
           ) : (
-            <p className="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+            <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
               Official source links for {rule.label} are being updated.
             </p>
           )}
@@ -454,6 +464,7 @@ export function CostSummaryCard({
       {/* Monetization Slot - Below Results */}
       <PartnerSlot
         position="below-results"
+        className="print:hidden"
         hrefs={partnerHrefs}
         isFinanced={inputs?.isFinanced}
         stateSlug={rule.slug}

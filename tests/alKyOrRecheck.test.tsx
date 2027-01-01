@@ -99,15 +99,15 @@ describe('Oregon re-check', () => {
 
   it('shows only the two-year registration term', () => {
     const { container } = render(<Calculator initialRule={or} />);
-    expect(container.textContent).toContain('2-Year');
-    expect(container.textContent).not.toContain('1-Year Term');
+    expect(container.textContent).toContain('2-year');
+    expect(container.textContent).not.toContain('1-year term');
   });
 });
 
 describe('Batch 11 source repair', () => {
   it('no hidden links remain for the three states, each has a repaired entry and verified sources', () => {
     for (const key of ['alabama', 'kentucky', 'oregon']) {
-      expect(sourceLinkStatus.hidden.some((h) => h.state === key)).toBe(false);
+      expect((sourceLinkStatus.hidden as { state: string; url: string; finding: string }[]).some((h) => h.state === key)).toBe(false);
       expect(sourceLinkStatus.repaired.some((r) => r.state === key)).toBe(true);
       expect(rules[key].lastVerified).toBe('November 2026');
       expect(rules[key].sources.length).toBeGreaterThanOrEqual(4);
@@ -117,7 +117,7 @@ describe('Batch 11 source repair', () => {
   });
 
   it('Alabama and Kentucky statute links get readable citations', () => {
-    expect(labelForSource('https://alison.legislature.state.al.us/code-of-alabama?section=40-23-103')).toBe('alison.legislature.state.al.us: Ala. Code 40-23-103');
+    expect(labelForSource('https://alaleg.gov/code-of-alabama?section=40-23-103')).toBe('alaleg.gov: Ala. Code 40-23-103');
     expect(labelForSource('https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55787')).toBe('apps.legislature.ky.gov: KRS 138.475');
     for (const url of ky.sources.filter((u) => u.includes('apps.legislature.ky.gov'))) expect(labelForSource(url)).toMatch(/: KRS \d/);
   });

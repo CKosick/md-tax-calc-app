@@ -6,16 +6,19 @@ import { useSearchParams } from 'next/navigation';
 import { StateRule, CalculatorInputs } from '@/lib/types';
 import type { StateOption } from '@/lib/stateOptions';
 import { calculateVehicleCosts } from '@/lib/calculator';
-import { formatFee, formatTermPhrase, ratePercent } from '@/lib/formatters';
-import { RATES_VERIFIED_YEAR, getCalculationYear } from '@/lib/constants';
+import { formatDollars, formatTermPhrase, ratePercent } from '@/lib/formatters';
+import { LAST_VERIFIED_DATE, getCalculationYear } from '@/lib/constants';
 import { getDefaultInputs, getOfferedTerms, inputsFromSearchParams } from '@/lib/shareParams';
 import { getPublishedFaqs } from '@/lib/faqs';
 import { VehicleInputForm } from './VehicleInputForm';
 import { CostSummaryCard } from './CostSummaryCard';
+import { usePulseOnChange } from '@/lib/usePulseOnChange';
+import { trackUiEvent } from '@/lib/analytics';
 import { Disclaimers } from './Disclaimers';
 import { FaqSection } from './FaqSection';
 import { PartnerDisclosure, PartnerSlot, getVisiblePartnerSlots } from './PartnerSlot';
 import { PartnerHrefs } from '@/lib/partnerLinks';
+import { ChecklistGuides, PrePurchaseChecklist } from './PrePurchaseChecklist';
 
 interface CalculatorProps {
   initialRule: StateRule;
@@ -35,6 +38,8 @@ interface CalculatorProps {
    * the server). Passed in so the full stateRules.json stays out of the browser bundle.
    */
   allStates?: StateOption[];
+  /** The state's private-sale and gift guides, used by the pre-purchase checklist. */
+  checklistGuides?: ChecklistGuides;
 }
 
 export interface GuideLink {
@@ -102,7 +107,8 @@ function CalculatorView({
   calculationYear,
   embedded = false,
   guides = [],
-  allStates = []
+  allStates = [],
+  checklistGuides
 }: CalculatorViewProps) {
   const [inputs, setInputs] = useState<CalculatorInputs>(initialInputs);
 
@@ -112,7 +118,7 @@ function CalculatorView({
 
   const hasVisiblePartner =
     getVisiblePartnerSlots({ hrefs: partnerHrefs, isFinanced: inputs.isFinanced }).length > 0;
-  // The disclosure sits under the first offer in reading order: the VIN check when shown, else below the results
+  // The disclosure shows once: after the VIN check (now below the estimate) when shown, else inside the results block
   const hasVisibleAboveResults =
     getVisiblePartnerSlots({ position: 'above-results', hrefs: partnerHrefs, isFinanced: inputs.isFinanced }).length > 0;
 
@@ -148,8 +154,18 @@ function CalculatorView({
     (breakdown.localTaxMax ?? 0) > 0
       ? `${formatCurrency(breakdown.totalFirstYearCostMin)} – ${formatCurrency(breakdown.totalFirstYearCostMax)}`
       : formatCurrency(breakdown.totalFirstYearCost);
+  const stickyPulse = usePulseOnChange(stickyTotalFormatted);
 
-  const handleRecalculate = () => {
+  const handleSeeBreakdown = () => {
+    trackUiEvent('see_breakdown_click', initialRule.slug);
+    const results = document.getElementById('calculator-results');
+    if (results) {
+      results.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('calculator-results-heading')?.focus({ preventScroll: true });
+    }
+  };
+
+  const handleAdjustDetails = () => {
     const formElement = document.getElementById('calculator-form');
     if (formElement) {
       formElement.scrollIntoView({ behavior: 'smooth' });
@@ -165,15 +181,15 @@ function CalculatorView({
       {!embedded && (
       <>
       {/* Breadcrumb Navigation */}
-      <nav aria-label="Breadcrumb" className="mb-4 sm:mb-6 flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
-        <Link href="/" className="hover:text-indigo-600 dark:hover:text-indigo-400">
+      <nav aria-label="Breadcrumb" className="print:hidden mb-2 sm:mb-4 flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+        <Link href="/" className="-mx-1.5 inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-1.5 hover:text-indigo-600 dark:hover:text-indigo-400">
           Home
         </Link>
-        <span className="text-slate-300 dark:text-slate-700">/</span>
-        <Link href="/calculator" className="hover:text-indigo-600 dark:hover:text-indigo-400">
+        <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">/</span>
+        <Link href="/calculator" className="inline-flex min-h-[44px] items-center hover:text-indigo-600 dark:hover:text-indigo-400">
           Calculators
         </Link>
-        <span className="text-slate-300 dark:text-slate-700">/</span>
+        <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">/</span>
         <span className="font-semibold text-slate-900 dark:text-white" aria-current="page">
           {initialRule.label}
         </span>
@@ -183,22 +199,27 @@ function CalculatorView({
       <header className="mb-6 sm:mb-10 text-center sm:text-left">
         <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50/80 px-3 py-1 text-xs font-semibold text-indigo-700 dark:border-indigo-900/60 dark:bg-indigo-950/40 dark:text-indigo-300">
           <span className="h-1.5 w-1.5 rounded-full bg-indigo-500 animate-pulse"></span>
-          <span>Verified for {RATES_VERIFIED_YEAR} {initialRule.label} Statutory Rates</span>
+          <span>{initialRule.label} rates last verified: {initialRule.lastVerified ?? LAST_VERIFIED_DATE}</span>
         </div>
         <h1 className="mt-2 sm:mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl dark:text-white">
-          {initialRule.label} Private Party Car Tax Calculator
+          <span className="sm:hidden">{initialRule.label} car tax calculator</span>
+          <span className="hidden sm:inline">{initialRule.label} Private Party Car Tax Calculator</span>
         </h1>
-        <p className="mt-2 sm:mt-3 max-w-3xl text-xs sm:text-sm lg:text-base leading-relaxed text-slate-600 dark:text-slate-300">
-          Calculate your true first-year out-of-pocket costs for a private vehicle sale in {initialRule.label}. Accurately accounts for {taxPhrase}, {formatFee(initialRule.titleFee)} certificate of title fee, {formatTermPhrase(getOfferedTerms(initialRule))} tag registration, and state-specific regulations.
+        <p className="mt-2 sm:mt-3 max-w-3xl text-sm lg:text-base leading-relaxed text-slate-600 dark:text-slate-300">
+          Estimate your first-year out-of-pocket costs for a private sale in {initialRule.label}. Includes {taxPhrase}, {formatDollars(initialRule.titleFee)} certificate of title fee, {formatTermPhrase(getOfferedTerms(initialRule))} tag registration, and state-specific regulations.
+        </p>
+        {/* Print only: where the printed estimate came from */}
+        <p className="hidden print:block mt-2 text-xs text-slate-600">
+          Printed estimate from cartaxhub.com/calculator/{initialRule.slug}, based on the details entered on the form. Not tax or legal advice.
         </p>
       </header>
       </>
       )}
 
       {/* Main Grid: Inputs on Left, Sticky Hero Summary on Right (Desktop two-column layout kept as is) */}
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start print:block">
         {/* Left Column: Form & Desktop Disclaimers */}
-        <div className="space-y-8 lg:col-span-7">
+        <div className="space-y-8 lg:col-span-7 print:hidden">
           <VehicleInputForm
             inputs={inputs}
             onChange={setInputs}
@@ -220,15 +241,6 @@ function CalculatorView({
 
         {/* Right Column: Hero Cost Summary Card + Mobile Disclaimers + Sidebar Monetization */}
         <div className="space-y-6 lg:col-span-5">
-          {/* Monetization Slot - Above Results ("check the VIN before you pay") */}
-          <PartnerSlot
-            position="above-results"
-            hrefs={partnerHrefs}
-            isFinanced={inputs.isFinanced}
-            stateSlug={initialRule.slug}
-          />
-          {hasVisibleAboveResults && <PartnerDisclosure />}
-
           <CostSummaryCard
             breakdown={breakdown}
             rule={initialRule}
@@ -239,8 +251,18 @@ function CalculatorView({
             emailEnabled={emailEnabled}
           />
 
+          {/* VIN check offer ("above-results" slot id kept): sits below the estimate so the result is the first thing in this column (ruled 2026-11-25) */}
+          <PartnerSlot
+            position="above-results"
+            className="print:hidden"
+            hrefs={partnerHrefs}
+            isFinanced={inputs.isFinanced}
+            stateSlug={initialRule.slug}
+          />
+          {hasVisibleAboveResults && <PartnerDisclosure />}
+
           {/* Mobile Disclaimers: rendered below results on mobile so user sees results first */}
-          <div className="block lg:hidden">
+          <div className="block lg:hidden print:block">
             <Disclaimers
               disclaimers={initialRule.disclaimers}
               bookValueApplies={breakdown.bookValueApplies}
@@ -251,6 +273,7 @@ function CalculatorView({
 
           <PartnerSlot
             position="sidebar"
+            className="print:hidden"
             hrefs={partnerHrefs}
             isFinanced={inputs.isFinanced}
             stateSlug={initialRule.slug}
@@ -260,6 +283,12 @@ function CalculatorView({
 
       {!embedded && (
       <>
+      {/* Pre-purchase checklist: deadline, documents, counter fees, and family rules from verified data.
+          It prints with the estimate (ruled 2026-11-25), so it sits outside the print:hidden block below. */}
+      <PrePurchaseChecklist rule={initialRule} breakdown={breakdown} guides={checklistGuides} />
+
+      {/* Below-results sections stay off a printed estimate */}
+      <div className="print:hidden">
       {/* FAQ Section with long-tail query H2s */}
       <FaqSection faqs={getPublishedFaqs(initialRule)} stateLabel={initialRule.label} />
 
@@ -269,7 +298,7 @@ function CalculatorView({
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
               <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-                {initialRule.label} Guides
+                {initialRule.label} guides
               </h2>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                 Step-by-step help for titling and tagging a vehicle in {initialRule.label}:
@@ -279,7 +308,7 @@ function CalculatorView({
               href="/guides"
               className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
             >
-              <span>All Guides</span>
+              <span>All guides</span>
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
               </svg>
@@ -306,7 +335,7 @@ function CalculatorView({
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Other State Car Tax Calculators
+              Other state car tax calculators
             </h2>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               Calculate private-party vehicle taxes, titling, and registration across other US states:
@@ -316,7 +345,7 @@ function CalculatorView({
             href="/calculator"
             className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
           >
-            <span>View All 51 Jurisdictions</span>
+            <span>View all 51 jurisdictions</span>
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
             </svg>
@@ -331,7 +360,7 @@ function CalculatorView({
               className="flex min-h-[44px] items-center justify-between rounded-xl border border-slate-200/80 bg-white/70 p-3 text-xs font-semibold text-slate-700 transition-all hover:-translate-y-0.5 hover:border-indigo-400 hover:text-indigo-600 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-300 dark:hover:text-indigo-400"
             >
               <span>{st.label}</span>
-              <svg className="h-3.5 w-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+              <svg className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
               </svg>
             </Link>
@@ -345,26 +374,41 @@ function CalculatorView({
         style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom, 0.75rem))' }}
       >
         <div className="mx-auto flex max-w-md items-center justify-between gap-3">
-          <div className="min-w-0 flex-1">
-            <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <button
+            type="button"
+            onClick={handleSeeBreakdown}
+            className="min-h-[44px] min-w-0 flex-1 rounded-xl text-left focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+            aria-label={`Estimated taxes and fees ${stickyTotalFormatted}. See the breakdown`}
+          >
+            <span className="block text-xs font-semibold text-slate-500 dark:text-slate-400">
               Estimated taxes &amp; fees
             </span>
             <span className="block truncate text-base font-extrabold text-slate-900 dark:text-white sm:text-lg">
-              {stickyTotalFormatted}
+              <span key={stickyPulse} id="sticky-total" className={`-mx-1 rounded-md px-1 ${stickyPulse > 0 ? 'total-pulse' : ''}`}>
+                {stickyTotalFormatted}
+              </span>
             </span>
-          </div>
+            {/* Visible label for the jump the whole button already makes (ruled 2026-11-25) */}
+            <span id="sticky-see-breakdown" aria-hidden="true" className="mt-0.5 inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-300">
+              See breakdown
+              <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+              </svg>
+            </span>
+          </button>
           <button
             type="button"
-            onClick={handleRecalculate}
+            onClick={handleAdjustDetails}
             className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition-all hover:bg-indigo-700 active:scale-95 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:bg-indigo-500 dark:hover:bg-indigo-600 cursor-pointer"
-            aria-label="Recalculate out-of-pocket costs"
+            aria-label="Adjust vehicle and sale details"
           >
-            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
+            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
             </svg>
-            <span>Recalculate</span>
+            <span>Adjust details</span>
           </button>
         </div>
+      </div>
       </div>
       </>
       )}

@@ -94,7 +94,7 @@ export function getComparisonDataset(): ComparisonDataset {
     const breakdown = calculateVehicleCosts(rule, inputs, RATES_VERIFIED_YEAR);
     const isFlat = Boolean(rule.flatTaxTable);
     const rateDisplay = isFlat
-      ? 'Flat Table'
+      ? 'Flat table'
       : rule.exciseTaxRate === 0
       ? '0.00%'
       : formatPercent(rule.exciseTaxRate);
@@ -144,7 +144,7 @@ export function getComparisonDataset(): ComparisonDataset {
     label: row.label,
     slug: row.slug,
     isFlatTable: row.isFlatTable,
-    rateDisplay: row.isFlatTable ? 'Flat Table (RUT-50)' : row.rateDisplay,
+    rateDisplay: row.isFlatTable ? 'Flat table (RUT-50)' : row.rateDisplay,
     exciseTaxRate: row.exciseTaxRate,
     estimatedTax: row.salesTaxAmount,
     taxBase: row.rule.taxBase,

@@ -10,6 +10,7 @@ import { isEmailEstimateEnabled } from '@/lib/emailEstimate';
 import { resolvePartnerHrefs } from '@/lib/partnerLinks';
 import { getGuidesForState } from '@/config/guides';
 import { getPublishedFaqs } from '@/lib/faqs';
+import { stateDisplayYear } from '@/lib/displayYear';
 
 const rules = stateRulesData as StateRulesConfig;
 
@@ -41,11 +42,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   // Concise title (<= 60 chars with "| CarTaxHub" template)
-  const title = `${rule.label} Car Tax Calculator (2026)`;
+  const title = `${rule.label} Car Tax Calculator (${stateDisplayYear(rule)})`;
   const rateFormatted = ratePercent(rule.exciseTaxRate);
   const taxName = rule.label === 'Delaware' ? 'document fee' : rule.label === 'Virginia' ? 'SUT' : 'sales/use tax';
   const taxDetail = rule.flatTaxTable ? 'Form RUT-50 statutory tax tables' : `${rateFormatted}% ${taxName}`;
-  const description = `Calculate your true first-year costs for a private car purchase in ${rule.label}. Accurate calculation for ${taxDetail}, ${formatFee(rule.titleFee)} title fee, ${formatTermPhrase(getOfferedTerms(rule))} tag registration, and book-value rules.`;
+  const description = `Estimate your first-year costs for a private car purchase in ${rule.label}. Covers ${taxDetail}, ${formatFee(rule.titleFee)} title fee, ${formatTermPhrase(getOfferedTerms(rule))} tag registration, and book-value rules.`;
 
   return {
     title,
@@ -76,11 +77,19 @@ export default async function CalculatorSlugPage({ params }: PageProps) {
   }
 
   const stateKey = Object.keys(rules).find((key) => rules[key].slug === rule.slug) ?? '';
-  const guideLinks = getGuidesForState(stateKey).map((guide) => ({
+  const stateGuides = getGuidesForState(stateKey);
+  const guideLinks = stateGuides.map((guide) => ({
     href: `/guides/${guide.slug}`,
     title: guide.title,
     description: guide.cardDescription
   }));
+  // The checklist uses the private-sale guide's verified checklist and links the gift guide
+  const privateSaleGuide = stateGuides.find((g) => g.slug.startsWith('how-to-title-a-private-car-sale-in-'));
+  const giftGuide = stateGuides.find((g) => g.slug.startsWith('how-to-gift-a-car-in-'));
+  const checklistGuides = {
+    ...(privateSaleGuide ? { privateSale: { href: `/guides/${privateSaleGuide.slug}`, title: privateSaleGuide.title, checklist: privateSaleGuide.checklist } } : {}),
+    ...(giftGuide ? { gift: { href: `/guides/${giftGuide.slug}`, title: giftGuide.title } } : {})
+  };
 
   // JSON-LD Breadcrumb Schema
   const breadcrumbSchema = {
@@ -154,7 +163,7 @@ export default async function CalculatorSlugPage({ params }: PageProps) {
       />
 
       <main className="min-h-screen bg-slate-50/50 dark:bg-slate-950">
-        <Calculator initialRule={{ ...rule, faqs: getPublishedFaqs(rule) }} partnerHrefs={resolvePartnerHrefs()} guides={guideLinks} allStates={getStateOptions()} emailEnabled={isEmailEstimateEnabled()} />
+        <Calculator initialRule={{ ...rule, faqs: getPublishedFaqs(rule) }} partnerHrefs={resolvePartnerHrefs()} guides={guideLinks} checklistGuides={checklistGuides} allStates={getStateOptions()} emailEnabled={isEmailEstimateEnabled()} />
       </main>
     </>
   );

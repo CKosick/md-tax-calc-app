@@ -91,6 +91,6 @@ describe('Share links only use offered terms', () => {
     currentSearchParams = new URLSearchParams('price=15000&term=2');
     const { container } = render(<Calculator initialRule={rules.texas as StateRule} />);
     expect(termOption(container)).toEqual([1]);
-    expect(container.textContent).toContain('1-Year Term');
+    expect(container.textContent).toContain('1-year term');
   });
 });

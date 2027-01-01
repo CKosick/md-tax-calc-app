@@ -117,10 +117,10 @@ describe('UI Component Unit Tests', () => {
       taxBase: 'price',
       itemizedList: [
         { id: 'excise-tax', label: 'Vehicle Excise Tax (6.5%)', amount: 975.0 },
-        { id: 'title-fee', label: 'Certificate of Title Fee', amount: 200.0 },
-        { id: 'lien-filing-fee', label: 'Lien / Security Filing Fee', amount: 0.0 },
-        { id: 'registration-fee', label: 'Registration & Tags (2-Year Term)', amount: 251.0 },
-        { id: 'total-cost', label: 'Total First-Year Out-of-Pocket Cost', amount: 1426.0, isHero: true }
+        { id: 'title-fee', label: 'Certificate of title fee', amount: 200.0 },
+        { id: 'lien-filing-fee', label: 'Lien / security filing fee', amount: 0.0 },
+        { id: 'registration-fee', label: 'Registration & tags (2-year term)', amount: 251.0 },
+        { id: 'total-cost', label: 'Total first-year out-of-pocket cost', amount: 1426.0, isHero: true }
       ]
     };
 
@@ -186,7 +186,8 @@ describe('UI Component Unit Tests', () => {
 
     expect(screen.getAllByText(/Form RUT-50/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/\$1,166\.00/i).length).toBeGreaterThanOrEqual(1); // $850 tax + $165 title + $151 tags
-    expect(screen.getByText(/\$850\.00/i)).toBeDefined();
+    // Shown in the results card and again in the pre-purchase checklist's counter fees
+    expect(screen.getAllByText(/\$850\.00/i).length).toBeGreaterThanOrEqual(1);
   });
 
   it('renders CalculatorHubPage with proper currency formatting and no .00 double-decimal bugs', () => {
@@ -202,14 +203,14 @@ describe('UI Component Unit Tests', () => {
 
     // Check Illinois has Flat Table (RUT-50) badge
     expect(screen.getByText(/Flat Table \(RUT-50\)/i)).toBeDefined();
-    expect(screen.getByText(/Form RUT-50 Table/i)).toBeDefined();
+    expect(screen.getByText(/Form RUT-50 table/)).toBeDefined();
   });
 
   it('renders HomePage with brand H1, state quick-finder, and WebSite/Organization schemas', () => {
     const { container } = render(<HomePage />);
 
     expect(screen.getByRole('heading', { level: 1, name: /Private Party Car Tax Calculator for All 50 States \+ DC/i })).toBeDefined();
-    expect(screen.getByText(/How CarTaxHub Calculates Your First-Year Costs/i)).toBeDefined();
+    expect(screen.getByText(/How CarTaxHub calculates your first-year costs/)).toBeDefined();
     expect(screen.getByText(/Choose your registration state\.\.\./i)).toBeDefined();
 
     const jsonLdScripts = container.querySelectorAll('script[type="application/ld+json"]');
