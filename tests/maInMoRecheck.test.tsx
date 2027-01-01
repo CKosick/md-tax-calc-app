@@ -84,9 +84,10 @@ describe('Missouri re-check', () => {
     expect(calc(mo, { tradeInValue: 5000 }).exciseTax).toBe(422.5);
   });
 
-  it('copy discloses the derived decal and the trade-in rule conflict', () => {
+  it('copy covers the published decal with its processing fee, the sold-vehicle credit, and the trade-in rule conflict', () => {
     const text = copy(mo);
-    for (const fact of ['worked out from', 'RSMo 142.869', '12 CSR 10-103.350', '180 days', 'Form 5049', '30 days', '$200', '90 days', 'taxable horsepower']) expect(text).toContain(fact);
+    expect(text).not.toMatch(/worked out from|Only one sold vehicle/);
+    for (const fact of ['$150 a year', '$75', '$9 processing fee for the decal', 'one or more vehicles', 'January to March 2027', '12 CSR 10-103.350', '180 days', 'Form 5049', '30 days', '$200', '90 days', 'taxable horsepower']) expect(text).toContain(fact);
   });
 });
 

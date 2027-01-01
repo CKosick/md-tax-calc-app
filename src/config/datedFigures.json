@@ -1,23 +1,23 @@
 [
   {
     "state": "washington",
-    "figure": "Local sales tax range 1.1% to 4.2% (DOR rate chart for October 1 to December 31, 2026)",
-    "staleOn": "2027-01-01",
-    "contains": "1.1% to 4.2%",
+    "figure": "Local sales tax range 1.1% to 4.3% (DOR rate chart for January 1 to March 31, 2027)",
+    "staleOn": "2027-04-01",
+    "contains": "1.1% to 4.3%",
     "alsoCheck": "Washington guides"
   },
   {
     "state": "missouri",
-    "figure": "Local sales tax range 1.0% to 7.263% (DOR motor vehicle chart for October to December 2026)",
-    "staleOn": "2027-01-01",
+    "figure": "Local sales tax range 1.0% to 7.263% (DOR motor vehicle chart for January to March 2027)",
+    "staleOn": "2027-04-01",
     "contains": "1.0% to 7.263%",
     "alsoCheck": "Missouri guides"
   },
   {
     "state": "colorado",
-    "figure": "Local sales tax range 0% to 8.3% (July 2026 DR 1002; next edition January 1, 2027)",
-    "staleOn": "2027-01-01",
-    "contains": "0% to 8.3%",
+    "figure": "Local sales tax range 0% to 8.58% (January 2027 DR 1002; next edition July 1, 2027)",
+    "staleOn": "2027-07-01",
+    "contains": "0% to 8.58%",
     "alsoCheck": "localTaxMaxRate and the Colorado private-sale guide"
   },
   {
@@ -113,15 +113,15 @@
   },
   {
     "state": "utah",
-    "figure": "Motorcycle exclusion under Utah Code 41-1a-1206; the section version is superseded January 1, 2027",
-    "staleOn": "2027-01-01",
+    "figure": "2027 registration ($75.75, motorcycles $76.50), electric ($288.25) and plug-in hybrid ($74.50) charges, and the motorcycle exclusion (Utah Code 41-1a-1206; the Tax Commission adjusts the fees each January 1)",
+    "staleOn": "2028-01-01",
     "contains": "Utah Code 41-1a-1206",
-    "alsoCheck": "motorcycleFuelFees and the $280 car figure in Utah’s copy"
+    "alsoCheck": "feesByRegistrationYear, evSurchargeAnnual, phevSurchargeAnnual, motorcycleFuelFees, the model years in the uniform fee copy, and Utah guides"
   },
   {
     "state": "new-hampshire",
-    "figure": "Motorcycle treatment of the EV fee, which becomes weight-based January 1, 2027 (RSA 261:141-c)",
-    "staleOn": "2027-01-01",
+    "figure": "Motorcycle treatment of the EV fee, weight-based since January 1, 2027 (RSA 261:141-c, re-read January 1, 2027: still silent; the division may adopt rules)",
+    "staleOn": "2028-01-01",
     "contains": "apply to motorcycles",
     "alsoCheck": "motorcycleFuelFees"
   },

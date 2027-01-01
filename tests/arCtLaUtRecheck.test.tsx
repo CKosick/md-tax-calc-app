@@ -114,15 +114,19 @@ describe('Louisiana re-check', () => {
 });
 
 describe('Utah re-check', () => {
-  it('registration fee plus the 2026 uniform age-based fee by model year', () => {
-    expect(calc(ut, { vehicleYear: 2026 }).registrationTotal).toBe(222.5);
-    expect(calc(ut, { vehicleYear: 2024 }).registrationTotal).toBe(222.5);
-    expect(calc(ut, { vehicleYear: 2023 }).registrationTotal).toBe(182.5);
-    expect(calc(ut, { vehicleYear: 2018 }).registrationTotal).toBe(152.5);
-    expect(calc(ut, { vehicleYear: 2015 }).registrationTotal).toBe(122.5);
-    expect(calc(ut, { vehicleYear: 2014 }).registrationTotal).toBe(82.5);
-    expect(calc(ut, { vehicleYear: 2026, vehicleType: 'motorcycle' }).registrationTotal).toBe(168.25);
-    expect(calc(ut, { vehicleYear: 2026, fuelType: 'ev' }).registrationTotal).toBe(402.5);
+  it('2027 registration fee plus the uniform age-based fee by model year', () => {
+    const in2027 = (extra: Partial<CalculatorInputs>) =>
+      calculateVehicleCosts(ut, { ...getDefaultInputs(ut, 2027), purchasePrice: 15000, ...extra }, 2027).registrationTotal;
+    for (const [year, fee] of [[2027, 225.75], [2025, 225.75], [2024, 185.75], [2022, 185.75], [2021, 155.75], [2019, 155.75], [2018, 125.75], [2016, 125.75], [2015, 85.75]]) {
+      expect(in2027({ vehicleYear: year }), String(year)).toBe(fee);
+    }
+    for (const [year, fee] of [[2027, 171.5], [2024, 146.5], [2021, 126.5], [2018, 111.5], [2015, 86.5]]) {
+      expect(in2027({ vehicleYear: year, vehicleType: 'motorcycle' }), `motorcycle ${year}`).toBe(fee);
+    }
+    // The Utah fee estimator's 2022 electric and plug-in hybrid totals, without the title, plate, and corridor fees
+    expect(in2027({ vehicleYear: 2022, fuelType: 'ev' })).toBe(474);
+    expect(in2027({ vehicleYear: 2022, fuelType: 'phev' })).toBe(260.25);
+    expect(in2027({ vehicleYear: 2024, vehicleType: 'motorcycle', fuelType: 'ev' })).toBe(146.5);
   });
 
   it('4.85% plus local, combined 6.35% to 10.05%; a vehicle-for-vehicle trade lowers the price', () => {

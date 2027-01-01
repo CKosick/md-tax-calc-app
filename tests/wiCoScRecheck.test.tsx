@@ -53,11 +53,11 @@ describe('Wisconsin re-check', () => {
 });
 
 describe('Colorado re-check', () => {
-  it('2.9% state tax with the 0% to 8.3% DR 1002 local range, $7.20 title, $40 lien, trade-in excluded', () => {
+  it('2.9% state tax with the 0% to 8.58% DR 1002 local range, $7.20 title, $40 lien, trade-in excluded', () => {
     const b = calc(co);
     expect(b.exciseTax).toBe(435);
     expect(b.localTaxMin).toBe(0);
-    expect(b.localTaxMax).toBe(1245);
+    expect(b.localTaxMax).toBe(1287);
     expect(b.titleFee).toBe(7.2);
     expect(calc(co, { isFinanced: true }).lienFilingFee).toBe(40);
     expect(calc(co, { tradeInValue: 5000 }).exciseTax).toBe(290);
@@ -71,12 +71,12 @@ describe('Colorado re-check', () => {
     expect(calc(co, { fuelType: 'ev', vehicleYear: 2024 }).registrationTotal).toBe(462.24);
     expect(calc(co, { fuelType: 'phev', vehicleYear: 2024 }).registrationTotal).toBe(449.24);
     expect(calc(co).totalFirstYearCostMin).toBe(622.14);
-    expect(calc(co).totalFirstYearCostMax).toBe(1867.14);
+    expect(calc(co).totalFirstYearCostMax).toBe(1909.14);
   });
 
   it('copy discloses the missing local taxes, the specific ownership tax, and the deadlines', () => {
     const text = copy(co);
-    for (const fact of ['Colorado Sales Tax Lookup Tool', '0% to 8.3%', 'Winter Park', 'July 2026 DR 1002', 'specific ownership tax', '85%', '60 days', '90 days', '$25', 'receipts', '3,500 lbs']) expect(text).toContain(fact);
+    for (const fact of ['Colorado Sales Tax Lookup Tool', '0% to 8.58%', 'Winter Park', 'East Grand Fire Protection District', 'January 2027 DR 1002', 'specific ownership tax', '85%', '60 days', '90 days', '$25', 'receipts', '3,500 lbs']) expect(text).toContain(fact);
   });
 });
 

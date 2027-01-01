@@ -625,14 +625,14 @@ describe('Batch 1 (Mega-States) Worked Acceptance Tests ($15,000 baseline)', () 
     expect(res.totalFirstYearCost).toBe(4844.00);
   });
 
-  it('Utah: exact worked test ($15,000 -> $886.00)', () => {
+  it('Utah: exact worked test ($15,000 -> $889.25)', () => {
     const rule = allRules.utah;
     const res = calculateVehicleCosts(rule, { ...std1Yr, state: 'utah' }, 2026);
     expect(res.exciseTax).toBe(727.50); // 4.85% of 15000
     expect(res.titleFee).toBe(6.00);
     expect(res.lienFilingFee).toBe(0.00);
-    expect(res.registrationTotal).toBe(152.50); // $72.50 registration + $80 uniform fee (2018 to 2020 models)
-    expect(res.totalFirstYearCost).toBe(886.00);
+    expect(res.registrationTotal).toBe(155.75); // $75.75 registration + $80 uniform fee (seventh to ninth model year)
+    expect(res.totalFirstYearCost).toBe(889.25);
   });
 
   it('Batch 3 trade-in deductibility verification (SC, KY & MN allow trade-in; CT does not)', () => {

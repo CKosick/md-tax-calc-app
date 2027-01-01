@@ -25,18 +25,18 @@ const calc = (rule: StateRule, extra: Partial<CalculatorInputs> = {}) =>
 afterEach(() => cleanup());
 
 describe('Washington re-check', () => {
-  it('7.0% state rate plus the 1.1% to 4.2% local range, $39.50 title, $82.75 tabs, $104 new plates', () => {
+  it('7.0% state rate plus the 1.1% to 4.3% local range, $39.50 title, $82.75 tabs, $104 new plates', () => {
     const b = calc(wa);
     expect(b.exciseTax).toBe(1050);
     expect(b.localTaxMin).toBe(165);
-    expect(b.localTaxMax).toBe(630);
+    expect(b.localTaxMax).toBe(645);
     expect(b.titleFee).toBe(39.5);
     expect(calc(wa, { isFinanced: true }).lienFilingFee).toBe(0);
     expect(b.registrationTotal).toBe(82.75);
     expect(b.newPlateFee).toBe(104);
     expect(b.totalFirstYearCost).toBe(1276.25);
     expect(b.totalFirstYearCostMin).toBe(1441.25);
-    expect(b.totalFirstYearCostMax).toBe(1906.25);
+    expect(b.totalFirstYearCostMax).toBe(1921.25);
     expect(b.itemizedList.map((i) => i.id)).not.toContain('initial-registration-fee');
   });
 
@@ -138,7 +138,7 @@ describe('Batch 8 source repair', () => {
     for (const key of ['washington', 'arizona', 'tennessee']) {
       expect((sourceLinkStatus.hidden as { state: string; url: string; finding: string }[]).some((h) => h.state === key)).toBe(false);
       expect(sourceLinkStatus.repaired.some((r) => r.state === key)).toBe(true);
-      expect(rules[key].lastVerified).toBe('October 2026');
+      expect(rules[key].lastVerified).toBe(key === 'washington' ? 'January 2027' : 'October 2026');
       expect(rules[key].sources.length).toBeGreaterThanOrEqual(5);
     }
   });
