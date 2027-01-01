@@ -6,16 +6,21 @@ Re-checked November 7, 2026; results in `december-recheck-2026-11-07.md`. The ro
 
 | State | Figure on the site | What to re-check | Also check |
 |---|---|---|---|
-| Washington | Local sales tax range 1.1% to 4.2% | DOR rate chart for January to March 2027. On November 7, only change notices were posted, no rate list. | Washington guides |
-| Missouri | Local sales tax range 1.0% to 7.263% | DOR motor vehicle chart for January to March 2027. On November 7, the posted chart was still October to December 2026. | Missouri guides |
-| Colorado | Local sales tax range 0% to 8.3% | Next DR 1002 edition, January 1, 2027. Not posted on November 7. | `localTaxMaxRate` and the Colorado private-sale guide |
 | Kentucky | $9 title fee and $3 registration add-on | Find the Transportation Cabinet regulation under KRS 186.017 that sets both. Not found on November 7. The statutes from January 1 give only the split of each fee. | `titleFee`, the $20.50 registration, and Kentucky guides |
 | Kentucky | $120 electric vehicle ownership fee | Whether the Department of Revenue has published an adjusted amount (KRS 138.475) | `evSurchargeAnnual` and `phevSurchargeAnnual` |
 | Kentucky | $60 electric motorcycle ownership fee | Same adjustment (KRS 138.475) | `motorcycleFuelFees` |
-| Utah | Motorcycles excluded from the electric and plug-in hybrid charges | The current version of Utah Code 41-1a-1206 is superseded January 1, 2027. Re-read the new one. | `motorcycleFuelFees`, and the $280 car figure in Utah's copy |
-| New Hampshire | Source silent on motorcycles | The EV fee becomes weight-based January 1, 2027 (RSA 261:141-c). Re-read for motorcycles. | `motorcycleFuelFees` |
 
 Minnesota's surcharge minimums and Oregon's motorcycle and electric fees change July 1, 2027. Both are in the staleness registry for that date.
+
+## Closed January 1, 2027
+
+Details in `january-recheck-six-states-2027-01-01.md`. Kentucky's three rows above stay open for a ruling.
+
+- **Washington:** 1.1% to 4.3% for January to March 2027. Next: April 1, 2027.
+- **Missouri:** 1.0% to 7.263% again for January to March 2027. Next: April 1, 2027.
+- **Colorado:** 0% to 8.58% on the January 2027 DR 1002. Next: July 1, 2027.
+- **Utah:** the new 41-1a-1206 still excludes motorcycles; 2027 fees are in the estimate. Next: January 1, 2028.
+- **New Hampshire:** the new RSA 261:141-c is still silent on motorcycles. Next: January 1, 2028, or sooner if the division adopts rules.
 
 ## Closed November 7, 2026
 
