@@ -6,11 +6,13 @@ First batch of the January re-checks. All three states were re-checked in full a
 |---|---|---|
 | Maryland | Complete, no figure changed | January 2027 |
 | Virginia | Complete, no figure changed | January 2027 |
-| Pennsylvania | Missing electric fee added. One open finding: private-sale trade-ins | unchanged, October 2026 |
+| Pennsylvania | Missing electric fee added, private-sale trade-ins ruled deductible | January 2027 |
 
-## Open for a ruling
+## Ruling (Cliff, January 1, 2027)
 
-**Pennsylvania trade-ins on a private sale.** The site says a trade-in lowers the tax only when a dealer takes it. The state's sources do not say that:
+**Pennsylvania private sales count a trade-in made in the same transaction.** The regulation and PennDOT's fact sheet allow the deduction with no dealer restriction, and the 2016 letter ruling covers a third-party buyback, not this case. Maryland stays no: COMAR 11.15.33 expressly limits its allowance to dealer-assigned vehicles.
+
+The site used to say a trade-in lowers Pennsylvania's tax only when a dealer takes it. What the sources say:
 
 - [61 Pa. Code 31.44(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/061/chapter31/s31.44.html) taxes the price "less the trade-in deduction" when the trade happens at the same time as the sale. It names no dealer limit. Selling a car separately and using the money does not count.
 - PennDOT's [buying or selling fact sheet](https://www.pa.gov/content/dam/copapwp-pagov/en/penndot/documents/public/dvspubsforms/bmv/bmv-fact-sheets/fs-buysell.pdf) covers sales made "privately or through a motor vehicle dealer". It says tax is on the difference when a vehicle "is taken by the seller as a trade-in".
@@ -18,9 +20,9 @@ First batch of the January re-checks. All three states were re-checked in full a
 
 - PennDOT's [MV-4ST instructions](https://www.pa.gov/content/dam/copapwp-pagov/en/penndot/documents/public/dvspubsforms/bmv/bmv-fact-sheets/fs-mv4st.pdf) have a "Vehicle Traded" section for anyone who "traded a vehicle for the vehicle they are acquiring".
 - Against: Revenue's [letter ruling SUT-16-003](https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/taxlawpoliciesbulletinsnotices/letterrulings/sut/documents/sut-16-003.pdf) refused the Volkswagen buyback partly because "the eligible vehicle is not purchased by the dealership". That case was a dealer purchase with a third party buying the old car. It does not address two private people trading.
-- Revenue's [trade-in answer](https://revenue-pa.custhelp.com/app/answers/detail/a_id/1813) did not load as text. A search summary says the traded vehicle must be registered in the purchaser's name.
+- Revenue's [trade-in answer](https://revenue-pa.custhelp.com/app/answers/detail/a_id/1813) could not be read: the site refused the request. A search summary says the traded vehicle must be registered in the purchaser's name. That is unconfirmed, so the site does not state it.
 
-No official source was found that limits it to dealers, and none speaks directly to a trade between two private people. The copy and the calculation are unchanged until this is ruled. If trade-ins count, `tradeInDeductible`, the note, the disclaimer, the trade-in FAQ, the private-sale guide, and the test in `tests/calculator.test.ts` all change.
+No official source was found that limits it to dealers, and none speaks directly to a trade between two private people. The calculator, note, disclaimer, trade-in FAQ, and private-sale guide now apply the ruling and say the trade must be in the same transaction.
 
 ## Pennsylvania
 
@@ -29,7 +31,7 @@ No official source was found that limits it to dealers, and none speaks directly
 - Motorcycles do not pay it, electric or plug-in hybrid (9024(k)(3)). Model years 1990 and older are also exempt (9024(k)(7)). The estimate does not test for that age, so the page says it.
 - It resets every January 1 for inflation. Dated entry: January 1, 2028.
 - Confirmed unchanged: 6%, 7% in Allegheny County, 8% in Philadelphia, title $72, lien $36, registration $48 and $96, motorcycle $25 and $50, $5 county fee, 20 days, 90-day temporary registration, 10-day inspection, gift affidavit, reciprocal state rule, new resident 20 days and six-month rule.
-- The three guides now mention the charge. Their dates stay October 2026 with the state's.
+- The three guides now mention the charge. They are dated January 2027 with the state.
 
 ## Maryland
 
