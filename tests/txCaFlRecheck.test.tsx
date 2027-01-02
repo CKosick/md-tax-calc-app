@@ -44,14 +44,21 @@ describe('Texas re-check (October 2026)', () => {
     expect(text).toContain('Form 14-317');
     expect(text).toContain('Form 14-128');
   });
+
+  it('counts Bexar County among the 18 emissions counties, and affected counties in the $33 title fee', () => {
+    const text = JSON.stringify([tx.disclaimers, tx.faqs]);
+    expect(text).not.toContain('17 counties');
+    expect(text).toContain('Vehicles in 18 counties still need an emissions inspection, including Bexar County');
+    expect(text).toContain('$33 in nonattainment and affected counties');
+  });
 });
 
-describe('California re-check (October 2026)', () => {
-  it('uses the $15 transfer fee, $76 + $34 registration, $121 ZEV fee, and 7.25% to 11.75%', () => {
+describe('California re-check (January 2027)', () => {
+  it('uses the $15 transfer fee, $79 + $35 registration, $127 ZEV fee, and 7.25% to 11.75%', () => {
     expect(ca.titleFee).toBe(15);
-    expect(ca.registration.passenger.under3700lbs).toEqual({ '1': 110 });
-    expect(ca.registration.motorcycle).toEqual({ '1': 112 });
-    expect(ca.registration.evSurchargeAnnual).toBe(121);
+    expect(ca.registration.passenger.under3700lbs).toEqual({ '1': 114 });
+    expect(ca.registration.motorcycle).toEqual({ '1': 116 });
+    expect(ca.registration.evSurchargeAnnual).toBe(127);
     const b = calc(ca);
     expect(b.combinedTaxMin).toBe(1087.5); // 7.25%
     expect(b.combinedTaxMax).toBe(1762.5); // 11.75%
@@ -60,8 +67,14 @@ describe('California re-check (October 2026)', () => {
   it('explains the value-based fee estimates and what is still not included', () => {
     const text = ca.disclaimers.join(' ');
     expect(text).toContain('vehicle license fee (0.65% of the price');
-    expect(text).toContain('transportation improvement fee ($33 to $231 by value)');
+    expect(text).toContain('transportation improvement fee ($35 to $242 by value)');
     expect(text).toContain('Not included: county and district fees and the smog transfer fee');
+  });
+
+  it('does not say dealer trade-ins lower California tax (CDTFA Regulation 1654)', () => {
+    const text = JSON.stringify(ca.faqs);
+    expect(text).not.toContain('licensed retail vehicle dealers');
+    expect(text).toContain('California taxes the full price, including the value of any vehicle you trade to the seller');
   });
 });
 
@@ -82,6 +95,12 @@ describe('Florida re-check (October 2026)', () => {
     expect(text).toContain('$225');
     expect(text).toContain('$27.60');
     expect(text).toContain('$85.25');
+  });
+
+  it('states the same-household exception to the $225 fee and the 80% of average loan value rule', () => {
+    const text = fl.disclaimers.join(' ');
+    expect(text).toContain('immediate family member who lives in the same household');
+    expect(text).toContain('under 80% of the vehicle’s average loan value');
   });
 });
 
@@ -116,9 +135,9 @@ describe('Weight selector shows only where the fee depends on weight', () => {
 });
 
 describe('Texas, California, and Florida sources', () => {
-  it('are verified October 2026, all sources visible, and recorded as repaired', () => {
+  it('are dated (California January 2027; Texas and Florida October 2026 while findings are open), all sources visible, and recorded as repaired', () => {
     for (const rule of [tx, ca, fl]) {
-      expect(rule.lastVerified).toBe('October 2026');
+      expect(rule.lastVerified).toBe(rule === ca ? 'January 2027' : 'October 2026');
       expect(getVisibleSources(rule).map((s) => s.url)).toEqual(rule.sources);
     }
     expect(sourceLinkStatus.repaired.map((r) => r.state)).toEqual(expect.arrayContaining(['texas', 'california', 'florida']));

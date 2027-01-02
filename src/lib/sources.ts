@@ -143,7 +143,8 @@ const GUIDE_NAMES: Record<string, string> = guideSourceNames.names;
  * of a guide name; tests/sourceLabelHandNames.test.ts fails if a URL is in both tables.
  */
 export const HAND_NAMES: Record<string, string> = {
-  'https://cdtfa.ca.gov/formspubs/L1037.pdf': 'CDTFA Special Notice L-1037: New Sales and Use Tax Rates Effective October 1, 2026',
+  'https://cdtfa.ca.gov/formspubs/cdtfa95.pdf': 'CDTFA-95: California Sales and Use Tax Rates by County and City',
+  'https://floridarevenue.com/Forms_library/current/dr15dss_27.pdf': 'Florida DOR: Discretionary Sales Surtax Information for 2027 (DR-15DSS)',
   'https://sa.dor.mo.gov/mv/stc/': 'Missouri DOR: Motor Vehicle, Trailer, ATV and Watercraft Tax Calculator',
   'https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/tax-credits/579.pdf': 'Oklahoma Form 579: Electric Vehicle Charging Tax Credit (2026)',
   'https://www.ksrevenue.gov/pub1526.html': 'Pub. KS-1526: Business Taxes for Motor Vehicle Transactions',

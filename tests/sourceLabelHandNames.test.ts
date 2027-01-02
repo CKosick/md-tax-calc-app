@@ -8,7 +8,8 @@ const stateUrls = new Set(Object.values(stateRulesData as Record<string, { sourc
 describe('Hand-written source label names (December 2026)', () => {
   it('names each remaining cryptic source label, with the host kept in front', () => {
     const cases: [string, string, string][] = [
-      ['https://cdtfa.ca.gov/formspubs/L1037.pdf', 'cdtfa.ca.gov: L1037', 'cdtfa.ca.gov: CDTFA Special Notice L-1037: New Sales and Use Tax Rates Effective October 1, 2026'],
+      ['https://cdtfa.ca.gov/formspubs/cdtfa95.pdf', 'cdtfa.ca.gov: cdtfa95', 'cdtfa.ca.gov: CDTFA-95: California Sales and Use Tax Rates by County and City'],
+      ['https://floridarevenue.com/Forms_library/current/dr15dss_27.pdf', 'floridarevenue.com: dr15dss 27', 'floridarevenue.com: Florida DOR: Discretionary Sales Surtax Information for 2027 (DR-15DSS)'],
       ['https://sa.dor.mo.gov/mv/stc/', 'sa.dor.mo.gov: stc', 'sa.dor.mo.gov: Missouri DOR: Motor Vehicle, Trailer, ATV and Watercraft Tax Calculator'],
       ['https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/tax-credits/579.pdf', 'oklahoma.gov: 579', 'oklahoma.gov: Oklahoma Form 579: Electric Vehicle Charging Tax Credit (2026)'],
       ['https://www.ksrevenue.gov/pub1526.html', 'ksrevenue.gov: pub1526', 'ksrevenue.gov: Pub. KS-1526: Business Taxes for Motor Vehicle Transactions'],

@@ -504,38 +504,38 @@
       ],
       "passenger": {
         "under3700lbs": {
-          "1": 110
+          "1": 114
         },
         "over3700lbs": {
-          "1": 110
+          "1": 114
         }
       },
       "motorcycle": {
-        "1": 112
+        "1": 116
       },
-      "evSurchargeAnnual": 121,
+      "evSurchargeAnnual": 127,
       "valueBasedFees": {
         "licenseFeeRate": 0.0065,
         "improvementFeeTiers": [
           {
             "minValue": 0,
-            "fee": 33
+            "fee": 35
           },
           {
             "minValue": 5000,
-            "fee": 66
+            "fee": 69
           },
           {
             "minValue": 25000,
-            "fee": 132
+            "fee": 138
           },
           {
             "minValue": 35000,
-            "fee": 198
+            "fee": 208
           },
           {
             "minValue": 60000,
-            "fee": 231
+            "fee": 242
           }
         ]
       },
@@ -545,22 +545,22 @@
         }
       }
     },
-    "localTaxNote": "California’s 7.25% base rate applies statewide. District taxes in many cities and counties raise the total, up to 11.75% (Lancaster and Palmdale from October 1, 2026). Use tax is based on the address where you register the vehicle.",
+    "localTaxNote": "California’s 7.25% base rate applies statewide. District taxes in many cities and counties raise the total, up to 11.75% (Lancaster and Palmdale). Use tax is based on the address where you register the vehicle.",
     "notes": [
-      "A private-party transfer costs a $15 transfer fee plus use tax. Registration is $76 plus a $34 CHP fee, a 0.65% vehicle license fee, and a transportation improvement fee of $33 to $231 by value.",
+      "A private-party transfer costs a $15 transfer fee plus use tax. Registration is $79 plus a $35 CHP fee, a 0.65% vehicle license fee, and a transportation improvement fee of $35 to $242 by value.",
       "Trade-in credit does not apply to private-party sales."
     ],
     "disclaimers": [
       "Estimates only, not tax or legal advice. Verify with the California DMV or CDTFA.",
       "Use tax is based on the purchase price and the rate where you register the vehicle, and is paid to the DMV at transfer. The statewide rate is 7.25%, and district taxes add up to 4.50%.",
       "Private-party trade-in deductions are not permitted in California.",
-      "Registration includes the $76 registration fee, the $34 CHP fee, and estimates of the value-based fees: the vehicle license fee (0.65% of the price, since the DMV bases it on the new owner’s price when a registered vehicle is transferred) and the transportation improvement fee ($33 to $231 by value). Not included: county and district fees and the smog transfer fee.",
+      "Registration includes the $79 registration fee, the $35 CHP fee, and estimates of the value-based fees: the vehicle license fee (0.65% of the price, since the DMV bases it on the new owner’s price when a registered vehicle is transferred) and the transportation improvement fee ($35 to $242 by value). Not included: county and district fees and the smog transfer fee.",
       "California’s sources do not say whether its electric vehicle fee applies to motorcycles, so the estimate leaves it out for a motorcycle. Confirm with the DMV."
     ],
     "faqs": [
       {
         "question": "What is the vehicle sales tax rate on a private car purchase in California?",
-        "answer": "California’s statewide base sales and use tax rate is 7.25%. District taxes raise it in many places, up to 11.75% in Lancaster and Palmdale (from October 1, 2026). The rate is based on the address where you register the vehicle."
+        "answer": "California’s statewide base sales and use tax rate is 7.25%. District taxes raise it in many places, up to 11.75% in Lancaster and Palmdale. The rate is based on the address where you register the vehicle."
       },
       {
         "question": "How much does a title transfer cost in California?",
@@ -568,11 +568,11 @@
       },
       {
         "question": "Does a trade-in reduce vehicle sales tax in California private sales?",
-        "answer": "No. Under California Revenue and Taxation Code Section 6011, trade-in allowances are only recognized when purchasing from licensed retail vehicle dealers. Private-party vehicle sales are taxed on the full purchase price."
+        "answer": "No. California taxes the full price, including the value of any vehicle you trade to the seller. That is also true when you buy from a dealer (CDTFA Regulation 1654)."
       },
       {
         "question": "How are California vehicle registration fees calculated?",
-        "answer": "Registration is $76 (including a $3 alternative fuel and technology fee) plus a $34 CHP fee. Value-based fees are added: a vehicle license fee of 0.65% of the vehicle’s value and a transportation improvement fee from $33 to $231. Zero-emission vehicles from model year 2020 on also pay a $121 road improvement fee."
+        "answer": "For 2027, registration is $79 (including a $3 alternative fuel and technology fee) plus a $35 CHP fee. Value-based fees are added: a vehicle license fee of 0.65% of the vehicle’s value and a transportation improvement fee from $35 to $242. Zero-emission vehicles from model year 2020 on also pay a $127 road improvement fee."
       },
       {
         "question": "Do I pay California vehicle tax if I buy a car from an out-of-state private seller?",
@@ -587,12 +587,14 @@
         "answer": "The buyer has 10 days after the purchase to transfer ownership with the DMV. The seller has 5 days to file a Notice of Transfer and Release of Liability."
       }
     ],
-    "lastVerified": "October 2026",
+    "lastVerified": "January 2027",
     "sources": [
+      "https://www.dmv.ca.gov/portal/file/26vin07-pdf/",
       "https://www.dmv.ca.gov/portal/vehicle-registration/registration-fees/",
       "https://www.dmv.ca.gov/portal/vehicle-registration/new-registration/registering-a-vehicle-purchased-from-a-private-party/",
       "https://cdtfa.ca.gov/industry/vehicles-vessels-aircraft/vehicles.htm",
-      "https://cdtfa.ca.gov/formspubs/L1037.pdf"
+      "https://cdtfa.ca.gov/formspubs/cdtfa95.pdf",
+      "https://cdtfa.ca.gov/lawguides/vol1/sutr/1654.html"
     ],
     "localTaxMinRate": 0,
     "localTaxMaxRate": 0.045
@@ -643,8 +645,8 @@
       "Estimates only, not tax or legal advice. Verify with the Texas Comptroller, TxDMV, or your county tax assessor-collector.",
       "Texas charges 6.25% motor vehicle tax on the greater of the purchase price or 80% of the Standard Presumptive Value (SPV).",
       "Trade-in deductions do not apply to private-party sales in Texas.",
-      "Registration shown is the $50.75 base fee (or $54 for 6,001 to 10,000 lbs) plus $1 TexasSure. Also due at registration: a $7.50 inspection program replacement fee, a $4.75 processing fee, a $2.75 emissions fee in 17 counties, and county fees of $0 to $31.50. The title fee is $33 in nonattainment counties and $28 elsewhere.",
-      "Texas no longer requires safety inspections for non-commercial vehicles (since January 1, 2025). Vehicles in 17 counties still need an emissions inspection.",
+      "Registration shown is the $50.75 base fee (or $54 for 6,001 to 10,000 lbs) plus $1 TexasSure. Also due at registration: a $7.50 inspection program replacement fee, a $4.75 processing fee, a $2.75 emissions fee in 18 counties, and county fees of $0 to $31.50. The title fee is $33 in nonattainment and affected counties (Bexar, Travis, and Williamson are affected counties, for example) and $28 elsewhere.",
+      "Texas no longer requires safety inspections for non-commercial vehicles (since January 1, 2025). Vehicles in 18 counties still need an emissions inspection, including Bexar County since November 1, 2026.",
       "Texas’s definition of an electric vehicle leaves out motorcycles (Transp. Code 502.360), so the estimate does not add the $200 fee."
     ],
     "faqs": [
@@ -662,7 +664,7 @@
       },
       {
         "question": "How much are Texas title and registration fees?",
-        "answer": "The title application fee is $33 in nonattainment counties and $28 in all other counties. Registration for a car or light truck of 6,000 lbs or less is $50.75 plus $1 TexasSure ($54 plus $1 for 6,001 to 10,000 lbs), plus a $7.50 inspection program replacement fee, a processing fee, and county fees of up to $31.50. Electric vehicles add $200 a year."
+        "answer": "The title application fee is $33 in nonattainment and affected counties (Transp. Code 501.138) and $28 in all other counties. Registration for a car or light truck of 6,000 lbs or less is $50.75 plus $1 TexasSure ($54 plus $1 for 6,001 to 10,000 lbs), plus a $7.50 inspection program replacement fee, a processing fee, and county fees of up to $31.50. Electric vehicles add $200 a year."
       },
       {
         "question": "Do I pay Texas vehicle tax if I buy a car from an out-of-state private seller?",
@@ -729,10 +731,11 @@
     "disclaimers": [
       "Estimates only, not tax or legal advice. Verify with the Florida Department of Revenue or FLHSMV.",
       "Florida sales tax is 6%. Most counties add a discretionary surtax of 0.5% to 2% on the first $5,000, based on the buyer’s county of residence. The estimate shows the range from no surtax to 2%.",
-      "A $225 initial registration fee and $28 metal plate fee apply when the buyer has no Florida plate to transfer. They are included unless you answer Yes to the plate question.",
+      "A $225 initial registration fee and $28 metal plate fee apply when the buyer has no Florida plate to transfer. They are included unless you answer Yes to the plate question. The $225 does not apply to a title transfer from an immediate family member who lives in the same household (s. 320.072, F.S.).",
       "Registration shown is for cars of 2,500 to 3,499 lbs ($35.60) and 3,500 lbs and up ($45.60). Cars under 2,500 lbs pay $27.60.",
       "A trade-in between individuals reduces the taxable price only when vehicles are traded in a single transaction, documented on the bill of sale and titles.",
-      "A paper title is $77.75 instead of $75.25."
+      "A paper title is $77.75 instead of $75.25.",
+      "If the reported price is under 80% of the vehicle’s average loan value, Florida figures the tax on that value unless buyer and seller both sign an affidavit of the actual price or give other substantial proof (s. 212.05, F.S.)."
     ],
     "faqs": [
       {
@@ -769,7 +772,8 @@
       "https://www.flhsmv.gov/fees/",
       "https://www.flhsmv.gov/safety-center/consumer-education/buying-vehicle-florida/buying-private-sale/",
       "https://www.flhsmv.gov/motor-vehicles-tags-titles/license-plates-registration/motor-vehicle-registrations/",
-      "https://floridarevenue.com/Forms_library/gt800030.pdf"
+      "https://floridarevenue.com/Forms_library/current/dr15dss_27.pdf",
+      "https://flrules.org/gateway/ruleno.asp?id=12A-1.007"
     ],
     "localTaxMinRate": 0,
     "localTaxMaxRate": 0.02,

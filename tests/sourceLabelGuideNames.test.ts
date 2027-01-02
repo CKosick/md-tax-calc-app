@@ -25,7 +25,6 @@ describe('Source labels from guide names', () => {
     expect(labelForSource('https://public.powerdms.com/ladpsc/documents/371013')).toBe('public.powerdms.com: Louisiana OMV Policy 52.00: Act of Donation / Manual Gift');
     expect(labelForSource('https://dmv.ri.gov/media/561/download')).toBe('dmv.ri.gov: RI DMV: Registration by weight and EV fees');
     expect(labelForSource('https://forms.in.gov/Download.aspx?id=7261')).toBe('forms.in.gov: Indiana DOR Form ST-108E: Certificate of Gross Retail or Use Tax Exemption');
-    expect(labelForSource('https://floridarevenue.com/Forms_library/gt800030.pdf')).toBe('floridarevenue.com: Florida DOR: Sales and Use Tax on Motor Vehicles (GT-800030)');
     expect(labelForSource('https://www.nj.gov/mvc/vehicles/regfees.htm')).toBe('nj.gov: NJ MVC: Registration and Title Fees');
     expect(labelForSource('https://wisconsindot.gov/Pages/online-srvcs/title-vehicle/emvpublicdefault.aspx')).toBe('wisconsindot.gov: Wisconsin DMV: Apply for Title and/or License Plates');
     expect(labelForSource('https://dor.georgia.gov/motor-vehicles/vehicle-registration-license-plates/vehicle-taxes-title-ad-valorem-tax-tavt-and')).toBe('dor.georgia.gov: Georgia DOR: Vehicle Taxes (TAVT and Annual Ad Valorem Tax)');

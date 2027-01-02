@@ -173,5 +173,26 @@
     "staleOn": "2028-01-01",
     "contains": "$259 a year",
     "alsoCheck": "evSurchargeAnnual, phevSurchargeAnnual, and the Pennsylvania guides"
+  },
+  {
+    "state": "california",
+    "figure": "District taxes up to 11.75% combined (CDTFA-95, operative January 1, 2027; rates change each quarter)",
+    "staleOn": "2027-04-01",
+    "contains": "up to 11.75%",
+    "alsoCheck": "localTaxMaxRate and the California guides"
+  },
+  {
+    "state": "california",
+    "figure": "2027 DMV fees: $79 registration, $35 CHP, $35 to $242 transportation improvement, $127 road improvement (VIN 2026-07; inflation increases each January 1)",
+    "staleOn": "2028-01-01",
+    "contains": "$35 to $242 by value",
+    "alsoCheck": "registration amounts, improvementFeeTiers, evSurchargeAnnual, and the California guides"
+  },
+  {
+    "state": "florida",
+    "figure": "County surtax 0.5% to 2%, none in Citrus and Collier (DR-15DSS for calendar year 2027)",
+    "staleOn": "2028-01-01",
+    "contains": "(Citrus and Collier have none)",
+    "alsoCheck": "localTaxMaxRate, the DR-15DSS link, and the Florida guides"
   }
 ]

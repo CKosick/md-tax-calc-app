@@ -28,12 +28,12 @@
     {
       "state": "california",
       "on": "2026-10-20",
-      "note": "Dead CDTFA rate link replaced with the CDTFA vehicles page and the October 2026 rate notice; DMV fee and private-party pages added; rates and fees re-checked."
+      "note": "Dead CDTFA rate link replaced with the CDTFA vehicles page and the CDTFA-95 rate list; DMV fee and private-party pages added; rates and fees re-checked."
     },
     {
       "state": "florida",
-      "on": "2026-10-20",
-      "note": "Sources replaced with the FLHSMV fee, private sale, and registration pages and the DOR motor vehicle sales tax brochure; rates and fees re-checked."
+      "on": "2027-01-01",
+      "note": "Dead DOR brochure link (GT-800030) replaced with the 2027 surtax table (DR-15DSS) and Rule 12A-1.007; the FLHSMV pages stay."
     },
     {
       "state": "new-york",
