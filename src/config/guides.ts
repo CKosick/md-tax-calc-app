@@ -84,6 +84,7 @@ const PA_SOURCES = {
 
 const TX_SOURCES = {
   buySell: { label: 'TxDMV: Buying or Selling a Vehicle', url: 'https://www.txdmv.gov/motorists/buying-or-selling-a-vehicle' },
+  photoId: { label: 'TxDMV: ID Requirements for Vehicle Registration (Bulletin 001-26)', url: 'https://www.txdmv.gov/sites/default/files/body-files/RTB_001-26_ID_Requirements_for_Vehicle_Registration_Transaction.pdf' },
   register: { label: 'TxDMV: Register Your Vehicle', url: 'https://www.txdmv.gov/motorists/register-your-vehicle' },
   newResident: { label: 'TxDMV: New to Texas', url: 'https://www.txdmv.gov/motorists/new-to-texas' },
   spv: { label: 'Texas Comptroller: Private-Party Purchases and Standard Presumptive Values', url: 'https://comptroller.texas.gov/taxes/motor-vehicle/private-party-spv.php' },
@@ -94,6 +95,7 @@ const TX_SOURCES = {
 
 const CA_SOURCES = {
   privateParty: { label: 'California DMV: Registering a Vehicle Purchased From a Private Party', url: 'https://www.dmv.ca.gov/portal/vehicle-registration/new-registration/registering-a-vehicle-purchased-from-a-private-party/' },
+  fees2027: { label: 'California DMV: 2027 Fee Increases (VIN 2026-07)', url: 'https://www.dmv.ca.gov/portal/file/26vin07-pdf/' },
   fees: { label: 'California DMV: Registration Fees', url: 'https://www.dmv.ca.gov/portal/vehicle-registration/registration-fees/' },
   smog: { label: 'Bureau of Automotive Repair: Smog Check', url: 'https://www.bar.ca.gov/smog-check' },
   cdtfa: { label: 'CDTFA: Tax Guide for Purchasers of Vehicles', url: 'https://cdtfa.ca.gov/industry/vehicles-vessels-aircraft/vehicles.htm' },
@@ -107,7 +109,7 @@ const FL_SOURCES = {
   registrations: { label: 'FLHSMV: Motor Vehicle Registrations', url: 'https://www.flhsmv.gov/motor-vehicles-tags-titles/license-plates-registration/motor-vehicle-registrations/' },
   newResident: { label: 'FLHSMV: New Resident', url: 'https://www.flhsmv.gov/new-resident/' },
   giftFaq: { label: 'Florida DOR: Sales tax on a vehicle given as a gift', url: 'https://floridarevenue.com/faq/Pages/FAQDetails.aspx?FAQID=1297' },
-  salesTax: { label: 'Florida DOR: Sales and Use Tax on Motor Vehicles (GT-800030)', url: 'https://floridarevenue.com/Forms_library/gt800030.pdf' },
+  salesTax: { label: 'Florida Rule 12A-1.007: Aircraft, Boats, Mobile Homes, and Motor Vehicles', url: 'https://flrules.org/gateway/ruleno.asp?id=12A-1.007' },
   newResidentTax: { label: 'Florida DOR: Tax Information for New Residents (GT-800025)', url: 'https://floridarevenue.com/Forms_library/current/brochure/gt800025.pdf' }
 };
 
@@ -1465,13 +1467,13 @@ export const GUIDES: Guide[] = [
       {
         title: 'Pay the motor vehicle tax and fees',
         body: [
-          'You pay 6.25% motor vehicle tax on the greater of the price or 80% of the vehicle’s Standard Presumptive Value (SPV), a title fee of $33 (nonattainment counties) or $28, and registration ($50.75 plus $1 TexasSure for a car or light truck of 6,000 lbs or less, plus a $7.50 inspection program replacement fee, a processing fee, and county fees).'
+          'You pay 6.25% motor vehicle tax on the greater of the price or 80% of the vehicle’s Standard Presumptive Value (SPV), a title fee of $33 (nonattainment and affected counties) or $28, and registration ($50.75 plus $1 TexasSure for a car or light truck of 6,000 lbs or less, plus a $7.50 inspection program replacement fee, a processing fee, and county fees).'
         ]
       },
       {
         title: 'Know the inspection rules',
         body: [
-          'Since January 1, 2025, non-commercial vehicles no longer need a safety inspection to register. In Brazoria, Collin, Dallas, Denton, El Paso, Ellis, Fort Bend, Galveston, Harris, Johnson, Kaufman, Montgomery, Parker, Rockwall, Tarrant, Travis, and Williamson counties, the car still needs an emissions inspection.'
+          'Since January 1, 2025, non-commercial vehicles no longer need a safety inspection to register. In Bexar, Brazoria, Collin, Dallas, Denton, El Paso, Ellis, Fort Bend, Galveston, Harris, Johnson, Kaufman, Montgomery, Parker, Rockwall, Tarrant, Travis, and Williamson counties, the car still needs an emissions inspection.'
         ]
       }
     ],
@@ -1491,8 +1493,9 @@ export const GUIDES: Guide[] = [
       'Form 130-U, signed by the seller and showing the sales price',
       'Release of lien, if there was a lien',
       'Proof of liability insurance',
+      'Photo ID that TxDMV accepts for a first registration, such as a current REAL ID license or a U.S. passport',
       'Form 14-128 certified appraisal, if you paid below 80% of SPV',
-      'Emissions inspection, if you live in one of the 17 emissions counties',
+      'Emissions inspection, if you live in one of the 18 emissions counties',
       'Payment for the motor vehicle tax, title fee, and registration fees'
     ],
     calculatorNote:
@@ -1510,7 +1513,7 @@ export const GUIDES: Guide[] = [
       {
         question: 'Do I need a safety inspection in Texas?',
         answer:
-          'Not for a non-commercial vehicle since January 1, 2025. A $7.50 inspection program replacement fee is charged at registration instead, and 17 counties still require an emissions inspection.'
+          'Not for a non-commercial vehicle since January 1, 2025. A $7.50 inspection program replacement fee is charged at registration instead, and 18 counties still require an emissions inspection.'
       },
       {
         question: 'Does the seller have to file anything?',
@@ -1518,7 +1521,7 @@ export const GUIDES: Guide[] = [
           'The seller should file a Vehicle Transfer Notification within 30 days of the sale, which protects them from tickets and tolls you incur afterward.'
       }
     ],
-    sources: [TX_SOURCES.buySell, TX_SOURCES.spv, TX_SOURCES.register, TX_SOURCES.penalties]
+    sources: [TX_SOURCES.buySell, TX_SOURCES.spv, TX_SOURCES.register, TX_SOURCES.photoId, TX_SOURCES.penalties]
   },
   {
     slug: 'how-to-gift-a-car-in-texas',
@@ -1633,7 +1636,7 @@ export const GUIDES: Guide[] = [
       {
         title: 'Get an emissions inspection if your county requires one',
         body: [
-          'In Brazoria, Collin, Dallas, Denton, El Paso, Ellis, Fort Bend, Galveston, Harris, Johnson, Kaufman, Montgomery, Parker, Rockwall, Tarrant, Travis, and Williamson counties, pass an emissions inspection before you register. Non-commercial vehicles no longer need a safety inspection.'
+          'In Bexar, Brazoria, Collin, Dallas, Denton, El Paso, Ellis, Fort Bend, Galveston, Harris, Johnson, Kaufman, Montgomery, Parker, Rockwall, Tarrant, Travis, and Williamson counties, pass an emissions inspection before you register. Non-commercial vehicles no longer need a safety inspection.'
         ]
       },
       {
@@ -1652,9 +1655,10 @@ export const GUIDES: Guide[] = [
     ],
     checklist: [
       'Proof of Texas liability insurance',
+      'Photo ID that TxDMV accepts for a first registration, such as a current REAL ID license or a U.S. passport',
       'Your previous state’s title or registration in your name',
       'Form 130-U, Application for Texas Title and/or Registration',
-      'Passing emissions inspection, if you live in one of the 17 emissions counties',
+      'Passing emissions inspection, if you live in one of the 18 emissions counties',
       'Payment for the $90 new resident tax and registration fees'
     ],
     calculatorNote:
@@ -1672,14 +1676,14 @@ export const GUIDES: Guide[] = [
       {
         question: 'Do I need a vehicle inspection?',
         answer:
-          'Only an emissions inspection, and only in 17 counties including Dallas, Harris, Tarrant, Travis, and El Paso. Safety inspections ended for non-commercial vehicles on January 1, 2025.'
+          'Only an emissions inspection, and only in 18 counties including Dallas, Harris, Tarrant, Travis, El Paso, and (since November 1, 2026) Bexar. Safety inspections ended for non-commercial vehicles on January 1, 2025.'
       },
       {
         question: 'Do I have to get a Texas title?',
         answer: 'TxDMV says you are not required to title the vehicle in Texas; you must register it within 30 days.'
       }
     ],
-    sources: [TX_SOURCES.newResident, TX_SOURCES.register, TX_SOURCES.spv]
+    sources: [TX_SOURCES.newResident, TX_SOURCES.register, TX_SOURCES.photoId, TX_SOURCES.spv]
   },
   {
     slug: 'how-to-title-a-private-car-sale-in-california',
@@ -1694,7 +1698,7 @@ export const GUIDES: Guide[] = [
       'In a California private sale, the seller signs the title and provides a smog certificate, and you transfer ownership with the DMV within 10 days.',
       'Here is the order to do it in, what it costs, and what to bring.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'California DMV and CDTFA',
     steps: [
       {
@@ -1725,7 +1729,7 @@ export const GUIDES: Guide[] = [
       {
         title: 'Plan for registration fees',
         body: [
-          'Registration is $76 plus a $34 CHP fee, plus a vehicle license fee of 0.65% of the car’s value, a transportation improvement fee from $33 to $231 depending on value, and county fees. Zero-emission vehicles from model year 2020 on add a $121 road improvement fee.'
+          'For 2027, registration is $79 plus a $35 CHP fee, plus a vehicle license fee of 0.65% of the car’s value, a transportation improvement fee from $35 to $242 depending on value, and county fees. Zero-emission vehicles from model year 2020 on add a $127 road improvement fee.'
         ]
       }
     ],
@@ -1747,7 +1751,7 @@ export const GUIDES: Guide[] = [
       'Payment for the $15 transfer fee, use tax, and any registration fees due'
     ],
     calculatorNote:
-      'The calculator shows the use tax as a range from 7.25% to 11.75%. Registration includes the $76 fee, the $34 CHP fee, and estimates of the vehicle license fee (0.65% of the price) and the transportation improvement fee.',
+      'The calculator shows the use tax as a range from 7.25% to 11.75%. Registration includes the $79 fee, the $35 CHP fee, and estimates of the vehicle license fee (0.65% of the price) and the transportation improvement fee.',
     faqs: [
       {
         question: 'How long do I have to transfer a car I bought privately in California?',
@@ -1767,7 +1771,7 @@ export const GUIDES: Guide[] = [
         answer: 'The sales tax rate where you register the car: 7.25% statewide, up to 11.75% in Lancaster and Palmdale.'
       }
     ],
-    sources: [CA_SOURCES.privateParty, CA_SOURCES.fees, CA_SOURCES.smog, CA_SOURCES.cdtfa]
+    sources: [CA_SOURCES.privateParty, CA_SOURCES.fees2027, CA_SOURCES.fees, CA_SOURCES.smog, CA_SOURCES.cdtfa]
   },
   {
     slug: 'how-to-gift-a-car-in-california',
@@ -1782,7 +1786,7 @@ export const GUIDES: Guide[] = [
       'California does not charge use tax on a true gift, and purchases from close family members are exempt too. Family transfers can also skip the smog certificate.',
       'Here is who qualifies and how to transfer the title.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'California DMV and CDTFA',
     steps: [
       {
@@ -1834,7 +1838,7 @@ export const GUIDES: Guide[] = [
       'Payment for the $15 transfer fee'
     ],
     calculatorNote:
-      'For a gift or exempt family transfer, enter $0 as the price to see the transfer fee and the $76 registration and $34 CHP fees. The vehicle license fee (0.65% of the car’s value) and transportation improvement fee are extra.',
+      'For a gift or exempt family transfer, enter $0 as the price to see the transfer fee and the $79 registration and $35 CHP fees. The vehicle license fee (0.65% of the car’s value) and transportation improvement fee are extra.',
     faqs: [
       {
         question: 'Do I pay use tax on a car gifted to me in California?',
@@ -1855,7 +1859,7 @@ export const GUIDES: Guide[] = [
           'No. Transfers between parent, grandparent, child, grandchild, brother, sister, spouse, or domestic partner are exempt from the smog certification requirement.'
       }
     ],
-    sources: [CA_SOURCES.cdtfa, CA_SOURCES.smog, CA_SOURCES.privateParty, CA_SOURCES.fees]
+    sources: [CA_SOURCES.cdtfa, CA_SOURCES.smog, CA_SOURCES.privateParty, CA_SOURCES.fees2027, CA_SOURCES.fees]
   },
   {
     slug: 'titling-a-car-in-california-after-moving-from-another-state',
@@ -1870,7 +1874,7 @@ export const GUIDES: Guide[] = [
       'If you move to California with a car registered in another state, you must register it within 20 days of becoming a resident or taking a job here.',
       'Here is what to do and what to bring.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'California DMV and CDTFA',
     steps: [
       {
@@ -1912,7 +1916,7 @@ export const GUIDES: Guide[] = [
       'Payment for registration fees and any use tax'
     ],
     calculatorNote:
-      'If no use tax applies, enter $0 as the price. At $0 the calculator shows the $76 registration and $34 CHP fees only; the vehicle license fee (0.65% of the car’s value) and transportation improvement fee are extra.',
+      'If no use tax applies, enter $0 as the price. At $0 the calculator shows the $79 registration and $35 CHP fees only; the vehicle license fee (0.65% of the car’s value) and transportation improvement fee are extra.',
     faqs: [
       {
         question: 'How long do I have to register my car after moving to California?',
@@ -1933,7 +1937,7 @@ export const GUIDES: Guide[] = [
         answer: 'A DMV employee, a law enforcement officer, or a California-licensed vehicle verifier, on form REG 31.'
       }
     ],
-    sources: [CA_SOURCES.newResident, CA_SOURCES.outOfState, CA_SOURCES.cdtfa, CA_SOURCES.fees]
+    sources: [CA_SOURCES.newResident, CA_SOURCES.outOfState, CA_SOURCES.cdtfa, CA_SOURCES.fees2027, CA_SOURCES.fees]
   },
   {
     slug: 'how-to-title-a-private-car-sale-in-florida',
@@ -1985,7 +1989,7 @@ export const GUIDES: Guide[] = [
       {
         heading: 'How Florida sales tax works on a private sale',
         items: [
-          '6% state sales tax on the price.',
+          '6% state sales tax on the price. If the reported price is under 80% of the car’s average loan value, the tax is figured on that value unless you and the seller both sign an affidavit of the actual price or give other substantial proof.',
           'Most counties add a discretionary surtax of 0.5% to 2%, based on your county of residence, applied only to the first $5,000 of the price.',
           'A trade-in lowers the taxable price only when two individuals trade vehicles in a single transaction. Selling one car and using the money for another is not a trade-in.'
         ]
@@ -2059,7 +2063,7 @@ export const GUIDES: Guide[] = [
       {
         title: 'Insure and title within 30 days',
         body: [
-          'Get Florida PIP and PDL insurance and apply at a motor vehicle service center within 30 days. Title and registration fees still apply, plus the $225 initial registration fee if you have no Florida plate to transfer.'
+          'Get Florida PIP and PDL insurance and apply at a motor vehicle service center within 30 days. Title and registration fees still apply, plus the $225 initial registration fee if you have no Florida plate to transfer. The $225 does not apply when the car comes from an immediate family member who lives in the same household.'
         ]
       },
       {
@@ -2104,7 +2108,7 @@ export const GUIDES: Guide[] = [
       },
       {
         question: 'Do I still pay the $225 fee for a gifted car?',
-        answer: 'Yes, if you do not have a Florida license plate registered in your name to transfer.'
+        answer: 'Yes, if you do not have a Florida license plate registered in your name to transfer, unless the car comes from an immediate family member who lives in the same household (s. 320.072, F.S.).'
       }
     ],
     sources: [FL_SOURCES.giftFaq, FL_SOURCES.privateSale, FL_SOURCES.fees, FL_SOURCES.registrations]
