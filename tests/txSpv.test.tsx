@@ -148,6 +148,19 @@ describe('Texas SPV in the calculator UI', () => {
     expect(container.querySelector('#presumptive-value-applied')).toBeNull();
   });
 
+  it('shows no generic book value notice on Texas; Connecticut and New Mexico keep it', () => {
+    const textFor = (rule: StateRule) => {
+      const { container } = render(<Calculator initialRule={rule} />);
+      fireEvent.change(container.querySelector('#model-year-input')!, { target: { value: '2024' } });
+      const text = container.textContent ?? '';
+      cleanup();
+      return text;
+    };
+    expect(calc(10000, { vehicleYear: 2024 }).bookValueApplies).toBe(false);
+    expect(textFor(tx)).not.toMatch(/Book value assessment rule|notarized bill of sale/);
+    for (const key of ['connecticut', 'new-mexico']) expect(textFor(rules[key] as StateRule)).toContain('Book value assessment rule');
+  });
+
   it('a share link restores SPV, and the share button includes it', async () => {
     currentSearchParams = new URLSearchParams('price=10000&spv=15000');
     const { container, getByRole } = render(<Calculator initialRule={tx} />);

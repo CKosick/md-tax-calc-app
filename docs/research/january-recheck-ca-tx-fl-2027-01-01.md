@@ -21,6 +21,8 @@ What the sources say:
 
 The calculator takes the greater of the price or 80% of SPV (or the certified appraisal), then subtracts the trade-in. The note, disclaimer, trade-in FAQ, and private-sale guide state both conditions. The SPV and appraisal explanations show the value before the trade-in.
 
+**Book value notice removed from Texas (Cliff, January 2, 2027).** For cars 7 years old or newer, the page showed a generic notice that the tax may be on book value "unless accompanied by a verified or notarized bill of sale". That contradicts the SPV rule on the same page: only a certified appraisal rebuts the presumptive value. The SPV notice stays and covers it. The other states keep their notices.
+
 ## Open for a follow-up: Florida
 
 Florida stays at October 2026 until two things are read: the FLHSMV fee and guide pages, and the December 8, 2026 text of Rule 12A-1.007.
