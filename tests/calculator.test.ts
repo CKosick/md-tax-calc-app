@@ -193,10 +193,11 @@ describe('Phase 2 Mid-Atlantic 5-State Worked Acceptance Tests', () => {
     expect(vaWithTrade.tradeInIgnored).toBe(true);
     expect(vaWithTrade.exciseTax).toBe(622.50);
 
-    // 4. Pennsylvania does NOT allow trade-in deduction on private sales
+    // 4. Pennsylvania deducts a trade-in made in the same transaction (61 Pa. Code 31.44)
     const paWithTrade = calculateVehicleCosts(paRule, { ...tradeInput, state: 'pennsylvania' }, 2026);
-    expect(paWithTrade.tradeInIgnored).toBe(true);
-    expect(paWithTrade.exciseTax).toBe(900.00);
+    expect(paWithTrade.tradeInIgnored).toBe(false);
+    expect(paWithTrade.tradeInDeducted).toBe(5000);
+    expect(paWithTrade.exciseTax).toBe(600.00);
 
     // 5. DC assesses NADA FMV, ignoring trade-in
     const dcWithTrade = calculateVehicleCosts(dcRule, { ...tradeInput, state: 'district-of-columbia' }, 2026);

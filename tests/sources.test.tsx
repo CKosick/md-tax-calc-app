@@ -26,7 +26,7 @@ describe('Per-state last verified dates', () => {
     for (const [key, rule] of Object.entries(rules)) {
       expect(rule.lastVerified).toMatch(/^(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}$/);
       const november = ['colorado', 'alabama', 'kentucky', 'oregon', 'nevada', 'iowa', 'kansas', 'mississippi', 'new-mexico', 'nebraska', 'idaho', 'west-virginia', 'hawaii', 'rhode-island', 'new-hampshire', 'maine', 'montana', 'delaware', 'south-dakota', 'north-dakota', 'alaska', 'district-of-columbia', 'wyoming'];
-      const january2027 = ['washington', 'missouri', 'utah', 'maryland', 'virginia'];
+      const january2027 = ['washington', 'missouri', 'utah', 'maryland', 'virginia', 'pennsylvania'];
       expect(rule.lastVerified).toBe(january2027.includes(key) ? 'January 2027' : november.includes(key) ? 'November 2026' : reverified.includes(key) ? 'October 2026' : 'September 2026');
     }
   });

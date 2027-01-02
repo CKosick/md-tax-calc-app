@@ -171,7 +171,7 @@ describe('State Rules Schema & Config Validation', () => {
     expect(pa.exciseTaxRate).toBe(0.06);
     expect(pa.titleFee).toBe(72); // PennDOT Form MV-70S
     expect(pa.lienFilingFee).toBe(36);
-    expect(pa.tradeInDeductible).toBe(false);
+    expect(pa.tradeInDeductible).toBe(true); // same-transaction trade-in, 61 Pa. Code 31.44
 
     const de = allRules.delaware;
     expect(de.label).toBe('Delaware');

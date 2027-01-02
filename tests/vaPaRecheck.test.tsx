@@ -75,7 +75,18 @@ describe('Virginia re-check (January 2027)', () => {
   });
 });
 
-describe('Pennsylvania re-check (October 2026, road user charge January 2027)', () => {
+describe('Pennsylvania re-check (January 2027)', () => {
+  it('deducts a same-transaction trade-in, at every local rate, and says so on the page', () => {
+    const b = calc(pa, { tradeInValue: 5000 });
+    expect(b.tradeInDeducted).toBe(5000);
+    expect(b.combinedTaxMin).toBe(600);
+    expect(b.combinedTaxMax).toBe(800);
+    expect(calc(pa, { tradeInValue: 5000, localityId: 'philadelphia' }).exciseTax).toBe(800);
+    const { container } = render(<Calculator initialRule={pa} />);
+    expect(container.textContent).toContain('in the same transaction as the sale');
+    expect(JSON.stringify([pa.tradeInNote, pa.disclaimers, pa.faqs])).not.toMatch(/dealership|do not get trade-in/);
+  });
+
   it('adds the 2027 road user charge: $259 electric, $65 plug-in hybrid, twice that for two years, none for a motorcycle', () => {
     expect(calc(pa, { fuelType: 'ev', registrationTerm: 1 }).evSurcharge).toBe(259);
     expect(calc(pa, { fuelType: 'ev', registrationTerm: 2 }).evSurcharge).toBe(518);
@@ -109,8 +120,7 @@ describe('Pennsylvania re-check (October 2026, road user charge January 2027)', 
 describe('Virginia and Pennsylvania sources and dates', () => {
   it('carry their verified dates, with working sources and nothing hidden or homepage-only', () => {
     for (const rule of [va, pa]) {
-      // Pennsylvania keeps October until the trade-in ruling
-      expect(rule.lastVerified).toBe(rule === va ? 'January 2027' : 'October 2026');
+      expect(rule.lastVerified).toBe('January 2027');
       expect(getVisibleSources(rule).map((s) => s.url)).toEqual(rule.sources);
     }
     const listed = [...(sourceLinkStatus.hidden as { state: string; url: string; finding: string }[]), ...sourceLinkStatus.homepageOnly].map((e) => e.state);

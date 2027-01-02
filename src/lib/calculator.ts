@@ -93,7 +93,7 @@ export function calculateVehicleCosts(
     }
   }
 
-  // Some states (e.g. Delaware) allow trade-in credit; others (Maryland, Virginia, Pennsylvania, DC, Illinois) tax the full price
+  // Some states (e.g. Delaware, Pennsylvania) allow trade-in credit; others (Maryland, Virginia, DC, Illinois) tax the full price
   const taxableBase = rule.tradeInDeductible
     ? Math.max(0, assessedValue - tradeIn)
     : assessedValue;
