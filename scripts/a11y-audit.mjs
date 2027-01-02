@@ -38,10 +38,9 @@
  * In Git Bash on Windows, set MSYS_NO_PATHCONV=1 when passing --page, or the shell rewrites
  * "/calculator/..." into a Windows path. PowerShell, cmd, macOS, and Linux shells are unaffected.
  */
-import { spawn } from 'node:child_process';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
+import { launchBrowser } from './launch-browser.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
@@ -140,20 +139,13 @@ function measure() {
 }
 
 const browser = findBrowser();
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'cartaxhub-a11y-'));
-const port = 9300 + Math.floor(Math.random() * 600);
-// --no-sandbox: Chrome refuses to start as root (containers, CI) without it; it only loads our own pages
-const proc = spawn(browser, ['--headless=new', '--no-sandbox', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', '--disable-gpu', 'about:blank'], { stdio: 'ignore' });
+let closeBrowser = () => {};
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const done = (code) => { try { proc.kill(); } catch {} try { fs.rmSync(profile, { recursive: true, force: true }); } catch {} process.exit(code); };
+const done = (code) => { closeBrowser(); process.exit(code); };
 
 try {
-  let target;
-  for (let i = 0; i < 75 && !target; i++) {
-    try { target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === 'page'); } catch {}
-    if (!target) await sleep(200);
-  }
-  if (!target) throw new Error(`The browser did not open its debugging port (${browser}).`);
+  const { target, close } = await launchBrowser(browser);
+  closeBrowser = close;
   const ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((resolve, reject) => { ws.addEventListener('open', resolve); ws.addEventListener('error', reject); });
   let id = 0; const pending = new Map(); const events = [];
