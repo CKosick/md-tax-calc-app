@@ -227,7 +227,7 @@
     "titleFee": 72,
     "lienFilingFee": 36,
     "tradeInDeductible": true,
-    "tradeInNote": "A trade-in lowers the taxable price on a private sale when the seller takes your vehicle in the same transaction as the sale (61 Pa. Code 31.44). Selling your old car separately does not count, even if the money goes toward this one.",
+    "tradeInNote": "A trade-in lowers the taxable price on a private sale when the seller takes your vehicle in the same transaction as the sale (61 Pa. Code 31.44). The vehicle you trade in must be registered in your name. Selling your old car separately does not count, even if the money goes toward this one.",
     "registration": {
       "terms": [
         1,
@@ -281,7 +281,7 @@
       },
       {
         "question": "Does a trade-in reduce sales tax on private sales in Pennsylvania?",
-        "answer": "Yes, if the trade happens in the same transaction as the sale. When the seller takes your vehicle as a trade-in, tax is charged on the difference between the price and the trade-in value (61 Pa. Code 31.44). Selling your old car separately does not count, even if you put the money toward the new one."
+        "answer": "Yes, if the trade happens in the same transaction as the sale. When the seller takes your vehicle as a trade-in, tax is charged on the difference between the price and the trade-in value (61 Pa. Code 31.44). The vehicle you trade in must be registered in your name. Selling your old car separately does not count, even if you put the money toward the new one."
       },
       {
         "question": "How much is vehicle registration in Pennsylvania?",

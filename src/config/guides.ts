@@ -1214,7 +1214,7 @@ export const GUIDES: Guide[] = [
           '6% statewide, 7% for Allegheny County residents, and 8% for City of Philadelphia residents.',
           'The tax is on the purchase price or the current market value of the vehicle.',
           'If the car sells far below its fair market value, the agent completes Form MV-3 (Verification of Fair Market Value), and the Department of Revenue may review sales between family members priced well below fair market value.',
-          'If the seller takes your vehicle as a trade-in in the same transaction as the sale, tax is charged on the difference (61 Pa. Code 31.44). Selling your old car separately does not count.'
+          'If the seller takes your vehicle as a trade-in in the same transaction as the sale, tax is charged on the difference (61 Pa. Code 31.44). The vehicle you trade in must be registered in your name. Selling your old car separately does not count.'
         ]
       }
     ],
