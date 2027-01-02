@@ -93,7 +93,7 @@
         "answer": "The MVA’s private-sale guidance does not set a separate filing deadline, but you cannot drive the car on the seller’s plates and you must title and register it before driving. The safety inspection certificate is valid for 90 days, and a 30-day temporary registration is available so you can drive the car to an inspection station."
       }
     ],
-    "lastVerified": "October 2026",
+    "lastVerified": "January 2027",
     "sources": [
       "https://mva.maryland.gov/title-registration/fees-payment-options/excise-tax",
       "https://mva.maryland.gov/title-registration/fees-payment-options"
@@ -149,9 +149,9 @@
       "Estimates only, not tax or legal advice. Verify with the Virginia DMV.",
       "Virginia taxes the gross sales price. Trade-ins do not reduce the Motor Vehicle Sales and Use Tax.",
       "Vehicles under 5 model years old need Form SUT-1A if the sale price is not within $1,500 of the NADA trade-in value.",
-      "A Highway Use Fee may apply in addition to registration. The calculator includes it only for electric vehicles.",
+      "A Highway Use Fee may apply in addition to registration. The calculator includes it only for electric vehicles, at $135.63 a year through June 30, 2027.",
       "Your county, city, or town can also levy a personal property tax on the vehicle (Va. Code 58.1-3506). It is not included. Ask the commissioner of the revenue where the vehicle is kept.",
-      "A 2-year registration is $2 less in person or by mail and $3 less online.",
+      "A 2-year registration is $2 less in person or by mail and $3 less online. Registration costs $2 more for a vehicle kept in a Northern Virginia emissions locality, which is not included.",
       "Virginia’s highway use fee does not apply to motorcycles (Va. Code 46.2-772), so the estimate does not add it."
     ],
     "faqs": [
@@ -184,14 +184,15 @@
         "answer": "Virginia law (Code of Virginia § 46.2-630) requires the buyer to send the signed title to the DMV with an application for title and registration within 30 days."
       }
     ],
-    "lastVerified": "October 2026",
+    "lastVerified": "January 2027",
     "sources": [
       "https://www.dmv.virginia.gov/vehicles/taxes-fees/sut",
       "https://www.dmv.virginia.gov/sites/default/files/forms/dmv201.pdf",
       "https://www.dmv.virginia.gov/vehicles/registration",
       "https://www.dmv.virginia.gov/vehicles/buy-sell",
       "https://law.lis.virginia.gov/vacode/title58.1/chapter35/section58.1-3506/",
-      "https://law.lis.virginia.gov/vacode/title46.2/chapter6/section46.2-772/"
+      "https://law.lis.virginia.gov/vacode/title46.2/chapter6/section46.2-772/",
+      "https://www.dmv.virginia.gov/sites/default/files/documents/HUF-fee-chart.pdf"
     ]
   },
   "pennsylvania": {
@@ -244,6 +245,16 @@
       "motorcycle": {
         "1": 25,
         "2": 50
+      },
+      "evSurchargeAnnual": 259,
+      "phevSurchargeAnnual": 65,
+      "motorcycleFuelFees": {
+        "ev": {
+          "outcome": "excluded"
+        },
+        "phev": {
+          "outcome": "excluded"
+        }
       }
     },
     "notes": [
@@ -255,7 +266,8 @@
       "Estimates only, not tax or legal advice. Verify with PennDOT.",
       "Pennsylvania sales tax is 6% statewide (7% in Allegheny County, 8% in the City of Philadelphia).",
       "Private vehicle purchases do not get trade-in tax credits. Tax is owed on the full purchase price or current market value.",
-      "Participating counties add a $5 annual fee for local use, collected with registration. It is not included here."
+      "Participating counties add a $5 annual fee for local use, collected with registration. It is not included here.",
+      "Pennsylvania’s 2027 road user charge is $259 a year for an electric vehicle and $65 for a plug-in hybrid, due with registration (75 Pa.C.S. 9024). Motorcycles and vehicles of model year 1990 or older do not pay it."
     ],
     "faqs": [
       {
@@ -272,7 +284,7 @@
       },
       {
         "question": "How much is vehicle registration in Pennsylvania?",
-        "answer": "Passenger vehicle registration is $48.00 for one year or $96.00 for two years. Motorcycles are $25.00 for one year or $50.00 for two. Participating counties also charge a $5 annual fee for local use, collected with registration."
+        "answer": "Passenger vehicle registration is $48.00 for one year or $96.00 for two years. Motorcycles are $25.00 for one year or $50.00 for two. Participating counties also charge a $5 annual fee for local use, collected with registration. In 2027 an electric vehicle also pays a road user charge of $259 a year and a plug-in hybrid pays $65, doubled for a two-year registration. You can pay it at once or in installments."
       },
       {
         "question": "Do I pay Pennsylvania vehicle tax if I buy a car from an out-of-state private seller?",
@@ -292,7 +304,8 @@
       "https://www.pa.gov/content/dam/copapwp-pagov/en/penndot/documents/public/dvspubsforms/bmv/bmv-forms/mv-70s.pdf",
       "https://www.pa.gov/agencies/dmv/vehicle-services/title-and-registration/buying-or-selling-a-vehicle",
       "https://www.pa.gov/content/dam/copapwp-pagov/en/penndot/documents/public/dvspubsforms/bmv/bmv-fact-sheets/fs-buysell.pdf",
-      "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/sales-use-and-hotel-occupancy-tax"
+      "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/sales-use-and-hotel-occupancy-tax",
+      "https://www.pa.gov/agencies/dmv/vehicle-services/road-user-charge"
     ]
   },
   "delaware": {

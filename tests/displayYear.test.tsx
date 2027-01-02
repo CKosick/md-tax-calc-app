@@ -62,7 +62,7 @@ describe('Displayed year follows lastVerified', () => {
 describe('Pages take the year from the data', () => {
   it('state page titles: a 2027 state shows 2027, a 2026 state shows 2026', async () => {
     vi.doMock('@/config/stateRules.json', () => ({
-      default: withVerified({ maryland: 'January 2027' })
+      default: withVerified({ maryland: 'January 2027', virginia: 'December 2026' })
     }));
     const { generateMetadata } = await import('../src/app/calculator/[slug]/page');
     const md = await generateMetadata({ params: Promise.resolve({ slug: 'maryland-private-sale-tax-calculator' }) });

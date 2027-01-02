@@ -31,7 +31,7 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-describe('Virginia re-check (October 2026)', () => {
+describe('Virginia re-check (January 2027)', () => {
   it('keeps the verified rate, minimum, title, lien, registration, and 2-year amounts', () => {
     expect(va.exciseTaxRate).toBe(0.0415);
     expect(va.minExciseTax).toBe(75);
@@ -75,7 +75,17 @@ describe('Virginia re-check (October 2026)', () => {
   });
 });
 
-describe('Pennsylvania re-check (October 2026)', () => {
+describe('Pennsylvania re-check (October 2026, road user charge January 2027)', () => {
+  it('adds the 2027 road user charge: $259 electric, $65 plug-in hybrid, twice that for two years, none for a motorcycle', () => {
+    expect(calc(pa, { fuelType: 'ev', registrationTerm: 1 }).evSurcharge).toBe(259);
+    expect(calc(pa, { fuelType: 'ev', registrationTerm: 2 }).evSurcharge).toBe(518);
+    expect(calc(pa, { fuelType: 'phev', registrationTerm: 1 }).evSurcharge).toBe(65);
+    expect(calc(pa, { fuelType: 'phev', registrationTerm: 2 }).evSurcharge).toBe(130);
+    expect(calc(pa, { fuelType: 'ev', vehicleType: 'motorcycle' }).evSurcharge).toBe(0);
+    expect(calc(pa, { fuelType: 'phev', vehicleType: 'motorcycle' }).evSurcharge).toBe(0);
+    expect(calc(pa).evSurcharge).toBe(0);
+  });
+
   it('keeps the verified rate, title, lien, and registration amounts', () => {
     expect(pa.exciseTaxRate).toBe(0.06);
     expect(pa.titleFee).toBe(72);
@@ -97,9 +107,10 @@ describe('Pennsylvania re-check (October 2026)', () => {
 });
 
 describe('Virginia and Pennsylvania sources and dates', () => {
-  it('are verified October 2026 with working sources and nothing hidden or homepage-only', () => {
+  it('carry their verified dates, with working sources and nothing hidden or homepage-only', () => {
     for (const rule of [va, pa]) {
-      expect(rule.lastVerified).toBe('October 2026');
+      // Pennsylvania keeps October until the trade-in ruling
+      expect(rule.lastVerified).toBe(rule === va ? 'January 2027' : 'October 2026');
       expect(getVisibleSources(rule).map((s) => s.url)).toEqual(rule.sources);
     }
     const listed = [...(sourceLinkStatus.hidden as { state: string; url: string; finding: string }[]), ...sourceLinkStatus.homepageOnly].map((e) => e.state);

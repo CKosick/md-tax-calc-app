@@ -152,5 +152,26 @@
     "staleOn": "2027-04-01",
     "contains": "4% to 7%",
     "alsoCheck": "localTaxMinRate, localTaxMaxRate, and the Wyoming private-sale guide"
+  },
+  {
+    "state": "maryland",
+    "figure": "Electric $125 and plug-in hybrid $100 yearly surcharges (Transp. 13-956: adjusted for inflation each year by the MVA; still $125 and $100 on January 1, 2027)",
+    "staleOn": "2027-07-01",
+    "contains": "$125/year surcharge",
+    "alsoCheck": "phevSurchargeAnnual and the registration fees"
+  },
+  {
+    "state": "virginia",
+    "figure": "Electric vehicle highway use fee $135.63 (DMV chart valid July 1, 2026 through June 30, 2027)",
+    "staleOn": "2027-07-01",
+    "contains": "$135.63",
+    "alsoCheck": "evSurchargeAnnual and the HUF chart link"
+  },
+  {
+    "state": "pennsylvania",
+    "figure": "2027 road user charge: $259 electric, $65 plug-in hybrid (75 Pa.C.S. 9024; reset every January 1 for inflation)",
+    "staleOn": "2028-01-01",
+    "contains": "$259 a year",
+    "alsoCheck": "evSurchargeAnnual, phevSurchargeAnnual, and the Pennsylvania guides"
   }
 ]

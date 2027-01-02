@@ -182,8 +182,8 @@ describe('CarTaxHub UI Pass Acceptance Tests', () => {
         <CostSummaryCard breakdown={breakdown} rule={mdRule} purchasePrice={15000} />
       );
 
-      // Maryland was re-verified against current MVA pages in October 2026
-      expect(screen.getByText('Maryland rates last verified: October 2026')).toBeDefined();
+      // Maryland was re-verified against current MVA pages in January 2027
+      expect(screen.getByText('Maryland rates last verified: January 2027')).toBeDefined();
       const sourceLink = screen.getByRole('link', { name: /mva\.maryland\.gov: excise tax/i });
       expect(sourceLink.getAttribute('href')).toBe('https://mva.maryland.gov/title-registration/fees-payment-options/excise-tax');
       expect(sourceLink.getAttribute('target')).toBe('_blank');

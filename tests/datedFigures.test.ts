@@ -23,7 +23,7 @@ describe('Dated figures', () => {
     expect(staleFigures(new Date('2026-12-31T12:00:00Z'))).toEqual([]);
     expect(staleFigures(new Date('2027-01-31T12:00:00Z'))).toEqual([]);
     expect(staleFigures(new Date('2027-02-01T12:00:00Z')).map((f) => f.state)).toEqual(['kentucky', 'kentucky']);
-    expect(staleFigures(new Date('2027-07-01T12:00:00Z')).map((f) => f.state)).toEqual(['washington', 'missouri', 'colorado', 'colorado', 'washington', 'georgia', 'kentucky', 'alabama', 'alabama', 'oregon', 'kentucky', 'minnesota', 'oregon', 'kansas', 'nebraska', 'wyoming']);
+    expect(staleFigures(new Date('2027-07-01T12:00:00Z')).map((f) => f.state)).toEqual(['washington', 'missouri', 'colorado', 'colorado', 'washington', 'georgia', 'kentucky', 'alabama', 'alabama', 'oregon', 'kentucky', 'minnesota', 'oregon', 'kansas', 'nebraska', 'wyoming', 'maryland', 'virginia']);
     expect(staleFigures(new Date('2028-01-01T12:00:00Z'))).toHaveLength(DATED_FIGURES.length);
   });
 

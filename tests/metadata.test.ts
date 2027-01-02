@@ -41,7 +41,7 @@ describe('Metadata, SEO, Sitemap & Robots Validation', () => {
       params: Promise.resolve({ slug: 'maryland-private-sale-tax-calculator' })
     });
 
-    expect(meta.title).toBe('Maryland Car Tax Calculator (2026)');
+    expect(meta.title).toBe('Maryland Car Tax Calculator (2027)');
     expect(meta.description).toContain('6.5% sales/use tax');
     expect(meta.description).toContain('$200.00 title fee');
     expect(meta.alternates?.canonical).toBe('/calculator/maryland-private-sale-tax-calculator');
