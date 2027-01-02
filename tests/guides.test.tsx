@@ -89,8 +89,8 @@ const GUIDE_STATES = {
   'district-of-columbia': { label: 'District of Columbia', agency: 'DC DMV', hosts: ['dmv.dc.gov'] },
   wyoming: { label: 'Wyoming', agency: 'Wyoming county clerks and treasurers', hosts: ['www.dot.state.wy.us', 'www.laramiecountywy.gov', 'excise-tax-div.wyo.gov', 'www.wyoleg.gov'] }
 } as const;
-// Washington's, Missouri's, Utah's, Maryland's, Virginia's, Pennsylvania's, California's and Texas's guides were re-checked in January 2027; those re-checked in November 2026 carry that date; the rest October 2026
-const guideDate = (stateKey: string) => ['washington', 'missouri', 'utah', 'maryland', 'virginia', 'pennsylvania', 'california', 'texas'].includes(stateKey) ? 'January 2027' : (['alabama', 'kentucky', 'oregon', 'nevada', 'iowa', 'kansas', 'mississippi', 'new-mexico', 'nebraska', 'idaho', 'west-virginia', 'hawaii', 'new-hampshire', 'maine', 'rhode-island', 'montana', 'delaware', 'south-dakota', 'north-dakota', 'alaska', 'district-of-columbia', 'wyoming'].includes(stateKey) ? 'November 2026' : 'October 2026');
+// Washington's, Missouri's, Utah's, Maryland's, Virginia's, Pennsylvania's, California's, Texas's, New York's, Illinois's and Ohio's guides were re-checked in January 2027; those re-checked in November 2026 carry that date; the rest October 2026
+const guideDate = (stateKey: string) => ['washington', 'missouri', 'utah', 'maryland', 'virginia', 'pennsylvania', 'california', 'texas', 'new-york', 'illinois', 'ohio'].includes(stateKey) ? 'January 2027' : (['alabama', 'kentucky', 'oregon', 'nevada', 'iowa', 'kansas', 'mississippi', 'new-mexico', 'nebraska', 'idaho', 'west-virginia', 'hawaii', 'new-hampshire', 'maine', 'rhode-island', 'montana', 'delaware', 'south-dakota', 'north-dakota', 'alaska', 'district-of-columbia', 'wyoming'].includes(stateKey) ? 'November 2026' : 'October 2026');
 const topics = (state: string) => [
   `how-to-title-a-private-car-sale-in-${state}`,
   `how-to-gift-a-car-in-${state}`,
@@ -225,13 +225,13 @@ describe('Batch 4 guides (New York, Illinois, Ohio)', () => {
   const text = (slug: string) => allStrings(GUIDES.find((g) => g.slug === slug)).join(' ');
   it('keeps the verified New York, Illinois, and Ohio key facts', () => {
     const [nySale, nyGift, nyMove] = topics('new-york').map(text);
-    for (const fact of ['DTF-802', 'MV-82', '7% to 8.875%', '$50', '$56.50', '$25 for plates', '10 days', '180 days']) expect(nySale).toContain(fact);
+    for (const fact of ['DTF-802', 'MV-82', '7% to 8.875%', '$50', '$56.50', '$25 for plates', '10 days', '180 days', 'The lender cannot charge it to you', 'section 6']) expect(nySale).toContain(fact);
     for (const fact of ['$0', 'section 6', 'stepparent', 'stepchild']) expect(nyGift).toContain(fact);
     for (const fact of ['30 days', 'DTF-803', 'DTF-804', 'Photocopies are not accepted']) expect(nyMove).toContain(fact);
 
     const [ilSale, ilGift, ilMove] = topics('illinois').map(text);
     for (const fact of ['RUT-50', '$465', '$850', '$10,100', 'flat $25', '30 days', '$165', '$151', 'VSD-190', 'Cook County']) expect(ilSale).toContain(fact);
-    for (const fact of ['$15', 'civil union partner', 'fair market value', 'adopted']) expect(ilGift).toContain(fact);
+    for (const fact of ['$15', 'civil union partner', 'fair market value', 'adopted', 'Cook County residents add $25']) expect(ilGift).toContain(fact);
     for (const fact of ['30 days', '3 months', 'RUT-25', '$41']) expect(ilMove).toContain(fact);
 
     const [ohSale, ohGift, ohMove] = topics('ohio').map(text);

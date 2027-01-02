@@ -120,19 +120,21 @@ const NY_SOURCES = {
   fees: { label: 'NYS DMV: Passenger Vehicle Registration Fees, Use Taxes and Supplemental Fees', url: 'https://dmv.ny.gov/registration/passenger-vehicle-registration-fees-use-taxes-and-supplemental-fees' },
   salesTax: { label: 'NYS DMV: Sales Tax Information', url: 'https://dmv.ny.gov/registration/sales-tax-information' },
   outOfState: { label: 'NYS DMV: Register an Out-of-State Vehicle', url: 'https://dmv.ny.gov/registration/register-an-out-of-state-vehicle' },
+  lien: { label: 'NYS DMV: Add or Remove a Lienholder', url: 'https://dmv.ny.gov/titles/add-or-remove-a-lienholder' },
   rates: { label: 'NYS Tax Department: Publication 718, Sales and Use Tax Rates by Jurisdiction', url: 'https://www.tax.ny.gov/pdf/publications/sales/pub718.pdf' }
 };
 
 const IL_SOURCES = {
   rut50: { label: 'Illinois Department of Revenue: Form RUT-50 Instructions', url: 'https://tax.illinois.gov/forms/sales/vehicleusetax/rut-50-instructions.html' },
   rut5: { label: 'Illinois Department of Revenue: Private Party Vehicle Tax Chart (RUT-5)', url: 'https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/sales/documents/vehicleusetax/rut-5.pdf' },
+  rut6: { label: 'Illinois Department of Revenue: Form RUT-50 Reference Guide (RUT-6)', url: 'https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/sales/documents/vehicleusetax/rut-6.pdf' },
   fees: { label: 'Illinois SOS: Fees', url: 'https://www.ilsos.gov/departments/vehicles/basicfees.html' },
   newResident: { label: 'Illinois SOS: Vehicle Titles and License Plates for New Illinois Residents', url: 'https://www.ilsos.gov/services/newresidents/vehicle-titles-and-license-plates-for-new-illinois-residents.html' }
 };
 
 const OH_SOURCES = {
   salesTax: { label: 'Ohio Department of Taxation: Sales Tax for Motor Vehicles', url: 'https://tax.ohio.gov/business/sales-and-use-tax/motor-vehicles' },
-  rates: { label: 'Ohio Department of Taxation: Sales and Use Tax Rates by County, October to December 2026', url: 'https://tax.ohio.gov/business/sales-and-use-tax/rate-tables/by-county-q4-2026' },
+  rates: { label: 'Ohio Department of Taxation: Sales and Use Tax Rates by County, October to December 2026 (no changes January 1, 2027)', url: 'https://tax.ohio.gov/business/sales-and-use-tax/rate-tables/by-county-q4-2026' },
   fees: { label: 'Ohio BMV: Documents and Fees', url: 'https://bmv.ohio.gov/doc-fees.aspx' },
   titles: { label: 'Ohio BMV: Vehicle Titles', url: 'https://bmv.ohio.gov/titles-new.aspx' },
   newResident: { label: 'Ohio BMV: New Ohio Residents', url: 'https://www.bmv.ohio.gov/new-to-ohio.aspx' },
@@ -2204,7 +2206,7 @@ export const GUIDES: Guide[] = [
       'When you buy a car from a private seller in New York, you register and title it at a DMV office and pay the sales tax there.',
       'Here is the order to do it in, what it costs, and what to bring.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'NYS DMV and NYS Tax Department',
     steps: [
       {
@@ -2221,14 +2223,16 @@ export const GUIDES: Guide[] = [
       {
         title: 'Complete the forms',
         body: [
-          'Fill out the Vehicle Registration/Title Application (MV-82) and the Statement of Transaction (DTF-802), which reports the price for sales tax.'
+          'Fill out the Vehicle Registration/Title Application (MV-82) and the Statement of Transaction (DTF-802), which reports the price for sales tax. If you trade a vehicle or other property as part of the deal, its value counts toward the price.',
+          'If the price is below fair market value, the seller completes section 6 of the DTF-802, unless the seller is your spouse, parent, child, stepparent, or stepchild.'
         ]
       },
       {
         title: 'Register at a DMV office and pay',
         body: [
           'Sales tax is 4% state tax plus local tax, 7% to 8.875% in total at the rate where you live (8.875% in New York City).',
-          'The title certificate is $50. Registration is a 2-year fee by the vehicle’s weight (for example, $56.50 for 3,451 to 3,550 lbs), plus $25 for plates, any county or New York City vehicle use tax, and a $50 supplemental fee in the 12 commuter district counties.'
+          'The title certificate is $50. Registration is a 2-year fee by the vehicle’s weight (for example, $56.50 for 3,451 to 3,550 lbs), plus $25 for plates, any county or New York City vehicle use tax, and a $50 supplemental fee in the 12 commuter district counties.',
+          'If you finance the car, your lender files the lien and pays the $5 recording fee. The lender cannot charge it to you.'
         ]
       },
       {
@@ -2275,7 +2279,7 @@ export const GUIDES: Guide[] = [
         answer: 'By the vehicle’s weight. The fee covers 2 years, for example $56.50 for 3,451 to 3,550 lbs and $140 for 6,951 lbs or more.'
       }
     ],
-    sources: [NY_SOURCES.transfer, NY_SOURCES.register, NY_SOURCES.fees, NY_SOURCES.salesTax, NY_SOURCES.rates]
+    sources: [NY_SOURCES.transfer, NY_SOURCES.register, NY_SOURCES.fees, NY_SOURCES.salesTax, NY_SOURCES.lien, NY_SOURCES.rates]
   },
   {
     slug: 'how-to-gift-a-car-in-new-york',
@@ -2290,7 +2294,7 @@ export const GUIDES: Guide[] = [
       'New York does not charge sales tax on a vehicle given as a gift, or bought from your spouse, parent, child, stepparent, or stepchild. You claim the exemption on Form DTF-802.',
       'Here is how to transfer a gifted car.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'NYS DMV and NYS Tax Department',
     steps: [
       {
@@ -2365,7 +2369,7 @@ export const GUIDES: Guide[] = [
       'If you move to New York with a car from another state, you must register it here within 30 days of becoming a resident.',
       'Here is what to do and what to bring.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'NYS DMV and NYS Tax Department',
     steps: [
       {
@@ -2437,7 +2441,7 @@ export const GUIDES: Guide[] = [
       'Illinois taxes a car bought from a private seller with flat amounts on Form RUT-50, not a percentage of the price.',
       'Here is the order to do it in, what it costs, and what to bring.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'Illinois SOS and IDOR',
     steps: [
       {
@@ -2501,10 +2505,10 @@ export const GUIDES: Guide[] = [
       },
       {
         question: 'Do Chicago and Cook County charge extra?',
-        answer: 'Yes. Chicago adds $50 to $80 by vehicle age (none at 15 years or older), and Cook County adds $90 to $225.'
+        answer: 'Yes. Chicago adds $50 to $80 by vehicle age (none at 15 years or older), and Cook County adds $90 to $225. A Chicago address in Cook County owes both.'
       }
     ],
-    sources: [IL_SOURCES.rut50, IL_SOURCES.rut5, IL_SOURCES.fees]
+    sources: [IL_SOURCES.rut50, IL_SOURCES.rut5, IL_SOURCES.rut6, IL_SOURCES.fees]
   },
   {
     slug: 'how-to-gift-a-car-in-illinois',
@@ -2519,7 +2523,7 @@ export const GUIDES: Guide[] = [
       'Illinois still requires Form RUT-50 for a gifted car. Close family members pay $15; other gifts are taxed on the vehicle’s fair market value using the regular tables.',
       'Here is how to transfer a gifted car.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'Illinois SOS and IDOR',
     steps: [
       {
@@ -2529,7 +2533,8 @@ export const GUIDES: Guide[] = [
       {
         title: 'Check whether the $15 family rate applies',
         body: [
-          'A transfer from your spouse or civil union partner, parent, brother, sister, or child (including adopted children) is taxed $15 on Form RUT-50.'
+          'A transfer from your spouse or civil union partner, parent, brother, sister, or child (including adopted children) is taxed $15 on Form RUT-50.',
+          'Chicago residents add $15 (none for a vehicle 15 years or older), and Cook County residents add $25.'
         ]
       },
       {
@@ -2562,7 +2567,7 @@ export const GUIDES: Guide[] = [
       {
         question: 'Is a gifted car taxed in Illinois?',
         answer:
-          'Yes, but between close family it is only $15: spouse or civil union partner, parent, brother, sister, or child. Other gifts are taxed on fair market value using the RUT-50 tables.'
+          'Yes, but between close family the state tax is only $15: spouse or civil union partner, parent, brother, sister, or child. Chicago and Cook County add $15 and $25. Other gifts are taxed on fair market value using the RUT-50 tables.'
       },
       {
         question: 'Which form do I file for a gift?',
@@ -2573,7 +2578,7 @@ export const GUIDES: Guide[] = [
         answer: 'No. The $15 rate covers a spouse or civil union partner, parent, brother, sister, or child.'
       }
     ],
-    sources: [IL_SOURCES.rut50, IL_SOURCES.rut5, IL_SOURCES.fees]
+    sources: [IL_SOURCES.rut50, IL_SOURCES.rut5, IL_SOURCES.rut6, IL_SOURCES.fees]
   },
   {
     slug: 'titling-a-car-in-illinois-after-moving-from-another-state',
@@ -2588,7 +2593,7 @@ export const GUIDES: Guide[] = [
       'If you move to Illinois with a car registered in another state, you have 30 days to apply for an Illinois title and registration.',
       'Here is what to do and what to bring.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'Illinois SOS and IDOR',
     steps: [
       {
@@ -2660,7 +2665,7 @@ export const GUIDES: Guide[] = [
       'In Ohio, titles are issued by county clerk of courts title offices, not the BMV. You pay the sales tax there when the title is transferred, then register at a deputy registrar.',
       'Here is the order to do it in, what it costs, and what to bring.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'Ohio BMV and Ohio Department of Taxation',
     steps: [
       {
@@ -2742,7 +2747,7 @@ export const GUIDES: Guide[] = [
       'In Ohio, any payment for a vehicle is taxed, even between family members. A transfer with no tax due needs an exemption certificate at the title office.',
       'Here is how to transfer a car you are giving or receiving.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'Ohio BMV and Ohio Department of Taxation',
     steps: [
       {
@@ -2819,7 +2824,7 @@ export const GUIDES: Guide[] = [
       'If you move to Ohio with a car from another state, you have 30 days after establishing residency to transfer your title and registration.',
       'Here is what to do and what to bring.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'Ohio BMV and Ohio Department of Taxation',
     steps: [
       {
