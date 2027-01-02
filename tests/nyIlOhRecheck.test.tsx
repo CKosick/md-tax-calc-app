@@ -136,10 +136,38 @@ describe('Ohio re-check', () => {
   });
 });
 
-describe('Batch 4 states are verified for October 2026', () => {
-  it('no generic FAQs, no em dashes, October 2026', () => {
+describe('January 2027 re-check', () => {
+  it('New York: the lender pays the $5 lien fee, so a financed buyer owes nothing extra (VTL 2125(c))', () => {
+    expect(ny.lienFilingFee).toBe(0);
+    expect(calc(ny, { isFinanced: true }).totalFirstYearCost).toBe(calc(ny).totalFirstYearCost);
+    expect(JSON.stringify(ny.faqs)).toContain('the lender pays the $5 lien recording fee and cannot charge it to you');
+    const { container } = render(<Calculator initialRule={ny} />);
+    expect(container.textContent).toContain('No lien: paid in cash');
+    fireEvent.click([...container.querySelectorAll('button')].find((b) => b.textContent?.includes('Financed (lender)'))!);
+    expect(container.textContent).toContain('No separate lien fee for the buyer');
+    expect(container.textContent).not.toContain('No lien: paid in cash');
+  });
+
+  it('New York: a traded vehicle counts toward the taxable price (DTF-802 line 1c)', () => {
+    expect(ny.tradeInDeductible).toBe(false);
+    expect(JSON.stringify(ny.faqs)).toContain('its value counts toward the purchase price');
+  });
+
+  it('Illinois: the family rate carries its local amounts (RUT-6)', () => {
+    expect(il.localTaxNote).toContain('Chicago charges $15 (none at 15 years or older) and Cook County $25');
+    expect(JSON.stringify(il.faqs)).toContain('Cook County residents $25');
+  });
+
+  it('Ohio: rates are stated for January to March 2027', () => {
+    expect(oh.localTaxNote).toContain('(January to March 2027)');
+    expect(JSON.stringify(oh)).not.toContain('October to December 2026');
+  });
+});
+
+describe('Batch 4 states are verified for January 2027', () => {
+  it('no generic FAQs, no em dashes, January 2027', () => {
     for (const rule of [ny, il, oh]) {
-      expect(rule.lastVerified).toBe('October 2026');
+      expect(rule.lastVerified).toBe('January 2027');
       const text = JSON.stringify([rule.faqs, rule.notes, rule.disclaimers, rule.localTaxNote]);
       expect(text).not.toMatch(/vary significantly by state|vary by jurisdiction|reciprocal tax credit/i);
       expect(text).not.toContain('—');

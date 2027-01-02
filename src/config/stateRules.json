@@ -787,7 +787,7 @@
     "minExciseTax": null,
     "taxBase": "price",
     "titleFee": 50,
-    "lienFilingFee": 5,
+    "lienFilingFee": 0,
     "tradeInDeductible": false,
     "registration": {
       "terms": [
@@ -1033,13 +1033,13 @@
     "localTaxNote": "New York’s 4% state sales tax plus local tax gives combined rates from 7% to 8.875% (8.875% in New York City). The rate is set by where the buyer lives, and the DMV collects it when you register.",
     "notes": [
       "New York’s state sales tax is 4%; local tax brings the combined rate to between 7% and 8.875%.",
-      "The title certificate fee is $50. Recording a lien costs $5.",
+      "The title certificate fee is $50. The $5 lien recording fee is paid by the lender, who may not charge it to the owner (Vehicle and Traffic Law 2125(c)).",
       "Passenger registration is a 2-year fee set by the vehicle’s weight on the DMV fee chart."
     ],
     "disclaimers": [
       "Estimates only, not tax or legal advice. Verify with the NYS DMV or the NYS Department of Taxation and Finance.",
       "Sales tax is 4% state tax plus local tax (combined 7% to 8.875%) at the rate where the buyer lives, paid to the DMV with Form DTF-802.",
-      "Registration shown is the 2-year fee from the DMV weight chart. Also due on an original registration: $25 for plates. New York City and many counties add a vehicle use tax of $10 to $60 for 2 years, and the 12 counties of the Metropolitan Commuter Transportation District add a $50 supplemental fee for 2 years.",
+      "Registration shown is the 2-year fee from the DMV weight chart. Also due on an original registration: $25 for plates ($12.50 for a vehicle with one plate). New York City and many counties add a vehicle use tax of $10 to $60 for 2 years, and the 12 counties of the Metropolitan Commuter Transportation District add a $50 supplemental fee for 2 years.",
       "Motorcycle registration is $17.50 a year.",
       "Have the vehicle inspected within 10 days of registering. An inspection issued to the previous owner is not valid."
     ],
@@ -1050,11 +1050,11 @@
       },
       {
         "question": "How much is a title certificate in New York?",
-        "answer": "The title certificate fee is $50. If the vehicle is financed, recording the lien costs $5."
+        "answer": "The title certificate fee is $50. If the vehicle is financed, the lender pays the $5 lien recording fee and cannot charge it to you."
       },
       {
         "question": "Does New York allow trade-in credit for private car sales?",
-        "answer": "A private sale has no trade-in, so sales tax is figured on the full purchase price you report on Form DTF-802."
+        "answer": "No. If you trade a vehicle or other property as part of the deal, its value counts toward the purchase price you report on Form DTF-802, and sales tax is figured on the total."
       },
       {
         "question": "How often do you renew vehicle registration in New York?",
@@ -1073,11 +1073,12 @@
         "answer": "Register and title the vehicle at a DMV office before you drive it. Bring the signed title, a bill of sale, Form DTF-802, Form MV-82, and New York insurance, and register within 180 days of the effective date on your insurance card. Get an inspection within 10 days of registering. New residents must register within 30 days of moving to New York."
       }
     ],
-    "lastVerified": "October 2026",
+    "lastVerified": "January 2027",
     "sources": [
       "https://dmv.ny.gov/registration/passenger-vehicle-registration-fees-use-taxes-and-supplemental-fees",
       "https://dmv.ny.gov/registration/sales-tax-information",
       "https://dmv.ny.gov/titles/buy-sell-or-transfer-vehicle-ownership",
+      "https://dmv.ny.gov/titles/add-or-remove-a-lienholder",
       "https://www.tax.ny.gov/pdf/publications/sales/pub718.pdf"
     ],
     "localTaxMinRate": 0.03,
@@ -1199,7 +1200,7 @@
       ],
       "motorcycleFee": 25
     },
-    "localTaxNote": "Illinois taxes private-party purchases with the flat amounts on Form RUT-50: Table A by vehicle age under $15,000, Table B by price at $15,000 and up. Chicago and Cook County residents also owe local vehicle use taxes based on the vehicle’s age: Chicago $50 to $80 (none at 15 years or older), Cook County $90 to $225. For motorcycles, Chicago charges $15 and Cook County $90.",
+    "localTaxNote": "Illinois taxes private-party purchases with the flat amounts on Form RUT-50: Table A by vehicle age under $15,000, Table B by price at $15,000 and up. Chicago and Cook County residents also owe local vehicle use taxes based on the vehicle’s age: Chicago $50 to $80 (none at 15 years or older), Cook County $90 to $225. For motorcycles, Chicago charges $15 and Cook County $90. On a purchase or transfer that qualifies for the $15 family rate, Chicago charges $15 (none at 15 years or older) and Cook County $25.",
     "notes": [
       "Private-party vehicle purchases in Illinois are taxed on Form RUT-50, the Private Party Vehicle Use Tax.",
       "Under $15,000 the tax is a flat amount by vehicle age (Table A); at $15,000 and up it is a flat amount by price (Table B). Motorcycles pay a flat $25.",
@@ -1231,21 +1232,22 @@
       },
       {
         "question": "Do I pay Illinois vehicle tax if I buy a car from an out-of-state private seller?",
-        "answer": "Yes. If you buy from a private seller and bring the vehicle into Illinois, you file Form RUT-50 and pay the Illinois tax within 30 days of bringing it in, using the same tables."
+        "answer": "Yes. If you buy from a private seller and bring the vehicle into Illinois, you file Form RUT-50 and pay the Illinois tax within 30 days of bringing it in, using the same tables. Tax you paid to another state is credited only if you attach proof and it is separately stated."
       },
       {
         "question": "Is a vehicle transfer between family members taxable in Illinois?",
-        "answer": "A purchase from your spouse or civil union partner, parent, brother, sister, or child (including adopted children) is taxed $15 on Form RUT-50. A gift or transfer with no price is taxed on the vehicle’s fair market value using the regular tables."
+        "answer": "A purchase from your spouse or civil union partner, parent, brother, sister, or child (including adopted children) is taxed $15 on Form RUT-50. Chicago residents add $15 (none for a vehicle 15 years or older) and Cook County residents $25. Stepfamily, in-laws, grandparents, and grandchildren do not qualify. A gift or transfer with no price is taxed on the vehicle’s fair market value using the regular tables."
       },
       {
         "question": "How long do I have to title and register a private vehicle purchase in Illinois?",
         "answer": "File Form RUT-50 and pay the tax within 30 days of buying the vehicle, then apply for the title and registration with the Secretary of State. New residents have 30 days to title and register their vehicles in Illinois."
       }
     ],
-    "lastVerified": "October 2026",
+    "lastVerified": "January 2027",
     "sources": [
       "https://tax.illinois.gov/forms/sales/vehicleusetax/rut-50-instructions.html",
       "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/sales/documents/vehicleusetax/rut-5.pdf",
+      "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/sales/documents/vehicleusetax/rut-6.pdf",
       "https://www.ilsos.gov/departments/vehicles/basicfees.html",
       "https://www.ilsos.gov/services/newresidents/vehicle-titles-and-license-plates-for-new-illinois-residents.html"
     ]
@@ -1285,7 +1287,7 @@
         }
       }
     },
-    "localTaxNote": "Ohio’s 5.75% state rate plus county tax gives combined rates from 6.50% to 8.25% (October to December 2026). The rate is set by the county where the buyer lives, and the tax is paid to the county clerk of courts when the title is transferred.",
+    "localTaxNote": "Ohio’s 5.75% state rate plus county tax gives combined rates from 6.50% to 8.25% (January to March 2027). The rate is set by the county where the buyer lives, and the tax is paid to the county clerk of courts when the title is transferred.",
     "notes": [
       "Ohio’s state sales tax rate is 5.75%; county tax brings the combined rate to between 6.50% and 8.25%.",
       "The title fee is $18 ($23 in counties that add $5), and it covers noting a lien.",
@@ -1301,7 +1303,7 @@
     "faqs": [
       {
         "question": "What is the vehicle sales tax rate in Ohio for private sales?",
-        "answer": "Ohio’s state rate is 5.75%. County tax brings the combined rate to between 6.50% and 8.25% (October to December 2026). You pay the rate for the county where you live, to the clerk of courts when the title is transferred."
+        "answer": "Ohio’s state rate is 5.75%. County tax brings the combined rate to between 6.50% and 8.25% (January to March 2027). You pay the rate for the county where you live, to the clerk of courts when the title is transferred."
       },
       {
         "question": "How much does an Ohio vehicle title transfer cost?",
@@ -1328,9 +1330,10 @@
         "answer": "Transfer the title at a county clerk of courts title office within 30 days of the sale; a late application costs $5 more. The seller’s signature on the title must be notarized. New residents have 30 days after establishing residency to transfer their title and registration to Ohio."
       }
     ],
-    "lastVerified": "October 2026",
+    "lastVerified": "January 2027",
     "sources": [
       "https://tax.ohio.gov/business/sales-and-use-tax/motor-vehicles",
+      "https://tax.ohio.gov/business/sales-and-use-tax",
       "https://tax.ohio.gov/business/sales-and-use-tax/rate-tables/by-county-q4-2026",
       "https://bmv.ohio.gov/doc-fees.aspx",
       "https://bmv.ohio.gov/titles-new.aspx",

@@ -194,5 +194,33 @@
     "staleOn": "2028-01-01",
     "contains": "(Citrus and Collier have none)",
     "alsoCheck": "localTaxMaxRate, the DR-15DSS link, and the Florida guides"
+  },
+  {
+    "state": "ohio",
+    "figure": "County rates 6.50% to 8.25% combined, January to March 2027 (counties can change rates each calendar quarter)",
+    "staleOn": "2027-04-01",
+    "contains": "(January to March 2027)",
+    "alsoCheck": "localTaxMinRate, localTaxMaxRate, the rate table link, and the Ohio guides"
+  },
+  {
+    "state": "illinois",
+    "figure": "Private party vehicle use tax tables A and B (RUT-5 chart for 2027, in effect through December 31, 2027)",
+    "staleOn": "2028-01-01",
+    "contains": "from $465 for a vehicle up to 1 year old",
+    "alsoCheck": "flatTaxTable, the Chicago and Cook County amounts (RUT-6), and the Illinois guides"
+  },
+  {
+    "state": "new-york",
+    "figure": "Combined sales tax 7% to 8.875% (several additional local rates are set to expire on November 30, 2027 unless renewed, Publication 718-A)",
+    "staleOn": "2027-12-01",
+    "contains": "7% to 8.875%",
+    "alsoCheck": "localTaxMinRate, localTaxMaxRate, and the New York guides"
+  },
+  {
+    "state": "new-york",
+    "figure": "$50 title certificate fee (Vehicle and Traffic Law 2125 drops it to $5 on April 1, 2028 unless extended)",
+    "staleOn": "2028-04-01",
+    "contains": "title certificate fee is $50",
+    "alsoCheck": "titleFee and the New York guides"
   }
 ]
