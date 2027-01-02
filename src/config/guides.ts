@@ -88,6 +88,7 @@ const TX_SOURCES = {
   register: { label: 'TxDMV: Register Your Vehicle', url: 'https://www.txdmv.gov/motorists/register-your-vehicle' },
   newResident: { label: 'TxDMV: New to Texas', url: 'https://www.txdmv.gov/motorists/new-to-texas' },
   spv: { label: 'Texas Comptroller: Private-Party Purchases and Standard Presumptive Values', url: 'https://comptroller.texas.gov/taxes/motor-vehicle/private-party-spv.php' },
+  tradeIns: { label: 'Texas Comptroller: Motor Vehicle Tax Guide, Trade-Ins', url: 'https://comptroller.texas.gov/taxes/publications/96-254/trade-ins.php' },
   gift: { label: 'Texas Comptroller: Motor Vehicle Tax Guide, Gift Tax', url: 'https://comptroller.texas.gov/taxes/publications/96-254/gift.php' },
   family: { label: 'Texas Comptroller: Motor Vehicle Tax Guide, Family Transfers', url: 'https://comptroller.texas.gov/taxes/publications/96-254/family-transfers.php' },
   penalties: { label: 'TxDMV: Title penalties notice', url: 'https://www.txdmv.gov/sites/default/files/body-files/titlepenaltiespressrelease_4.pdf' }
@@ -1436,7 +1437,7 @@ export const GUIDES: Guide[] = [
       'When you buy a car from a private seller in Texas, you title it in your name at your county tax assessor-collector’s office.',
       'Here is the order to do it in, what it costs, and what to bring.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'TxDMV and Texas Comptroller',
     steps: [
       {
@@ -1484,7 +1485,7 @@ export const GUIDES: Guide[] = [
         items: [
           'The tax is 6.25% of the greater of the price you paid or 80% of the SPV on the day you title the car. Look up SPV with TxDMV’s calculator.',
           'If you paid less than 80% of SPV, a certified appraisal on Form 14-128 (Texas Used Motor Vehicle Certified Appraisal), obtained within 30 days of the purchase, can lower the taxable value, but not below the price.',
-          'Trade-in credit does not apply to private-party sales.'
+          'A trade-in lowers the taxable value only when it is part of the same sale and the vehicle goes directly to the seller. Its value comes off after the SPV test. Selling your old car separately does not count.'
         ]
       }
     ],
@@ -1499,7 +1500,7 @@ export const GUIDES: Guide[] = [
       'Payment for the motor vehicle tax, title fee, and registration fees'
     ],
     calculatorNote:
-      'Enter the price you paid and the car’s Standard Presumptive Value (from TxDMV’s SPV calculator). The calculator taxes the greater of the price or 80% of SPV, or your certified appraisal if you enter one.',
+      'Enter the price you paid and the car’s Standard Presumptive Value (from TxDMV’s SPV calculator). The calculator taxes the greater of the price or 80% of SPV, or your certified appraisal if you enter one. Enter a trade-in only if it is part of the same sale and the vehicle goes directly to the seller.',
     faqs: [
       {
         question: 'How long do I have to title a car I bought privately in Texas?',
@@ -1521,7 +1522,7 @@ export const GUIDES: Guide[] = [
           'The seller should file a Vehicle Transfer Notification within 30 days of the sale, which protects them from tickets and tolls you incur afterward.'
       }
     ],
-    sources: [TX_SOURCES.buySell, TX_SOURCES.spv, TX_SOURCES.register, TX_SOURCES.photoId, TX_SOURCES.penalties]
+    sources: [TX_SOURCES.buySell, TX_SOURCES.spv, TX_SOURCES.tradeIns, TX_SOURCES.register, TX_SOURCES.photoId, TX_SOURCES.penalties]
   },
   {
     slug: 'how-to-gift-a-car-in-texas',
@@ -1536,7 +1537,7 @@ export const GUIDES: Guide[] = [
       'Texas taxes a gift between close family members only $10, instead of the 6.25% motor vehicle tax, when both sides sign a gift affidavit.',
       'Here is who qualifies and how to transfer the title.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'TxDMV and Texas Comptroller',
     steps: [
       {
@@ -1622,7 +1623,7 @@ export const GUIDES: Guide[] = [
       'If you move to Texas with a car, you have 30 days to register it at your county tax assessor-collector’s office.',
       'Here is what to do and what to bring.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'TxDMV and Texas Comptroller',
     steps: [
       {
