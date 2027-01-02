@@ -89,8 +89,8 @@ const GUIDE_STATES = {
   'district-of-columbia': { label: 'District of Columbia', agency: 'DC DMV', hosts: ['dmv.dc.gov'] },
   wyoming: { label: 'Wyoming', agency: 'Wyoming county clerks and treasurers', hosts: ['www.dot.state.wy.us', 'www.laramiecountywy.gov', 'excise-tax-div.wyo.gov', 'www.wyoleg.gov'] }
 } as const;
-// Washington's, Missouri's, Utah's, Maryland's and Virginia's guides were re-checked in January 2027; those re-checked in November 2026 carry that date; the rest October 2026
-const guideDate = (stateKey: string) => ['washington', 'missouri', 'utah', 'maryland', 'virginia'].includes(stateKey) ? 'January 2027' : (['alabama', 'kentucky', 'oregon', 'nevada', 'iowa', 'kansas', 'mississippi', 'new-mexico', 'nebraska', 'idaho', 'west-virginia', 'hawaii', 'new-hampshire', 'maine', 'rhode-island', 'montana', 'delaware', 'south-dakota', 'north-dakota', 'alaska', 'district-of-columbia', 'wyoming'].includes(stateKey) ? 'November 2026' : 'October 2026');
+// Washington's, Missouri's, Utah's, Maryland's, Virginia's and Pennsylvania's guides were re-checked in January 2027; those re-checked in November 2026 carry that date; the rest October 2026
+const guideDate = (stateKey: string) => ['washington', 'missouri', 'utah', 'maryland', 'virginia', 'pennsylvania'].includes(stateKey) ? 'January 2027' : (['alabama', 'kentucky', 'oregon', 'nevada', 'iowa', 'kansas', 'mississippi', 'new-mexico', 'nebraska', 'idaho', 'west-virginia', 'hawaii', 'new-hampshire', 'maine', 'rhode-island', 'montana', 'delaware', 'south-dakota', 'north-dakota', 'alaska', 'district-of-columbia', 'wyoming'].includes(stateKey) ? 'November 2026' : 'October 2026');
 const topics = (state: string) => [
   `how-to-title-a-private-car-sale-in-${state}`,
   `how-to-gift-a-car-in-${state}`,
@@ -141,7 +141,7 @@ describe('Guide content (batches 1 and 2: Maryland, Virginia, Pennsylvania)', ()
     for (const fact of ['30 days', 'VSA 17A', 'last 12 months', '$600', '$145', 'Manassas Park']) expect(vaMove).toContain(fact);
 
     const [paSale, paGift, paMove] = topics('pennsylvania').map(text);
-    for (const fact of ['notarized', '6%', '7%', '8%', '($72)', '($36 per lien)', '$48', '90 days', '20 days', '10 days', 'MV-3', '$259', '$65']) expect(paSale).toContain(fact);
+    for (const fact of ['notarized', '6%', '7%', '8%', '($72)', '($36 per lien)', '$48', '90 days', '20 days', '10 days', 'MV-3', '$259', '$65', 'in the same transaction as the sale']) expect(paSale).toContain(fact);
     for (const fact of ['MV-13ST', 'without consideration', 'forgiveness', 'reciprocal', 'fair market value']) expect(paGift).toContain(fact);
     for (const fact of ['20 days', 'six months', 'MV-1', 'VIN', '10 days', 'Harrisburg', '$259']) expect(paMove).toContain(fact);
   });

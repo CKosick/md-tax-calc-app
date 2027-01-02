@@ -1166,7 +1166,7 @@ export const GUIDES: Guide[] = [
       'In Pennsylvania, the buyer and seller complete a private sale together at an authorized PennDOT agent, who files the title and registration for you.',
       'Here is how it works, what it costs, and what to bring.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'PennDOT',
     steps: [
       {
@@ -1214,7 +1214,7 @@ export const GUIDES: Guide[] = [
           '6% statewide, 7% for Allegheny County residents, and 8% for City of Philadelphia residents.',
           'The tax is on the purchase price or the current market value of the vehicle.',
           'If the car sells far below its fair market value, the agent completes Form MV-3 (Verification of Fair Market Value), and the Department of Revenue may review sales between family members priced well below fair market value.',
-          'Trade-in credits apply only when a dealer takes a trade-in, not in a private sale.'
+          'If the seller takes your vehicle as a trade-in in the same transaction as the sale, tax is charged on the difference (61 Pa. Code 31.44). Selling your old car separately does not count.'
         ]
       }
     ],
@@ -1226,7 +1226,7 @@ export const GUIDES: Guide[] = [
       'Payment for the sales tax, title, lien, and registration fees, plus the agent’s service fee'
     ],
     calculatorNote:
-      'The calculator shows a 6% to 8% range for the sales tax. Allegheny County residents pay 7% and City of Philadelphia residents pay 8%.',
+      'The calculator shows a 6% to 8% range for the sales tax. Allegheny County residents pay 7% and City of Philadelphia residents pay 8%. Enter a trade-in only if the seller is taking your vehicle in the same transaction.',
     faqs: [
       {
         question: 'Does the seller’s signature have to be notarized in Pennsylvania?',
@@ -1262,7 +1262,7 @@ export const GUIDES: Guide[] = [
       'Pennsylvania does not charge sales tax on a true gift, whoever the recipient is, when both sides sign the Affidavit of Gift. A sale between family members is still taxed.',
       'Here is how to transfer a gifted car.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'PennDOT',
     steps: [
       {
@@ -1350,7 +1350,7 @@ export const GUIDES: Guide[] = [
       'If you move to Pennsylvania with a car from another state, you have 20 days to title and register it here.',
       'Here is what to do and what to bring.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'PennDOT',
     steps: [
       {
