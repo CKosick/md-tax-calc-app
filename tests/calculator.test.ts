@@ -378,11 +378,11 @@ describe('Batch 1 (Mega-States) Worked Acceptance Tests ($15,000 baseline)', () 
       tradeInValue: 5000
     };
 
-    // Texas does NOT allow trade-in on private sales (Comptroller Rule 3.70)
+    // Texas allows a trade-in that is part of the same sale and goes directly to the seller (Tax Code 152.002)
     const txTrade = calculateVehicleCosts(allRules.texas, tradeInputs, 2026);
-    expect(txTrade.tradeInDeducted).toBe(0);
-    expect(txTrade.tradeInIgnored).toBe(true);
-    expect(txTrade.exciseTax).toBe(15000 * 0.0625); // 937.50
+    expect(txTrade.tradeInDeducted).toBe(5000);
+    expect(txTrade.tradeInIgnored).toBe(false);
+    expect(txTrade.exciseTax).toBe(10000 * 0.0625); // 625.00
 
     // NC allows trade-in on private sales (N.C. Gen. Stat. § 105-187.3)
     const ncTrade = calculateVehicleCosts(allRules['north-carolina'], { ...tradeInputs, state: 'north-carolina' }, 2026);

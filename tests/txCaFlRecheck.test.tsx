@@ -25,7 +25,7 @@ const calc = (rule: StateRule) =>
 
 afterEach(() => cleanup());
 
-describe('Texas re-check (October 2026)', () => {
+describe('Texas re-check (January 2027)', () => {
   it('uses the verified rate, title, registration tiers, and EV fee', () => {
     expect(tx.exciseTaxRate).toBe(0.0625);
     expect(tx.titleFee).toBe(33);
@@ -135,9 +135,9 @@ describe('Weight selector shows only where the fee depends on weight', () => {
 });
 
 describe('Texas, California, and Florida sources', () => {
-  it('are dated (California January 2027; Texas and Florida October 2026 while findings are open), all sources visible, and recorded as repaired', () => {
+  it('are dated (Texas and California January 2027; Florida October 2026 while findings are open), all sources visible, and recorded as repaired', () => {
     for (const rule of [tx, ca, fl]) {
-      expect(rule.lastVerified).toBe(rule === ca ? 'January 2027' : 'October 2026');
+      expect(rule.lastVerified).toBe(rule === fl ? 'October 2026' : 'January 2027');
       expect(getVisibleSources(rule).map((s) => s.url)).toEqual(rule.sources);
     }
     expect(sourceLinkStatus.repaired.map((r) => r.state)).toEqual(expect.arrayContaining(['texas', 'california', 'florida']));

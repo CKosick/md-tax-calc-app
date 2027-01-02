@@ -63,6 +63,32 @@ describe('Texas Standard Presumptive Value (acceptance cases)', () => {
     expect(b.exciseTax).toBe(625);
   });
 
+  it('a trade-in comes off after the SPV test, as in the Comptroller trade-in page', () => {
+    // $10,000 price, $15,000 SPV: 80% is $12,000, less a $4,000 trade-in
+    const b = calc(10000, { presumptiveValue: 15000, tradeInValue: 4000 });
+    expect(b.exciseTax).toBe(8000 * 0.0625);
+    expect(b.tradeInDeducted).toBe(4000);
+    expect(b.itemizedList[0].description).toContain('80% of Standard Presumptive Value ($12,000), which is more than the price, less $4,000 trade-in');
+    const a = calc(10000, { presumptiveValue: 15000, appraisedValue: 11000, tradeInValue: 4000 });
+    expect(a.exciseTax).toBe(7000 * 0.0625);
+    expect(a.itemizedList[0].description).toContain('certified appraisal value ($11,000), less $4,000 trade-in');
+    // Trade-down: a $30,000 vehicle traded for a $20,000 one owes no tax
+    expect(calc(20000, { tradeInValue: 30000 }).exciseTax).toBe(0);
+    // The amount deducted can reach the SPV base, not just the price
+    const down = calc(10000, { presumptiveValue: 15000, tradeInValue: 13000 });
+    expect(down.exciseTax).toBe(0);
+    expect(down.tradeInDeducted).toBe(12000);
+  });
+
+  it('the copy states both trade-in conditions and drops the dealer-only claim', () => {
+    expect(tx.tradeInDeductible).toBe(true);
+    for (const text of [tx.tradeInNote ?? '', tx.disclaimers.join(' '), tx.faqs.map((q) => q.answer).join(' ')]) {
+      expect(text).toContain('part of the same sale');
+      expect(text).toContain('the vehicle goes directly to the seller');
+      expect(text).not.toMatch(/licensed (motor vehicle )?dealer/);
+    }
+  });
+
   it('blank SPV gives the same result as today', () => {
     expect(calc(10000, { presumptiveValue: undefined })).toEqual(calc(10000));
     expect(calc(10000).exciseTax).toBe(625);
@@ -110,6 +136,10 @@ describe('Texas SPV in the calculator UI', () => {
     fireEvent.change(container.querySelector('#purchase-price-input')!, { target: { value: '10000' } });
     fireEvent.change(container.querySelector('#spv-input')!, { target: { value: '15000' } });
     expect(notice()).toContain('Taxed on Standard Presumptive Value');
+    expect(notice()).toContain('taxes $12,000.00 instead');
+    fireEvent.change(container.querySelector('#trade-in-input')!, { target: { value: '4000' } });
+    expect(notice()).toContain('taxes $12,000.00, less your trade-in, instead');
+    fireEvent.change(container.querySelector('#trade-in-input')!, { target: { value: '' } });
     expect(notice()).toContain('taxes $12,000.00 instead');
     expect(notice()).toContain('Form 14-128');
     fireEvent.change(container.querySelector('#appraisal-input')!, { target: { value: '11000' } });

@@ -370,7 +370,7 @@ export function CostSummaryCard({
               <p className="mt-1 leading-relaxed">
                 {breakdown.presumptiveValueApplied === 'appraisal'
                   ? `${rule.label} taxes the certified appraisal value (${formatCurrency(inputs?.appraisedValue ?? 0)}) because it is more than your price. A certified appraisal can lower the taxable value but never below the price.`
-                  : `Your price is below ${Number(((rule.presumptiveValueRule?.minShareOfValue ?? 0) * 100).toFixed(0))}% of the Standard Presumptive Value, so ${rule.label} taxes ${formatCurrency(breakdown.exciseTax / rule.exciseTaxRate)} instead. A certified appraisal (Form 14-128) obtained within 30 days of the purchase can lower it.`}
+                  : `Your price is below ${Number(((rule.presumptiveValueRule?.minShareOfValue ?? 0) * 100).toFixed(0))}% of the Standard Presumptive Value, so ${rule.label} taxes ${formatCurrency((inputs?.presumptiveValue ?? 0) * (rule.presumptiveValueRule?.minShareOfValue ?? 0))}${breakdown.tradeInDeducted > 0 ? ', less your trade-in,' : ''} instead. A certified appraisal (Form 14-128) obtained within 30 days of the purchase can lower it.`}
               </p>
             </div>
           )}

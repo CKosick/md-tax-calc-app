@@ -93,7 +93,7 @@ export function calculateVehicleCosts(
     }
   }
 
-  // Some states (e.g. Delaware, Pennsylvania) allow trade-in credit; others (Maryland, Virginia, DC, Illinois) tax the full price
+  // Some states (e.g. Delaware, Pennsylvania, Texas) allow trade-in credit; others (Maryland, Virginia, DC, Illinois) tax the full price
   const taxableBase = rule.tradeInDeductible
     ? Math.max(0, assessedValue - tradeIn)
     : assessedValue;
@@ -465,7 +465,7 @@ export function calculateVehicleCosts(
       : Boolean(rule.bookValueRule && vehicleAge <= 7);
 
   // Trade-in reporting
-  const tradeInDeducted = rule.tradeInDeductible ? Math.min(price, tradeIn) : 0;
+  const tradeInDeducted = rule.tradeInDeductible ? Math.min(presumptiveValueApplied ? assessedValue : price, tradeIn) : 0;
   const tradeInIgnored = tradeIn > 0 && !rule.tradeInDeductible;
 
   // Tax rate display formatted nicely (e.g. 6.5%, 4.15%, 6%, 5.25%, 5%, 7.75%, 0%)
@@ -507,9 +507,10 @@ export function calculateVehicleCosts(
   } else if (rule.exciseTaxRate === 0) {
     taxDescription = `Exempt from vehicle sales tax (private-party occasional sales are not taxed in ${rule.label})`;
   } else if (presumptiveValueApplied === 'presumptive') {
-    taxDescription = `Calculated at ${rateLabel} on ${Number(((rule.presumptiveValueRule?.minShareOfValue ?? 0) * 100).toFixed(0))}% of Standard Presumptive Value ($${taxableBase.toLocaleString()}), which is more than the price`;
+    // The value shown is before any trade-in, so the trade-in is named after it
+    taxDescription = `Calculated at ${rateLabel} on ${Number(((rule.presumptiveValueRule?.minShareOfValue ?? 0) * 100).toFixed(0))}% of Standard Presumptive Value ($${assessedValue.toLocaleString()}), which is more than the price${tradeInDeducted > 0 ? `, less $${tradeInDeducted.toLocaleString()} trade-in` : ''}`;
   } else if (presumptiveValueApplied === 'appraisal') {
-    taxDescription = `Calculated at ${rateLabel} on the certified appraisal value ($${taxableBase.toLocaleString()})`;
+    taxDescription = `Calculated at ${rateLabel} on the certified appraisal value ($${assessedValue.toLocaleString()})${tradeInDeducted > 0 ? `, less $${tradeInDeducted.toLocaleString()} trade-in` : ''}`;
   } else if (bookValueApplied) {
     taxDescription = `Calculated at ${rateLabel} on book value of $${taxableBase.toLocaleString()} (price is more than $${assessment?.priceBelowBookThreshold.toLocaleString()} below book value)`;
   } else if (luxuryTaxApplied) {

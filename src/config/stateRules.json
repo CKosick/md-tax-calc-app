@@ -611,7 +611,8 @@
     },
     "titleFee": 33,
     "lienFilingFee": 0,
-    "tradeInDeductible": false,
+    "tradeInDeductible": true,
+    "tradeInNote": "A trade-in lowers the taxable value on a private sale when it is part of the same sale and the vehicle goes directly to the seller. Selling your old car separately does not count, even if the money goes toward this one.",
     "registration": {
       "terms": [
         1
@@ -639,12 +640,12 @@
     "notes": [
       "Texas charges a 6.25% motor vehicle sales tax statewide.",
       "Private-party sales are taxed on the greater of the purchase price or 80% of the Standard Presumptive Value (SPV).",
-      "Trade-in credit does not apply to private-party sales; it applies only to purchases from a licensed dealer."
+      "A trade-in lowers the taxable value on a private-party sale when it is part of the same sale and goes directly to the seller (Tax Code 152.002; Comptroller Publication 96-254)."
     ],
     "disclaimers": [
       "Estimates only, not tax or legal advice. Verify with the Texas Comptroller, TxDMV, or your county tax assessor-collector.",
       "Texas charges 6.25% motor vehicle tax on the greater of the purchase price or 80% of the Standard Presumptive Value (SPV).",
-      "Trade-in deductions do not apply to private-party sales in Texas.",
+      "A trade-in lowers the taxable value on a private-party sale only when it is part of the same sale and the vehicle goes directly to the seller. Selling your old car separately does not count.",
       "Registration shown is the $50.75 base fee (or $54 for 6,001 to 10,000 lbs) plus $1 TexasSure. Also due at registration: a $7.50 inspection program replacement fee, a $4.75 processing fee, a $2.75 emissions fee in 18 counties, and county fees of $0 to $31.50. The title fee is $33 in nonattainment and affected counties (Bexar, Travis, and Williamson are affected counties, for example) and $28 elsewhere.",
       "Texas no longer requires safety inspections for non-commercial vehicles (since January 1, 2025). Vehicles in 18 counties still need an emissions inspection, including Bexar County since November 1, 2026.",
       "Texas’s definition of an electric vehicle leaves out motorcycles (Transp. Code 502.360), so the estimate does not add the $200 fee."
@@ -660,7 +661,7 @@
       },
       {
         "question": "Can I deduct a trade-in on a private car sale in Texas?",
-        "answer": "No. According to the Texas Comptroller, the trade-in allowance for motor vehicle sales tax only applies when purchasing from a licensed motor vehicle dealer. In a private-party transaction, sales tax must be paid on the full purchase price or Standard Presumptive Value (SPV)."
+        "answer": "Yes, when the trade-in is part of the same sale and the vehicle goes directly to the seller. You pay tax on the greater of the price or 80% of the Standard Presumptive Value (SPV), minus the value of your trade-in. Selling your old car to someone else does not count, even if the money goes toward this one."
       },
       {
         "question": "How much are Texas title and registration fees?",
@@ -679,9 +680,10 @@
         "answer": "30 days from the date of sale. After that, a $25 delinquent transfer penalty applies, plus another $25 for each additional month late. Active-duty military get 60 days."
       }
     ],
-    "lastVerified": "October 2026",
+    "lastVerified": "January 2027",
     "sources": [
       "https://comptroller.texas.gov/taxes/motor-vehicle/private-party-spv.php",
+      "https://comptroller.texas.gov/taxes/publications/96-254/trade-ins.php",
       "https://comptroller.texas.gov/taxes/publications/96-254/gift.php",
       "https://www.txdmv.gov/motorists/register-your-vehicle",
       "https://www.txdmv.gov/motorists/buying-or-selling-a-vehicle",
