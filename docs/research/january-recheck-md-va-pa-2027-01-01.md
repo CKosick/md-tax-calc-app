@@ -20,7 +20,7 @@ The site used to say a trade-in lowers Pennsylvania's tax only when a dealer tak
 
 - PennDOT's [MV-4ST instructions](https://www.pa.gov/content/dam/copapwp-pagov/en/penndot/documents/public/dvspubsforms/bmv/bmv-fact-sheets/fs-mv4st.pdf) have a "Vehicle Traded" section for anyone who "traded a vehicle for the vehicle they are acquiring".
 - Against: Revenue's [letter ruling SUT-16-003](https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/taxlawpoliciesbulletinsnotices/letterrulings/sut/documents/sut-16-003.pdf) refused the Volkswagen buyback partly because "the eligible vehicle is not purchased by the dealership". That case was a dealer purchase with a third party buying the old car. It does not address two private people trading.
-- Revenue's [trade-in answer](https://revenue-pa.custhelp.com/app/answers/detail/a_id/1813) could not be read: the site refused the request. A search summary says the traded vehicle must be registered in the purchaser's name. That is unconfirmed, so the site does not state it.
+- Revenue's [trade-in answer](https://revenue-pa.custhelp.com/app/answers/detail/a_id/1813) (Answer ID 1813) confirms a condition: "The vehicle being traded-in must be registered in the name of the purchaser." The page would not load for this re-check, so Nova opened it and read the footnote. The site states the condition in the trade-in note, the trade-in FAQ, and the private-sale guide.
 
 No official source was found that limits it to dealers, and none speaks directly to a trade between two private people. The calculator, note, disclaimer, trade-in FAQ, and private-sale guide now apply the ruling and say the trade must be in the same transaction.
 
