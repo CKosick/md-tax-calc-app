@@ -1013,7 +1013,7 @@ export function VehicleInputForm({
           <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
             {isMaryland ? (
               <>
-                <strong>Maryland statute:</strong> Maryland taxes the full agreed vehicle price. Trade-ins do not reduce the tax base on private-party sales. Trade-in deductions are legally permitted only on transactions through licensed Maryland motor vehicle dealers.
+                <strong>Maryland rule:</strong> Maryland taxes the full agreed price on a private-party sale. The trade-in allowance covers only a vehicle traded in to a dealer (COMAR 11.15.33).
               </>
             ) : rule.tradeInNote ? (
               <>

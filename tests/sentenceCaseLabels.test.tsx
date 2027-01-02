@@ -72,7 +72,7 @@ describe('Headings on the calculator, home, directory and comparison pages', () 
     for (const h of ['Vehicle & transaction details', 'Maryland pre-purchase checklist', 'Maryland guides', 'Other state car tax calculators', 'Frequently asked questions: Maryland vehicle taxes & fees']) {
       expect(headings).toContain(h);
     }
-    expect(page.container.textContent).toContain('Maryland statute:');
+    expect(page.container.textContent).toContain('Maryland rule:');
     fireEvent.change(page.container.querySelector('#model-year-input')!, { target: { value: '2021' } });
     expect(page.container.textContent).toContain('Book value assessment rule (under 7 years old)');
   });

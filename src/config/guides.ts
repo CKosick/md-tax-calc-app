@@ -76,6 +76,7 @@ const PA_SOURCES = {
   buySellFactSheet: { label: 'PennDOT fact sheet: Buying or Selling Your Vehicle in Pennsylvania', url: `${PENNDOT_DOCS}/bmv-fact-sheets/fs-buysell.pdf` },
   fees: { label: 'PennDOT Form MV-70S: Schedule of Fees', url: `${PENNDOT_DOCS}/bmv-forms/mv-70s.pdf` },
   agentHandbook: { label: 'PennDOT Publication 457B: Agent Services Handbook', url: `${PENNDOT_DOCS}/bmv-publications/pub457b.pdf` },
+  roadUserCharge: { label: 'PennDOT: Road User Charge for Electric and Plug-In Hybrid Vehicles', url: `${PA}/agencies/dmv/vehicle-services/road-user-charge` },
   giftForm: { label: 'PennDOT Form MV-13ST: Affidavit of Gift', url: `${PENNDOT_DOCS}/bmv-forms/mv-13st.pdf` },
   newResident: { label: 'PennDOT: Transfer Vehicle Registration from Another State', url: `${PA}/services/dmv/transfer-vehicle-registration-from-another-state` },
   outOfState: { label: 'PennDOT fact sheet: How to Title and Register Your Out-of-State Vehicle', url: `${PENNDOT_DOCS}/bmv-fact-sheets/fs-toos.pdf` }
@@ -568,7 +569,7 @@ export const GUIDES: Guide[] = [
       'When you buy a car from a private seller in Maryland, the seller does not file any paperwork for you. You handle the inspection, titling, and registration yourself.',
       'Here is the order to do it in, what each step costs, and what to bring.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'Maryland MVA',
     steps: [
       {
@@ -603,7 +604,7 @@ export const GUIDES: Guide[] = [
         title: 'Get a Maryland safety inspection',
         body: [
           'Most used vehicles must pass a Maryland safety inspection before they can be titled and registered. Inspections are done at stations licensed by the Maryland State Police, not at every repair shop.',
-          'The inspection certificate is valid for 90 days from the date it is issued.'
+          'The station sends the certificate to the MVA electronically and may give you a receipt. The certificate is valid for 90 days from the date it is issued.'
         ]
       },
       {
@@ -678,7 +679,7 @@ export const GUIDES: Guide[] = [
       'Maryland does not charge the 6.5% excise tax on many gifts between family members, but the exemption is not automatic. The relationship has to qualify, no money can change hands, and you have to document it on the MVA’s gift certification form.',
       'Here is who qualifies and how to transfer the title.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'Maryland MVA',
     steps: [
       {
@@ -698,7 +699,7 @@ export const GUIDES: Guide[] = [
         title: 'Sign the title over as a gift',
         body: [
           'The person giving the car enters the recipient as the buyer, writes “GIFT” where the sale price goes, records the odometer reading, and signs and dates the title.',
-          'The giver keeps the license plates and returns them to the MVA. The recipient registers the car with new plates.'
+          'Between spouses, or between a parent and child, the giver can transfer the license plates to the recipient for a $15 transfer fee. For any other gift, or if you choose not to transfer them, the giver removes the plates and returns them to the MVA, and the recipient registers the car with new plates.'
         ]
       },
       {
@@ -782,7 +783,7 @@ export const GUIDES: Guide[] = [
       'If you move to Maryland with a car titled in another state, you have 60 days to title and register it here. Doing it on time also keeps the credit for the titling tax you already paid to your old state.',
       'Here is what to do, what you will pay, and what to bring.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'Maryland MVA',
     steps: [
       {
@@ -885,7 +886,7 @@ export const GUIDES: Guide[] = [
       'When you buy a car from a private seller in Virginia, the seller signs the title over to you and you title and register the car with the DMV.',
       'Here is the order to do it in, what it costs, and what to bring.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'Virginia DMV',
     steps: [
       {
@@ -992,7 +993,7 @@ export const GUIDES: Guide[] = [
       'Virginia exempts a gift from its 4.15% Sales and Use Tax only for a few close relationships. Everyone else pays tax based on the car’s value, even when no money changes hands.',
       'Here is who qualifies and how to transfer the title.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'Virginia DMV',
     steps: [
       {
@@ -1080,7 +1081,7 @@ export const GUIDES: Guide[] = [
       'If you move to Virginia with a car titled in another state, you have 30 days to title it here, then register it.',
       'Here is what to do and what to bring.'
     ],
-    lastVerified: 'October 2026',
+    lastVerified: 'January 2027',
     agency: 'Virginia DMV',
     steps: [
       {
@@ -1184,6 +1185,7 @@ export const GUIDES: Guide[] = [
         title: 'Pay the sales tax and fees',
         body: [
           'Sales tax is 6% of the purchase price or the car’s current market value (7% for Allegheny County residents, 8% for City of Philadelphia residents). The agent collects it with the title fee ($72), any lien fee ($36 per lien), and registration ($48 a year for a passenger car).',
+          'An electric vehicle or plug-in hybrid also owes Pennsylvania’s road user charge with its registration: $259 a year for electric and $65 for a plug-in hybrid in 2027. You can pay it at once or in installments. Motorcycles do not pay it.',
           'Agents may add their own service fee, which varies by agent.'
         ]
       },
@@ -1245,7 +1247,7 @@ export const GUIDES: Guide[] = [
           'No. The plate stays with the seller. The agent can transfer a plate from another of your vehicles or issue a temporary registration valid for 90 days.'
       }
     ],
-    sources: [PA_SOURCES.buySell, PA_SOURCES.buySellFactSheet, PA_SOURCES.fees, PA_SOURCES.agentHandbook]
+    sources: [PA_SOURCES.buySell, PA_SOURCES.buySellFactSheet, PA_SOURCES.fees, PA_SOURCES.roadUserCharge, PA_SOURCES.agentHandbook]
   },
   {
     slug: 'how-to-gift-a-car-in-pennsylvania',
@@ -1290,7 +1292,7 @@ export const GUIDES: Guide[] = [
       {
         title: 'Insure, pay fees, and inspect',
         body: [
-          'Bring proof of Pennsylvania insurance. The $72 title fee and registration still apply, and the agent may add a service fee. The car must be inspected within 10 days unless it has a valid inspection sticker.'
+          'Bring proof of Pennsylvania insurance. The $72 title fee and registration still apply, and the agent may add a service fee. An electric vehicle or plug-in hybrid also owes the road user charge ($259 or $65 a year in 2027). The car must be inspected within 10 days unless it has a valid inspection sticker.'
         ]
       }
     ],
@@ -1333,7 +1335,7 @@ export const GUIDES: Guide[] = [
           'Yes. The giver must show that sales tax was paid in a state reciprocal with Pennsylvania; otherwise tax is due on the car’s current fair market value.'
       }
     ],
-    sources: [PA_SOURCES.giftForm, PA_SOURCES.buySell, PA_SOURCES.buySellFactSheet, PA_SOURCES.fees]
+    sources: [PA_SOURCES.giftForm, PA_SOURCES.buySell, PA_SOURCES.buySellFactSheet, PA_SOURCES.fees, PA_SOURCES.roadUserCharge]
   },
   {
     slug: 'titling-a-car-in-pennsylvania-after-moving-from-another-state',
@@ -1375,7 +1377,8 @@ export const GUIDES: Guide[] = [
       {
         title: 'Check whether you owe sales tax',
         body: [
-          'You generally do not owe sales tax if you have a valid out-of-state title and owned the vehicle for at least six months before moving. If you owned it for less than six months, you must prove you paid sales tax or pay Pennsylvania’s tax.'
+          'You generally do not owe sales tax if you have a valid out-of-state title and owned the vehicle for at least six months before moving. If you owned it for less than six months, you must prove you paid sales tax or pay Pennsylvania’s tax.',
+          'An electric vehicle or plug-in hybrid also owes the road user charge with its registration ($259 or $65 a year in 2027), even if you paid a similar fee in your old state.'
         ]
       },
       {
@@ -1416,7 +1419,7 @@ export const GUIDES: Guide[] = [
           'Contact PennDOT’s Call Center to request a letter asking your lienholder to send the out-of-state title to PennDOT. A temporary plate can be issued only when the title is submitted with Form MV-1.'
       }
     ],
-    sources: [PA_SOURCES.newResident, PA_SOURCES.outOfState, PA_SOURCES.fees]
+    sources: [PA_SOURCES.newResident, PA_SOURCES.outOfState, PA_SOURCES.fees, PA_SOURCES.roadUserCharge]
   },
   {
     slug: 'how-to-title-a-private-car-sale-in-texas',

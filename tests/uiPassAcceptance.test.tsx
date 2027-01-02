@@ -148,7 +148,7 @@ describe('CarTaxHub UI Pass Acceptance Tests', () => {
       const tradeInput = screen.getByLabelText(/Trade-in Value/i) as HTMLInputElement;
       expect(tradeInput.disabled).toBe(true);
       expect(screen.getByText(/Maryland: Non-Deductible/i)).toBeDefined();
-      expect(screen.getByText(/Trade-in deductions are legally permitted only on transactions through licensed Maryland motor vehicle dealers/i)).toBeDefined();
+      expect(screen.getByText(/The trade-in allowance covers only a vehicle traded in to a dealer \(COMAR 11\.15\.33\)/i)).toBeDefined();
     });
 
     it('keeps trade-in field enabled for states where trade-in is deductible (e.g. Delaware)', () => {

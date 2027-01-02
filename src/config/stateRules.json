@@ -51,7 +51,7 @@
     "notes": [
       "Title fee increased from $100 to $200 effective July 1, 2025.",
       "Registration fees reflect the 3 statutory passenger/multipurpose weight tiers under Maryland SB 362 (effective July 1, 2024 / 2025).",
-      "Private-party sales are taxed on the full agreed price or book value; trade-in deductions are not permitted by MD statute."
+      "Private-party sales are taxed on the full agreed price or book value; the trade-in allowance covers only a vehicle assigned to a dealer (COMAR 11.15.33.03)."
     ],
     "disclaimers": [
       "Estimates only — not tax or legal advice. Verify with the Maryland MVA.",
@@ -74,7 +74,7 @@
       },
       {
         "question": "Does a trade-in reduce vehicle excise tax in Maryland?",
-        "answer": "No. Under Maryland law, trade-in deductions are only permitted on purchases from licensed Maryland motor vehicle dealers. In a private-party sale, the excise tax base is the full purchase price; any trade-in value does not reduce your tax obligation."
+        "answer": "Not on a private sale. Maryland’s trade-in allowance covers a vehicle traded in to a dealer (COMAR 11.15.33). In a private-party sale the excise tax is based on the full purchase price, and a trade does not reduce it."
       },
       {
         "question": "How much are Maryland vehicle registration and tag fees?",

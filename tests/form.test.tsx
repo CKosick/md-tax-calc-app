@@ -295,7 +295,7 @@ describe('VehicleInputForm Interactive Testing', () => {
     );
 
     expect(screen.getByText(/Maryland: Non-Deductible/i)).toBeDefined();
-    expect(screen.getByText(/taxes the full agreed vehicle price. Trade-ins do not reduce the tax base/i)).toBeDefined();
+    expect(screen.getByText(/taxes the full agreed price on a private-party sale/i)).toBeDefined();
 
     rerender(
       <VehicleInputForm
