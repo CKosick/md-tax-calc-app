@@ -5,21 +5,25 @@ Second batch of the January re-checks. Official state pages, forms, and law were
 | State | Result | `lastVerified` |
 |---|---|---|
 | California | Complete. Six DMV fees rose on January 1, 2027 | January 2027 |
-| Texas | Bexar County and title fee corrected. One open finding: private-sale trade-ins | unchanged, October 2026 |
+| Texas | Bexar County and title fee corrected, private-sale trade-ins ruled deductible | January 2027 |
 | Florida | Law and tax checked, copy additions made. FLHSMV pages could not be read | unchanged, October 2026 |
 
-## Open for a ruling
+## Ruling (Cliff, January 2027)
 
-**Texas trade-ins on a private sale.** The site says a trade-in lowers the tax only when a licensed dealer takes it, and credits the Comptroller. The Comptroller says otherwise:
+**Texas private sales count a trade-in made as part of the same sale, where the traded vehicle goes directly to the seller.** The Comptroller's trade-in publication works a private-party example and the tax code names no dealer limit, so the site's dealer-only claim comes out.
+
+What the sources say:
 
 - Its [trade-in page](https://comptroller.texas.gov/taxes/publications/96-254/trade-ins.php) gives a private-party example: trading a $30,000 vehicle for a $20,000 one owes no tax, and the other party pays on the $10,000 difference.
 - The same page says that in a private-party transaction with a trade-in, standard presumptive value (SPV) may set the value of the vehicle being bought, but not of the trade-in.
 - [Tax Code 152.002(b)(5)](https://statutes.capitol.texas.gov/Docs/TX/htm/TX.152.htm) leaves out of the taxable amount "the value of a motor vehicle taken by a seller". It names no dealer limit.
 - Conditions on that page: the trade must be part of the same sales transaction, go directly to the seller, and be a motor vehicle. Money from selling a car separately does not count.
 
-Recommendation: allow it, with the same-transaction condition in the copy. The copy and the calculation are unchanged until this is ruled. If allowed, check the order of the math: the greater of the price or 80% of SPV, less the trade-in.
+The calculator takes the greater of the price or 80% of SPV (or the certified appraisal), then subtracts the trade-in. The note, disclaimer, trade-in FAQ, and private-sale guide state both conditions. The SPV and appraisal explanations show the value before the trade-in.
 
-## Open until it can be read: Florida's FLHSMV pages
+## Open for a follow-up: Florida
+
+Florida stays at October 2026 until two things are read: the FLHSMV fee and guide pages, and the December 8, 2026 text of Rule 12A-1.007.
 
 Every page on flhsmv.gov showed "Due to scheduled maintenance, FLHSMV services are unavailable" during this re-check. What other official sources confirmed, and what they did not:
 
